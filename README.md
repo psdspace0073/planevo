@@ -139,3 +139,7 @@ The open items are tracked in [`reports/OUTSTANDING_SHORTCOMINGS.md`](reports/OU
 ## Data and attribution
 
 Sources include VAHAN (MoRTH), the BEE public charging-station list, Open Charge Map, OpenStreetMap (ODbL), WorldPop 2025 (CC BY 4.0), Census 2011, LGD, K-GIS/KSRSAC layers, KPTCL, KERC tariff orders and MHI programme records. Each source's terms are recorded in `configs/source_register.csv`. Assembly Constituency boundaries (K-GIS) are non-commercial and are **not** included in this repository or the built site. Third-party fonts and design references are listed in [`NOTICE.md`](NOTICE.md).
+
+## Licence
+
+The code is released under the [MIT License](LICENSE). The data keeps its own terms: files under `outputs/` and `data/` derived from third-party sources (for example OpenStreetMap under ODbL, WorldPop under CC BY 4.0) are covered by those sources' licences, not by MIT.
