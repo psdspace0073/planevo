@@ -4,8 +4,8 @@
   "tag": "data-2026-12-19",
   "url": "https://github.com/psdspace0073/planevo/releases/tag/data-2026-12-19"
  },
- "files": 69,
- "bytes": 1165266625,
+ "files": 170,
+ "bytes": 1400906231,
  "sources": [
   {
    "id": "S01",
@@ -19,8 +19,56 @@
    "retrieved_at": "Not recorded (local file time 2026-10-24 18:07 +05:30, not proof of download time)",
    "status": "acquired_provenance_incomplete",
    "limitations": "Statewide totals only: cannot give RTO, district or vehicle-class registrations. Columns ELECTRIC(BOV), PURE EV, Total; total 882,390 for 2022-2026. Do not infer district registrations from it. Double extension .csv.csv in file name.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S01_vahan_karnataka_ev_registrations_2022-2026.csv.csv",
+     "bytes": 312,
+     "sha256": "1316e5bb4d8eb0a80b819ce141cad6c53e939a3de6befadcf93a626deec0a429",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S01_vahan_karnataka_ev_registrations_2022-2026.csv.csv",
+     "preview": {
+      "columns": [
+       "Fuel (ELECTRIC(BOV), PURE EV), EV Type (ELECTRIC(BOV), PURE EV) Wise Calendar Year and Fuel Data for Karnataka (2022-2026)\\n\\nCalendar Year",
+       "ELECTRIC(BOV)",
+       "PURE EV",
+       "Total"
+      ],
+      "rows": [
+       [
+        "2022",
+        "95768",
+        "1",
+        "95769"
+       ],
+       [
+        "2023",
+        "152713",
+        "1",
+        "152714"
+       ],
+       [
+        "2024",
+        "128481",
+        "50744",
+        "179225"
+       ],
+       [
+        "2025",
+        "48234",
+        "155459",
+        "203693"
+       ],
+       [
+        "2026",
+        "30149",
+        "220840",
+        "250989"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S02",
@@ -106,6 +154,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -120,8 +169,17 @@
    "retrieved_at": "Original download not recorded; source URL verified 2026-10-25 (re-download byte-identical)",
    "status": "verified_and_acquired",
    "limitations": "Aggregate only: Karnataka 6,097 public charging stations installed; national total 29,277. Unit is 'public charging stations' (not chargers or connectors); installed, not operational. The parliamentary question number and reply date are not in the file (news reports cite a Lok Sabha written reply; not verified).",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S03_mop_karnataka_public_charging_stations_2025.pdf.pdf",
+     "bytes": 182939,
+     "sha256": "8bcb73a087d414154dd8d768bbfe36c3f8dff7c457c57a8a06dc0cf23daad871",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S03_mop_karnataka_public_charging_stations_2025.pdf.pdf",
+     "preview": null
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S04",
@@ -135,8 +193,17 @@
    "retrieved_at": "Not recorded (local file time 2026-10-24 18:31 +05:30)",
    "status": "acquired_provenance_incomplete",
    "limitations": "2011 counts, not current population. Karnataka has 30 Census 2011 districts (no Vijayanagar). Karnataka district populations sum to the state total 61,095,297 (checked in S09 build).",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S04_census_2011_district_population_area.xlsx.xlsx",
+     "bytes": 2235660,
+     "sha256": "6b649697ed5993da834b674173dab68e1ef9abb97e234155a80884c2fa4584f5",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S04_census_2011_district_population_area.xlsx.xlsx",
+     "preview": null
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S05",
@@ -222,6 +289,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -302,6 +370,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -316,8 +385,80 @@
    "retrieved_at": "2026-10-24T13:32:06Z",
    "status": "verified_and_acquired",
    "limitations": "Schema: 129 columns = id, year, state_name, state_code, district_name, district_code + 123 NFHS indicators (mostly % of population/households/women/men; sex ratios per 1,000). Demographic columns include population_under_15, population_under_5, population_60plus, sex_ratio_total, sex_ratio_birth, population_electricity, women_literate, households_bank_account, women/men_ever_used_internet. Contains NO population counts or totals, so it cannot replace Census 2011 counts. Sample-survey estimates with sampling error; no confidence intervals or sample sizes in the file. Indicators vary by round (e.g. population_60plus, population_under_5 blank for all Karnataka districts in 2015-16; households_clean_cooking_fuel, population_improved_sanitation blank in 2023-24). Karnataka has 30 districts; Vijayanagar (LGD 738) is absent and presumably still counted within Ballari (528). Ramanagara appears as Bengaluru South (LGD 631). All 30 Karnataka codes match S06. The 2023-24 round label and its definitions are not verified against an official IIPS release. Third-party compilation, not the IIPS original.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S07_idp_nfhs_district_indicators.csv",
+     "bytes": 1175920,
+     "sha256": "dc9186d6f11758837f29d187d62c5844523d058fb2bf233cee0f5b309284664b",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S07_idp_nfhs_district_indicators.csv",
+     "preview": {
+      "columns": [
+       "id",
+       "year",
+       "state_name",
+       "state_code",
+       "district_name",
+       "district_code",
+       "women_15_19_anaemic",
+       "women_15_49_anaemic"
+      ],
+      "rows": [
+       [
+        "1",
+        "2015-16",
+        "Andaman and Nicobar Islands",
+        "35",
+        "Nicobars",
+        "603",
+        "66.2",
+        "55.2"
+       ],
+       [
+        "2",
+        "2019-21",
+        "Andaman and Nicobar Islands",
+        "35",
+        "Nicobars",
+        "603",
+        "48.0",
+        "38.3"
+       ],
+       [
+        "3",
+        "2023-24",
+        "Andaman and Nicobar Islands",
+        "35",
+        "Nicobars",
+        "603",
+        "",
+        ""
+       ],
+       [
+        "4",
+        "2015-16",
+        "Andaman and Nicobar Islands",
+        "35",
+        "North And Middle Andaman",
+        "632",
+        "67.7",
+        "64.7"
+       ],
+       [
+        "5",
+        "2019-21",
+        "Andaman and Nicobar Islands",
+        "35",
+        "North And Middle Andaman",
+        "632",
+        "47.8",
+        "62.1"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S08",
@@ -403,6 +544,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -417,8 +559,80 @@
    "retrieved_at": "2026-10-24",
    "status": "derived",
    "limitations": "51 columns; units, periods and source columns per column are in the dictionary file. Join keys: spine = S06 Karnataka rows; S07 and S08 on LGD district_code; S04 and 2011 boundaries on census_2011_district_code from S06. S01 VAHAN NOT INCLUDED: it holds only state-level calendar-year totals (2022-2026), with no district or RTO field. Vijayanagar (LGD 738): Census 2011, OSM-count, NFHS and Mission Antyodaya columns all missing; Ballari (528) values cover the pre-split area; nothing allocated; both flagged in boundary_note. Bengaluru South (631) appears as Ramanagara in S04/S06/S08. osm_mapped_charging_records counts OSM amenity=charging_station records inside 2011 district polygons: mapped records only, not installed, operational or official counts (67 records statewide, 55 in Bengaluru Urban). Census 2011 values are 2011 counts, not current population. NFHS values are sample-survey percentages without confidence intervals; some indicators are absent for a whole round (columns entirely blank, e.g. nfhs_2015_16 literacy/internet/bank, nfhs_2023_24 sex_ratio_total and women_literate). Mission Antyodaya columns are counts of rural villages, not road length. ma2020_all_weather_road_share is the only computed field (all_weather_road / villages_surveyed). Missing values left blank. No current population, charger status, grid capacity or EV demand is inferred.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S09_karnataka_district_indicators.csv",
+     "bytes": 9314,
+     "sha256": "ec4175a1eb76edd50f625ff56536749cde747da8cc62a5478790021b49b47b81",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S09_karnataka_district_indicators.csv",
+     "preview": {
+      "columns": [
+       "lgd_district_code",
+       "lgd_district_name",
+       "census_2011_district_code",
+       "boundary_note",
+       "census_2011_name",
+       "census_2011_population_total",
+       "census_2011_population_rural",
+       "census_2011_population_urban"
+      ],
+      "rows": [
+       [
+        "524",
+        "Bagalkote",
+        "556",
+        "",
+        "Bagalkot",
+        "1889752",
+        "1291906",
+        "597846"
+       ],
+       [
+        "525",
+        "Bengaluru Urban",
+        "572",
+        "",
+        "Bangalore",
+        "9621551",
+        "871607",
+        "8749944"
+       ],
+       [
+        "526",
+        "Bengaluru Rural",
+        "583",
+        "",
+        "Bangalore Rural",
+        "990923",
+        "722179",
+        "268744"
+       ],
+       [
+        "527",
+        "Belagavi",
+        "555",
+        "",
+        "Belgaum",
+        "4779661",
+        "3568466",
+        "1211195"
+       ],
+       [
+        "528",
+        "Ballari",
+        "565",
+        "Census 2011 values and 2011-boundary OSM counts cover pre-split Ballari, includ…",
+        "Bellary",
+        "2452595",
+        "1532356",
+        "920239"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S10",
@@ -562,6 +776,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -648,6 +863,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -734,6 +950,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -749,7 +966,8 @@
    "status": "inaccessible",
    "limitations": "Blocked until a team member registers an API key and stores it in .env (never in the repo).",
    "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "terms_confirmed": false,
+   "note": "No file is held in this project. Get it from the publisher."
   },
   {
    "id": "S14",
@@ -764,7 +982,8 @@
    "status": "verified_but_not_acquired",
    "limitations": "RTO x class x month granularity is described by the publisher but NOT verified: no file was obtained or opened. Licence not specified.",
    "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "terms_confirmed": false,
+   "note": "No file is held in this project. Get it from the publisher."
   },
   {
    "id": "S15",
@@ -778,8 +997,67 @@
    "retrieved_at": "2026-10-25T14:12:21Z",
    "status": "verified_and_acquired",
    "limitations": "Fields: CPO Name, Govt/Private, State, District, City/Village, Location, Latitude, Longitude, Types of Chargers Installed/Connector, Charger Rating, Connector Rating, No. of Connector. One row = one charger entry, not a station: 39,641 rows vs 29,277 in the file name; distinct (state, location, coordinates) = 29,376. No operating status, no date per record, rating unit not stated. State names inconsistent in case/spelling (46 variants). Some coordinates are invalid (see S18).",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S15_bee_ev_public_charging_stations_29277_2026-10-25.pdf",
+     "bytes": 7942286,
+     "sha256": "f519218fa96a04f57b3c56e919a8045133e7df1307a77710cca0076ab25b6882",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S15_bee_ev_public_charging_stations_29277_2026-10-25.pdf",
+     "preview": null
+    },
+    {
+     "name": "S15_bee_ev_public_charging_stations_29277_2026-10-25.pdf.manifest.json",
+     "bytes": 719,
+     "sha256": "6e5305e3deaf752da9646542b3aca65e69c12f3ed67d96381f755638d894b505",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S15_bee_ev_public_charging_stations_29277_2026-10-25.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S15"
+       ],
+       [
+        "listing_page",
+        "https://www.beeindia.gov.in/show_content.php?lang=1&level=2&lid=67&ls_id=345"
+       ],
+       [
+        "link_text",
+        "EV Public Charging Stations Data till 26th October 2025 (Click to view the deta…"
+       ],
+       [
+        "url",
+        "https://www.beeindia.gov.in/WriteReadData/RTF1984/EV_PCS_Data_29277.pdf"
+       ],
+       [
+        "http_headers",
+        "{\"Last-Modified\": \"Wed, 22 Apr 2026 09:26:09 GMT\", \"ETag\": \"\\\"79308e-650091f38a…"
+       ],
+       [
+        "retrieved_at",
+        "2026-10-25T14:12:21Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S15_bee_ev_public_charging_stations_29277_2026-10-25.pdf"
+       ],
+       [
+        "sha256",
+        "f519218fa96a04f57b3c56e919a8045133e7df1307a77710cca0076ab25b6882"
+       ],
+       [
+        "bytes",
+        "7942286"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S16",
@@ -793,8 +1071,80 @@
    "retrieved_at": "2026-10-25",
    "status": "derived",
    "limitations": "Staging layer: every table row, all states. Only change: line breaks inside cells (PDF word wrap) joined with a space; 1 header row dropped; 0 blank rows. No filtering, cleaning or deduplication.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S16_bee_pcs_rows_all_states.csv",
+     "bytes": 7300053,
+     "sha256": "91d13b52ff6aac6e325ed2e441c9f0c33050cfb48e7963bec4346c63fcb8ab9a",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S16_bee_pcs_rows_all_states.csv",
+     "preview": {
+      "columns": [
+       "source_row_id",
+       "page",
+       "row_on_page",
+       "cpo_name",
+       "govt_private",
+       "state",
+       "district",
+       "city_village"
+      ],
+      "rows": [
+       [
+        "S15-p0001-r02",
+        "1",
+        "2",
+        "IOCL",
+        "Govt.",
+        "Andaman & Nicobar",
+        "South Andamans",
+        "South Andaman"
+       ],
+       [
+        "S15-p0001-r03",
+        "1",
+        "3",
+        "IOCL",
+        "Govt.",
+        "Andaman & Nicobar",
+        "South Andamans",
+        "South Andaman"
+       ],
+       [
+        "S15-p0001-r04",
+        "1",
+        "4",
+        "IOCL",
+        "Govt.",
+        "Andaman & Nicobar",
+        "South Andamans",
+        "South Andaman"
+       ],
+       [
+        "S15-p0001-r05",
+        "1",
+        "5",
+        "Tata Power",
+        "Private",
+        "Andaman & Nicobar",
+        "South Andamans",
+        "Port Blair"
+       ],
+       [
+        "S15-p0001-r06",
+        "1",
+        "6",
+        "Ather",
+        "Private",
+        "Andhra Pradesh",
+        "Tirupati",
+        "Tirupati"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S17",
@@ -808,8 +1158,67 @@
    "retrieved_at": "2026-10-25T14:22:35Z",
    "status": "verified_and_acquired",
    "limitations": "Aggregate only: Karnataka 6,096 EVCS installed (751 fast, 5,345 slow); India 29,151 (8,805 fast, 20,346 slow). Scope 'installed during the last five years'; definition of fast/slow not given on the page. Reply given in the Lok Sabha by the Minister of State for Heavy Industries; question number not on the page.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S17_pib_mhi_lok_sabha_evcs_statewise_2025-12-16.html",
+     "bytes": 307923,
+     "sha256": "4340a7fd8c3d157ef863d0d3e7d45158c37f11cc25fd627817b807ef6719cb83",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S17_pib_mhi_lok_sabha_evcs_statewise_2025-12-16.html",
+     "preview": null
+    },
+    {
+     "name": "S17_pib_mhi_lok_sabha_evcs_statewise_2025-12-16.html.manifest.json",
+     "bytes": 565,
+     "sha256": "a6a2ca09dda642a99c2dbc47eda0eed848d32fdc8857a54f3ce23b55f31d4db5",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S17_pib_mhi_lok_sabha_evcs_statewise_2025-12-16.html.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S17"
+       ],
+       [
+        "url",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2204635&reg=3&lang=1"
+       ],
+       [
+        "publisher",
+        "Press Information Bureau (Ministry of Heavy Industries release)"
+       ],
+       [
+        "posted_on",
+        "16 DEC 2025 3:53PM (as printed on the page)"
+       ],
+       [
+        "retrieved_at",
+        "2026-10-25T14:22:35Z"
+       ],
+       [
+        "retrieval_method",
+        "curl -L (User-Agent Mozilla/5.0), saved unchanged"
+       ],
+       [
+        "local_filename",
+        "data/raw/S17_pib_mhi_lok_sabha_evcs_statewise_2025-12-16.html"
+       ],
+       [
+        "sha256",
+        "4340a7fd8c3d157ef863d0d3e7d45158c37f11cc25fd627817b807ef6719cb83"
+       ],
+       [
+        "bytes",
+        "307923"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S18",
@@ -823,8 +1232,80 @@
    "retrieved_at": "2026-10-25",
    "status": "derived",
    "limitations": "8246 rows, 8512 connectors. Station groupings are derived, not official: derived grouping range 6,069–6,150 (coordinates only 6,069; CPO + coordinates 6,077; location + coordinates 6,146; CPO + location + coordinates 6,150, or 6,137 with valid coordinates only); station_key uses CPO + location + coordinates (6,150). Official counts 6,096-6,097 (S03, S17) are a separate measure. Coordinates valid 8232; latitude=longitude 6; outside Karnataka polygons 8 (flagged, never corrected). Exact duplicate rows: 456 groups, 1921 surplus rows (kept; may be identical chargers). Stated district matched to LGD for all rows via 4 explicit aliases; stated vs point district: agree 7,966, agree_pre_split 19, disagree 247 (mostly stated Bengaluru Urban), not assessable 14. No operating status in source (0 known, 0 confirmed operational). Rating unit not stated.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S18_karnataka_bee_pcs_rows.csv",
+     "bytes": 2448599,
+     "sha256": "1aa68d4b9b245f5ac719b518e2fcc4beadaa0dfa8120c1faaac9962759ef0cb7",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S18_karnataka_bee_pcs_rows.csv",
+     "preview": {
+      "columns": [
+       "source_row_id",
+       "page",
+       "row_on_page",
+       "cpo_name",
+       "govt_private",
+       "state",
+       "district",
+       "city_village"
+      ],
+      "rows": [
+       [
+        "S15-p0303-r14",
+        "303",
+        "14",
+        "Ather",
+        "Private",
+        "Karnataka",
+        "Mysuru",
+        "Mysuru"
+       ],
+       [
+        "S15-p0303-r15",
+        "303",
+        "15",
+        "Ather",
+        "Private",
+        "Karnataka",
+        "Mysuru",
+        "Mysuru"
+       ],
+       [
+        "S15-p0303-r16",
+        "303",
+        "16",
+        "Ather",
+        "Private",
+        "Karnataka",
+        "Mysuru",
+        "Mysuru"
+       ],
+       [
+        "S15-p0303-r17",
+        "303",
+        "17",
+        "Ather",
+        "Private",
+        "Karnataka",
+        "Mysuru",
+        "Mysuru"
+       ],
+       [
+        "S15-p0303-r18",
+        "303",
+        "18",
+        "Ather",
+        "Private",
+        "Karnataka",
+        "Mysuru",
+        "Mysuru"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S19",
@@ -838,8 +1319,80 @@
    "retrieved_at": "2026-10-25",
    "status": "derived",
    "limitations": "Candidate sites = identical coordinates: 6056; single-linkage clusters within 25 m: 4636 (lower bound; 8005 nearby pairs, mostly UJOY light-EV points metres apart). OSM overlap by proximity only: 17 of 67 OSM records have a BEE site within 100 m; 21 BEE sites have an OSM record within 100 m. Not an identity match.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S19_karnataka_bee_pcs_sites.csv",
+     "bytes": 625179,
+     "sha256": "ae5cd1e594eba7eadb7cfa4c1005c18c86ec2a8c988fad7889da22f64c26720e",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S19_karnataka_bee_pcs_sites.csv",
+     "preview": {
+      "columns": [
+       "site_id",
+       "latitude",
+       "longitude",
+       "source_rows",
+       "connectors",
+       "station_keys",
+       "cpo_names",
+       "lgd_district_code_stated"
+      ],
+      "rows": [
+       [
+        "KA-BEE-S00001",
+        "12.268623",
+        "76.632260",
+        "1",
+        "1",
+        "1",
+        "Ather",
+        "545"
+       ],
+       [
+        "KA-BEE-S00002",
+        "12.298036",
+        "76.663958",
+        "1",
+        "1",
+        "1",
+        "Ather",
+        "545"
+       ],
+       [
+        "KA-BEE-S00003",
+        "12.298881",
+        "76.630549",
+        "1",
+        "1",
+        "1",
+        "Ather",
+        "545"
+       ],
+       [
+        "KA-BEE-S00004",
+        "12.304980",
+        "76.635125",
+        "1",
+        "1",
+        "1",
+        "Ather",
+        "545"
+       ],
+       [
+        "KA-BEE-S00005",
+        "12.325053",
+        "76.611337",
+        "2",
+        "2",
+        "1",
+        "Ather",
+        "545"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S20",
@@ -854,7 +1407,8 @@
    "status": "acquired_provenance_incomplete",
    "limitations": "2011 boundaries: no Vijayanagar (inside 2011 Ballari). Community-digitised; accuracy near state borders not assessed (8 BEE points fall just outside Karnataka polygons). Not current LGD boundaries.",
    "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "terms_confirmed": false,
+   "note": "No file is held in this project. Get it from the publisher."
   },
   {
    "id": "S21",
@@ -964,6 +1518,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -1178,6 +1733,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -1824,6 +2380,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -1960,6 +2517,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -1975,7 +2533,8 @@
    "status": "verified_and_acquired",
    "limitations": "Official, by vehicle category only: no fuel or EV split and no RTO split. Gives stock at start, new registrations in the month, stock at end. The file published as 'KAR AUG 2026' repeats the September 2026 figures; August 2026 is derived from the July closing and September opening stocks (184,532). April 2025 opening stock is rebased (32,930,363 vs March closing 33,471,365). Statements are lower than the VAHAN dashboard in every compared month (S32); cause not published. Values transcribed for the evidence package (TOTAL (A)+(B), new registrations): Sep 2026 181,753; Dec 2025 130,313.",
    "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "terms_confirmed": false,
+   "note": "No file is held in this project. Get it from the publisher."
   },
   {
    "id": "S26",
@@ -2123,6 +2682,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -2259,6 +2819,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -2477,6 +3038,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -2492,7 +3054,8 @@
    "status": "verified_and_acquired",
    "limitations": "The export title states office and year but not the fuel filter; the filter is recorded in each batch manifest and checked by totals (e.g. KA5 2025 BEV 22,381 = S28). Values change after month end. The dashboard counts registrations by registering office, not owner location. Vehicle class labels are VAHAN's.",
    "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "terms_confirmed": false,
+   "note": "No file is held in this project. Get it from the publisher."
   },
   {
    "id": "S30",
@@ -2506,8 +3069,75 @@
    "retrieved_at": "2026-10-26T14:41:29Z",
    "status": "verified_and_acquired",
    "limitations": "Table 27 lists 66 offices (KA57 and KA99 absent); Table 28/29 district columns use pre-split Ballari. Section 3.3: Vahan applications may be filed at any office in the state irrespective of residence or business.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S30_ka_transport_annual_report_2021-22_english.pdf",
+     "bytes": 11716429,
+     "sha256": "1fee7b3b73fc3c24d2bc6f628dbf7d4a6a96cebf1dc944387a8e0a207e43f4c0",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S30_ka_transport_annual_report_2021-22_english.pdf",
+     "preview": null
+    },
+    {
+     "name": "S30_ka_transport_annual_report_2021-22_english.pdf.manifest.json",
+     "bytes": 634,
+     "sha256": "ce38a6ebf9f9ac6e0a3938c1b403aa510c236d5964006436d4e0471976b47872",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S30_ka_transport_annual_report_2021-22_english.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S30"
+       ],
+       [
+        "document",
+        "kt_annual_report_2021_22_en"
+       ],
+       [
+        "source_url",
+        "https://transport.karnataka.gov.in/storage/pdf-files/annual%20report%202022-202…"
+       ],
+       [
+        "final_url",
+        "https://transport.karnataka.gov.in/storage/pdf-files/annual%20report%202022-202…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/pdf"
+       ],
+       [
+        "last_modified",
+        "Thu, 14 Jul 2022 06:20:12 GMT"
+       ],
+       [
+        "retrieved_at",
+        "2026-10-26T14:41:29Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S30_ka_transport_annual_report_2021-22_english.pdf"
+       ],
+       [
+        "bytes",
+        "11716429"
+       ],
+       [
+        "sha256",
+        "1fee7b3b73fc3c24d2bc6f628dbf7d4a6a96cebf1dc944387a8e0a207e43f4c0"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S31",
@@ -2521,8 +3151,68 @@
    "retrieved_at": "2026-10-26",
    "status": "derived",
    "limitations": "Grouping is the department's statistical grouping as of 2021-22; later changes not checked.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S31_rto_district_grouping_check.json",
+     "bytes": 14990,
+     "sha256": "58892b88159a86e7b5a77ffa87d7b8bc5b8b25f70667fb584c6121cd35537df3",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S31_rto_district_grouping_check.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "units",
+        "{\"524\": {\"report_columns\": [\"524\"], \"offices\": [\"KA29\", \"KA48\"], \"offices_not_i…"
+       ],
+       [
+        "units_matched",
+        "29"
+       ],
+       [
+        "units_total",
+        "29"
+       ],
+       [
+        "report_columns_not_covered",
+        "[]"
+       ],
+       [
+        "table27_offices",
+        "66"
+       ],
+       [
+        "table27_offices_unassigned",
+        "[]"
+       ],
+       [
+        "table28_minus_table27_stock",
+        "4573"
+       ],
+       [
+        "stock_residual_in_units_with_off_table_offices",
+        "4573"
+       ],
+       [
+        "table28_stock_sum",
+        "27274117"
+       ],
+       [
+        "table29_new_sum",
+        "1150335"
+       ],
+       [
+        "inputs_sha256",
+        "{\"S30_ka_transport_annual_report_2021-22_english.pdf\": \"1fee7b3b73fc3c24d2bc6f6…"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S32",
@@ -2536,8 +3226,198 @@
    "retrieved_at": "2026-10-26",
    "status": "derived",
    "limitations": "The cause of the systematic VAHAN-vs-statement offset is not published.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S32_ka_monthly_total_reconciliation.csv",
+     "bytes": 3588,
+     "sha256": "29631ddcd7257517f2ece2efc95b035c7c950066ed45c6982f4fe3973e7cb67c",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S32_ka_monthly_total_reconciliation.csv",
+     "preview": {
+      "columns": [
+       "month",
+       "official_new_registrations",
+       "official_basis",
+       "vahan_now_all_fuel",
+       "s24_all_fuel",
+       "vahan_minus_official",
+       "vahan_minus_official_pct",
+       "vahan_minus_s24"
+      ],
+      "rows": [
+       [
+        "2022-01",
+        "",
+        "",
+        "110312",
+        "110313",
+        "",
+        "",
+        "-1"
+       ],
+       [
+        "2022-02",
+        "",
+        "",
+        "106542",
+        "106542",
+        "",
+        "",
+        "0"
+       ],
+       [
+        "2022-03",
+        "",
+        "",
+        "130995",
+        "130996",
+        "",
+        "",
+        "-1"
+       ],
+       [
+        "2022-04",
+        "",
+        "",
+        "140676",
+        "140674",
+        "",
+        "",
+        "2"
+       ],
+       [
+        "2022-05",
+        "",
+        "",
+        "117082",
+        "117085",
+        "",
+        "",
+        "-3"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S32_missing_rto_month_register.csv",
+     "bytes": 6077,
+     "sha256": "06264b62a6fabfb92957dfa5b7acc030b1d118e70591bee585e15b36f92a2aea",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S32_missing_rto_month_register.csv",
+     "preview": {
+      "columns": [
+       "rto_code",
+       "month_end_date",
+       "s24_rows",
+       "vahan_all_fuel",
+       "vahan_bev",
+       "status",
+       "evidence"
+      ],
+      "rows": [
+       [
+        "KA45",
+        "2025-11-30",
+        "0",
+        "983",
+        "45",
+        "vahan_reports_registrations",
+        "S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA45_2025.xlsx; S29_vahan…"
+       ],
+       [
+        "KA45",
+        "2025-12-31",
+        "0",
+        "704",
+        "30",
+        "vahan_reports_registrations",
+        "S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA45_2025.xlsx; S29_vahan…"
+       ],
+       [
+        "KA45",
+        "2026-01-31",
+        "0",
+        "1116",
+        "43",
+        "vahan_reports_registrations",
+        "S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA45_2026.xlsx; S29_vahan…"
+       ],
+       [
+        "KA45",
+        "2026-02-28",
+        "0",
+        "942",
+        "39",
+        "vahan_reports_registrations",
+        "S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA45_2026.xlsx; S29_vahan…"
+       ],
+       [
+        "KA45",
+        "2026-03-31",
+        "0",
+        "1093",
+        "66",
+        "vahan_reports_registrations",
+        "S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA45_2026.xlsx; S29_vahan…"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S32_summary.json",
+     "bytes": 2659,
+     "sha256": "400779f25adaf4a1ceda155686a45d9031bf955f9777cf5b4b70607e1b157c36",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S32_summary.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "statements",
+        "42"
+       ],
+       [
+        "statement_notes",
+        "[\"S25_ka_transport_monthly_statement_KAR_2025-04.pdf: opening stock 32930363 di…"
+       ],
+       [
+        "official_months",
+        "42"
+       ],
+       [
+        "official_derived_from_stock",
+        "[\"2026-08\"]"
+       ],
+       [
+        "vahan_minus_official_pct",
+        "{\"months\": 42, \"min\": 0.05, \"median\": 1.17, \"max\": 2.42, \"months_vahan_higher\":…"
+       ],
+       [
+        "bev_triangulation",
+        "{\"2022\": {\"s01_export\": 95769, \"s24\": 95770, \"vahan_now_same_months\": 95770, \"m…"
+       ],
+       [
+        "missing_rto_months",
+        "33"
+       ],
+       [
+        "missing_status",
+        "{\"vahan_reports_registrations\": 16, \"vahan_reports_zero\": 17}"
+       ],
+       [
+        "sources",
+        "{\"state_fuel_month\": \"S29_vahan_dashboard_ka_state_fuel_month_2026-10-26\", \"all…"
+       ],
+       [
+        "outputs_sha256",
+        "{\"S32_ka_monthly_total_reconciliation.csv\": \"29631ddcd7257517f2ece2efc95b035c7c…"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S33",
@@ -2551,8 +3431,75 @@
    "retrieved_at": "2026-10-26T15:03:51Z",
    "status": "verified_and_acquired",
    "limitations": "Placement norms are advisory: clause 11 says they 'may be adopted'.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S33_mop_evci_guidelines_2024-09-17.pdf",
+     "bytes": 6693742,
+     "sha256": "12a17ee94f0b5472b1167d04d2799116f2b18fe95602504523ec2bb6245691b6",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S33_mop_evci_guidelines_2024-09-17.pdf",
+     "preview": null
+    },
+    {
+     "name": "S33_mop_evci_guidelines_2024-09-17.pdf.manifest.json",
+     "bytes": 574,
+     "sha256": "a9ed6e0110b39e81a8bbedd81c4f5c7f2ead27bfcb954c3f8807bbfe564da0bd",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S33_mop_evci_guidelines_2024-09-17.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S33"
+       ],
+       [
+        "document",
+        "mop_evci_guidelines_2024"
+       ],
+       [
+        "source_url",
+        "https://beeindia.gov.in/WriteReadData/L45218/2841453721548450.pdf"
+       ],
+       [
+        "final_url",
+        "https://beeindia.gov.in/WriteReadData/L45218/2841453721548450.pdf"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/pdf"
+       ],
+       [
+        "last_modified",
+        "Fri, 22 May 2026 10:18:38 GMT"
+       ],
+       [
+        "retrieved_at",
+        "2026-10-26T15:03:51Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S33_mop_evci_guidelines_2024-09-17.pdf"
+       ],
+       [
+        "bytes",
+        "6693742"
+       ],
+       [
+        "sha256",
+        "12a17ee94f0b5472b1167d04d2799116f2b18fe95602504523ec2bb6245691b6"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S34",
@@ -2566,8 +3513,140 @@
    "retrieved_at": "2026-10-26T15:03:51Z; 2026-10-26T15:03:52Z",
    "status": "verified_and_acquired",
    "limitations": "Eligible is not sanctioned. Subsidy = % of BEE benchmark cost or actual cost, whichever is lower; refundable deposits excluded. MHI letter dated 29.10.2025 on the same page is a scanned image and was not read.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S34_mhi_pm_edrive_ev_pcs_operational_guidelines_2025-09-26.pdf",
+     "bytes": 724945,
+     "sha256": "1834446668dd31000ce4f53ee6f5b97197bf434efe19aa2c472475d5546c5719",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S34_mhi_pm_edrive_ev_pcs_operational_guidelines_2025-09-26.pdf",
+     "preview": null
+    },
+    {
+     "name": "S34_mhi_pm_edrive_ev_pcs_faq.pdf",
+     "bytes": 30270,
+     "sha256": "a36372cacfd10992855f9c8964c1104f4f4a255a25d25985ed1492588af4ea8f",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S34_mhi_pm_edrive_ev_pcs_faq.pdf",
+     "preview": null
+    },
+    {
+     "name": "S34_mhi_pm_edrive_ev_pcs_operational_guidelines_2025-09-26.pdf.manifest.json",
+     "bytes": 678,
+     "sha256": "fdbf03876ad1efb79aecece80bcb96ca66e814db3c6dcb8dfa9dda76b7e3a291",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S34_mhi_pm_edrive_ev_pcs_operational_guidelines_2025-09-26.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S34"
+       ],
+       [
+        "document",
+        "mhi_pm_edrive_ev_pcs_guidelines"
+       ],
+       [
+        "source_url",
+        "https://pmedrive.heavyindustries.gov.in/docs/policy_document/EV%20PCS%20operati…"
+       ],
+       [
+        "final_url",
+        "https://pmedrive.heavyindustries.gov.in/docs/policy_document/EV%20PCS%20operati…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/pdf"
+       ],
+       [
+        "last_modified",
+        "Fri, 26 Sep 2025 15:01:53 GMT"
+       ],
+       [
+        "retrieved_at",
+        "2026-10-26T15:03:51Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S34_mhi_pm_edrive_ev_pcs_operational_guidelines_2025-09-26.pdf"
+       ],
+       [
+        "bytes",
+        "724945"
+       ],
+       [
+        "sha256",
+        "1834446668dd31000ce4f53ee6f5b97197bf434efe19aa2c472475d5546c5719"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S34_mhi_pm_edrive_ev_pcs_faq.pdf.manifest.json",
+     "bytes": 704,
+     "sha256": "bea7177c83fc82aa54030e3e9cead845c918a930234c4b84be127501e06d87a8",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S34_mhi_pm_edrive_ev_pcs_faq.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S34"
+       ],
+       [
+        "document",
+        "mhi_pm_edrive_ev_pcs_faq"
+       ],
+       [
+        "source_url",
+        "https://pmedrive.heavyindustries.gov.in/docs/policy_document/FAQs-Operational%2…"
+       ],
+       [
+        "final_url",
+        "https://pmedrive.heavyindustries.gov.in/docs/policy_document/FAQs-Operational%2…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/pdf"
+       ],
+       [
+        "last_modified",
+        "Tue, 23 Dec 2025 15:20:30 GMT"
+       ],
+       [
+        "retrieved_at",
+        "2026-10-26T15:03:52Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S34_mhi_pm_edrive_ev_pcs_faq.pdf"
+       ],
+       [
+        "bytes",
+        "30270"
+       ],
+       [
+        "sha256",
+        "a36372cacfd10992855f9c8964c1104f4f4a255a25d25985ed1492588af4ea8f"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S35",
@@ -2581,8 +3660,182 @@
    "retrieved_at": "2026-10-26",
    "status": "derived",
    "limitations": "Registering office, not owner location. Cells VAHAN prints as 0 are omitted from the long table.",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S35_ka_bev_rto_class_month.csv",
+     "bytes": 502334,
+     "sha256": "3b30331104d21fc69be98795edd7659d5efe7df6f640395a200e9ba12fb3d77e",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S35_ka_bev_rto_class_month.csv",
+     "preview": {
+      "columns": [
+       "month_end_date",
+       "rto_code",
+       "vehicle_class",
+       "bev_registrations"
+      ],
+      "rows": [
+       [
+        "2022-01-31",
+        "KA1",
+        "M-CYCLE/SCOOTER",
+        "118"
+       ],
+       [
+        "2022-01-31",
+        "KA1",
+        "MOTOR CAR",
+        "6"
+       ],
+       [
+        "2022-01-31",
+        "KA1",
+        "MOTORISED CYCLE (CC > 25CC)",
+        "9"
+       ],
+       [
+        "2022-01-31",
+        "KA1",
+        "THREE WHEELER (GOODS)",
+        "1"
+       ],
+       [
+        "2022-01-31",
+        "KA2",
+        "M-CYCLE/SCOOTER",
+        "211"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S35_rto_month_check.csv",
+     "bytes": 135808,
+     "sha256": "a75fdd4d58d3410def4e7c4e9bde4fef86d9d07207e66c232046025d64fcfb4b",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S35_rto_month_check.csv",
+     "preview": {
+      "columns": [
+       "month_end_date",
+       "rto_code",
+       "s35_bev_total",
+       "s26_bev",
+       "s26_rto_has_rows",
+       "difference",
+       "status"
+      ],
+      "rows": [
+       [
+        "2022-01-31",
+        "KA1",
+        "134",
+        "134",
+        "yes",
+        "0",
+        "equal"
+       ],
+       [
+        "2022-02-28",
+        "KA1",
+        "195",
+        "195",
+        "yes",
+        "0",
+        "equal"
+       ],
+       [
+        "2022-03-31",
+        "KA1",
+        "242",
+        "242",
+        "yes",
+        "0",
+        "equal"
+       ],
+       [
+        "2022-04-30",
+        "KA1",
+        "255",
+        "255",
+        "yes",
+        "0",
+        "equal"
+       ],
+       [
+        "2022-05-31",
+        "KA1",
+        "184",
+        "184",
+        "yes",
+        "0",
+        "equal"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S35_summary.json",
+     "bytes": 1941,
+     "sha256": "7ffad6c868a8a1db296a0ee73dd62ec3dc84b4441ee6ff6413c9589c5d636bff",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S35_summary.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "source_batch",
+        "S29_vahan_dashboard_ka_bev_class_month_2026-10-26"
+       ],
+       [
+        "fuel_filter",
+        "{\"4\": \"ELECTRIC(BOV)\", \"23\": \"PURE EV\"}"
+       ],
+       [
+        "offices",
+        "68"
+       ],
+       [
+        "years",
+        "[2022, 2023, 2024, 2025, 2026]"
+       ],
+       [
+        "exports",
+        "340"
+       ],
+       [
+        "missing_exports",
+        "[]"
+       ],
+       [
+        "last_month",
+        "2026-09-30"
+       ],
+       [
+        "rows",
+        "14445"
+       ],
+       [
+        "vehicle_classes",
+        "24"
+       ],
+       [
+        "class_totals",
+        "{\"M-CYCLE/SCOOTER\": 682370, \"MOTOR CAR\": 65683, \"MOTOR CYCLE/SCOOTER-USED FOR H…"
+       ],
+       [
+        "annual_state_bev",
+        "{\"2022\": 95770, \"2023\": 152715, \"2024\": 179238, \"2025\": 203698, \"2026\": 232343}"
+       ],
+       [
+        "rto_month_status",
+        "{\"differs\": 124, \"equal\": 3662, \"office_not_in_s24\": 57, \"s24_month_missing\": 3…"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S37",
@@ -2667,6 +3920,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -2682,7 +3936,8 @@
    "status": "acquired",
    "limitations": "Bengaluru only; stated main charging location (not metered energy); per-segment commercial n not published; chart values transcribed from the PDF text layer",
    "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "terms_confirmed": false,
+   "note": "Copyright CSTEP; the report says it is held for research use and not redistributed."
   },
   {
    "id": "S39",
@@ -2696,8 +3951,79 @@
    "retrieved_at": "2026-12-07T17:51:47Z",
    "status": "acquired",
    "limitations": "Certified test values, not real-world; e-4W not covered; L5 does not separate passenger and goods",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S39_mhi_pmedrive_approved_models_2026-12-07.html",
+     "bytes": 23223635,
+     "sha256": "639251dc73a5e8f6f497d61411d85e84cbc3cbfdcf0403cc540c89f0dd6e3c13",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S39_mhi_pmedrive_approved_models_2026-12-07.html",
+     "preview": null
+    },
+    {
+     "name": "S39_mhi_pmedrive_approved_models_2026-12-07.html.manifest.json",
+     "bytes": 1057,
+     "sha256": "e68da87f884a6dee4b53216953f58e360a4c1a7e9012838a0866b8d7fe6ea4d9",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S39_mhi_pmedrive_approved_models_2026-12-07.html.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S39"
+       ],
+       [
+        "title",
+        "PM E-DRIVE approved xEV models list with brief technical specifications (range,…"
+       ],
+       [
+        "url",
+        "https://pmedrive.heavyindustries.gov.in/models"
+       ],
+       [
+        "publisher",
+        "Ministry of Heavy Industries, Government of India (PM E-DRIVE portal)"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-07T17:51:47Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S39_mhi_pmedrive_approved_models_2026-12-07.html"
+       ],
+       [
+        "sha256",
+        "639251dc73a5e8f6f497d61411d85e84cbc3cbfdcf0403cc540c89f0dd6e3c13"
+       ],
+       [
+        "bytes",
+        "23223635"
+       ],
+       [
+        "licence_or_terms",
+        "Government of India public web page; terms of use not stated on the page (GODL-…"
+       ],
+       [
+        "nature",
+        "certified: per-model values from the scheme's technical eligibility submissions…"
+       ],
+       [
+        "geography",
+        "India (national scheme list)"
+       ],
+       [
+        "retrieved_by",
+        "Claude Code (curl, generic browser user agent)"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S40",
@@ -2711,8 +4037,79 @@
    "retrieved_at": "2026-12-07T17:53:07Z",
    "status": "acquired",
    "limitations": "Manufacturer level and global sales mix, not Karnataka model mix; WLTP test values",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S40_icct_global_automaker_rating_2025_data.xlsx",
+     "bytes": 148454,
+     "sha256": "b2b19a6689e9c806239d2d6b3e7ce7a34ce0ebb0033c54560c87b158338dbb05",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S40_icct_global_automaker_rating_2025_data.xlsx",
+     "preview": null
+    },
+    {
+     "name": "S40_icct_global_automaker_rating_2025_data.xlsx.manifest.json",
+     "bytes": 1024,
+     "sha256": "326ca1782a503bbdbdad9ad54f3ebb8a6d7a3f2da1311701e5551bd09ef945f4",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S40_icct_global_automaker_rating_2025_data.xlsx.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S40"
+       ],
+       [
+        "title",
+        "ICCT Global Automaker Rating 2025, data download (sheet 'Energy consumption': s…"
+       ],
+       [
+        "url",
+        "https://theicct.org/wp-content/uploads/2026/06/GAR-2025_data-download_website.x…"
+       ],
+       [
+        "publisher",
+        "International Council on Clean Transportation (ICCT)"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-07T17:53:07Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S40_icct_global_automaker_rating_2025_data.xlsx"
+       ],
+       [
+        "sha256",
+        "b2b19a6689e9c806239d2d6b3e7ce7a34ce0ebb0033c54560c87b158338dbb05"
+       ],
+       [
+        "bytes",
+        "148454"
+       ],
+       [
+        "licence_or_terms",
+        "ICCT publications are generally released under CC BY-SA 4.0 (licence not restat…"
+       ],
+       [
+        "nature",
+        "certified (WLTP-normalised, manufacturer-level, global sales-weighted); not Kar…"
+       ],
+       [
+        "geography",
+        "Global (manufacturer level)"
+       ],
+       [
+        "retrieved_by",
+        "Claude Code (curl, generic browser user agent)"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S41",
@@ -2726,8 +4123,79 @@
    "retrieved_at": "2026-12-07T17:35:36Z",
    "status": "acquired",
    "limitations": "Not Karnataka; cited values",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S41_wri_india_e_auto_guidebook.pdf",
+     "bytes": 55287773,
+     "sha256": "c8260cca827ebf25f40817f1f8a2286fe8f9332874a7893f84a516499990dd6f",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S41_wri_india_e_auto_guidebook.pdf",
+     "preview": null
+    },
+    {
+     "name": "S41_wri_india_e_auto_guidebook.pdf.manifest.json",
+     "bytes": 841,
+     "sha256": "08538dc63e4a0227d047a057cc56bc6f2c8bbeabcfd89356516e86654c07f3af",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S41_wri_india_e_auto_guidebook.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S41"
+       ],
+       [
+        "title",
+        "WRI India, Enabling the shift to electric auto-rickshaws (e-auto guidebook)."
+       ],
+       [
+        "url",
+        "https://india.wri.org/sites/default/files/E-auto-guidebook_WRI-India.pdf"
+       ],
+       [
+        "publisher",
+        "WRI India"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-07T17:35:36Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S41_wri_india_e_auto_guidebook.pdf"
+       ],
+       [
+        "sha256",
+        "c8260cca827ebf25f40817f1f8a2286fe8f9332874a7893f84a516499990dd6f"
+       ],
+       [
+        "bytes",
+        "55287773"
+       ],
+       [
+        "licence_or_terms",
+        "WRI India publication; licence not restated (WRI publications are commonly CC B…"
+       ],
+       [
+        "nature",
+        "cited/modelled: auto-rickshaw 100-120 km/day (citing Thakur and Pal 2018); Mahi…"
+       ],
+       [
+        "geography",
+        "India; Hyderabad annexure"
+       ],
+       [
+        "retrieved_by",
+        "Claude Code (curl, generic browser user agent)"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S42",
@@ -2741,8 +4209,79 @@
    "retrieved_at": "2026-12-07T17:45:05Z",
    "status": "acquired",
    "limitations": "Assumption, not observation",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S42_icct_india_ridehailing_working_paper_2019-21.pdf",
+     "bytes": 200925,
+     "sha256": "67c17451c9699b4d511391b83eb17e1b1bd95c70086ac5dcc169782e9db57adb",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S42_icct_india_ridehailing_working_paper_2019-21.pdf",
+     "preview": null
+    },
+    {
+     "name": "S42_icct_india_ridehailing_working_paper_2019-21.pdf.manifest.json",
+     "bytes": 868,
+     "sha256": "bb465f7b3f6716e8ea4380bc69fc00acecc93a36a4f0ab3d633f1b0ac0fc9bab",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S42_icct_india_ridehailing_working_paper_2019-21.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S42"
+       ],
+       [
+        "title",
+        "ICCT Working Paper 2019-21: electrifying ride-hailing vehicles in India."
+       ],
+       [
+        "url",
+        "https://theicct.org/wp-content/uploads/2021/06/India-Ridehailing-Working-Paper-…"
+       ],
+       [
+        "publisher",
+        "International Council on Clean Transportation (ICCT)"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-07T17:45:05Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S42_icct_india_ridehailing_working_paper_2019-21.pdf"
+       ],
+       [
+        "sha256",
+        "67c17451c9699b4d511391b83eb17e1b1bd95c70086ac5dcc169782e9db57adb"
+       ],
+       [
+        "bytes",
+        "200925"
+       ],
+       [
+        "licence_or_terms",
+        "ICCT working paper (generally CC BY-SA 4.0; verify)."
+       ],
+       [
+        "nature",
+        "assumption: 'assumed ... travel an average of 200 km per day for 317 days a yea…"
+       ],
+       [
+        "geography",
+        "India (national planning assumption)"
+       ],
+       [
+        "retrieved_by",
+        "Claude Code (curl, generic browser user agent)"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S43",
@@ -2756,8 +4295,79 @@
    "retrieved_at": "2026-12-07T17:35:37Z",
    "status": "acquired",
    "limitations": "Kochi, not Karnataka",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S43_ceew_kochi_e3w_auto_rickshaw_electrification.pdf",
+     "bytes": 2344617,
+     "sha256": "3d79b54f03e4a3e4c942292314795c31941607d9fb063f08b1771a9c2b1cfd1e",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S43_ceew_kochi_e3w_auto_rickshaw_electrification.pdf",
+     "preview": null
+    },
+    {
+     "name": "S43_ceew_kochi_e3w_auto_rickshaw_electrification.pdf.manifest.json",
+     "bytes": 883,
+     "sha256": "d2eacc97546d3632eb133e4e4121da1705a8c9171e4cb0cf4c474d601f219c85",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S43_ceew_kochi_e3w_auto_rickshaw_electrification.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S43"
+       ],
+       [
+        "title",
+        "CEEW, electrification of the 3-wheeler auto-rickshaw market through local polic…"
+       ],
+       [
+        "url",
+        "https://www.ceew.in/sites/default/files/ceew-research-on-electrification-of-3-w…"
+       ],
+       [
+        "publisher",
+        "Council on Energy, Environment and Water (CEEW)"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-07T17:35:37Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S43_ceew_kochi_e3w_auto_rickshaw_electrification.pdf"
+       ],
+       [
+        "sha256",
+        "3d79b54f03e4a3e4c942292314795c31941607d9fb063f08b1771a9c2b1cfd1e"
+       ],
+       [
+        "bytes",
+        "2344617"
+       ],
+       [
+        "licence_or_terms",
+        "CEEW publication; licence not restated (verify)."
+       ],
+       [
+        "nature",
+        "cited/compiled: auto-rickshaw daily operation (the source of the Round 1 e-auto…"
+       ],
+       [
+        "geography",
+        "Kochi / India"
+       ],
+       [
+        "retrieved_by",
+        "Claude Code (curl, generic browser user agent)"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S44",
@@ -2772,7 +4382,8 @@
    "status": "acquired",
    "limitations": "Surat, Kolkata, Pune, Coimbatore",
    "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "terms_confirmed": false,
+   "note": "Copyright CSTEP; held for research use only."
   },
   {
    "id": "S45",
@@ -2787,7 +4398,8 @@
    "status": "acquired",
    "limitations": "Modelled (Peshin et al. 2022; Godel et al. 2021), not surveyed",
    "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "terms_confirmed": false,
+   "note": "Copyright CSTEP; held for research use only."
   },
   {
    "id": "S46",
@@ -2801,8 +4413,380 @@
    "retrieved_at": "",
    "status": "derived",
    "limitations": "See data/processed/S46_summary.json still_assumptions",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S46_demand_parameters.csv",
+     "bytes": 7331,
+     "sha256": "be12caf0a4f203af46710a0efb2c4350477c6a572b5f394fb07627a3b8b218b0",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S46_demand_parameters.csv",
+     "preview": {
+      "columns": [
+       "parameter",
+       "segment",
+       "low",
+       "base",
+       "high",
+       "unit",
+       "basis",
+       "source"
+      ],
+      "rows": [
+       [
+        "energy.km_per_day",
+        "two_wheeler",
+        "15.6931",
+        "24.7525",
+        "33.8119",
+        "km/day",
+        "surveyed",
+        "S38 Figure 52, p. 50 (personal e-2W, Bengaluru 2023)"
+       ],
+       [
+        "energy.km_per_day",
+        "two_wheeler_hire",
+        "49.6",
+        "64.5",
+        "79.4",
+        "km/day",
+        "surveyed",
+        "S38 Figure 72, p. 56 (commercial e-2W, Bengaluru 2023)"
+       ],
+       [
+        "energy.km_per_day",
+        "car_private",
+        "30.9406",
+        "44.4059",
+        "57.8713",
+        "km/day",
+        "surveyed",
+        "S38 Figure 53, p. 50 (personal e-car, Bengaluru 2023)"
+       ],
+       [
+        "energy.km_per_day",
+        "car_cab",
+        "79.7",
+        "95.0",
+        "110.3",
+        "km/day",
+        "surveyed",
+        "S38 Figure 74, p. 56 (commercial e-car, Bengaluru 2023)"
+       ],
+       [
+        "energy.km_per_day",
+        "e_auto",
+        "70.1",
+        "85.05",
+        "100.0",
+        "km/day",
+        "surveyed",
+        "S38 Figure 73, p. 56 (commercial e-3W, Bengaluru 2023)"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S46_ka_bev_maker_mix.csv",
+     "bytes": 15962,
+     "sha256": "d46347fc9236dd4b22519087488af7d8b863898017f6d86344385e8ca6eb20cf",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S46_ka_bev_maker_mix.csv",
+     "preview": {
+      "columns": [
+       "vehicle_class",
+       "maker",
+       "bev_registrations_2022_01_to_2026_09",
+       "share_of_class"
+      ],
+      "rows": [
+       [
+        "M-CYCLE/SCOOTER",
+        "ATHER ENERGY LTD",
+        "171773",
+        "0.251654"
+       ],
+       [
+        "M-CYCLE/SCOOTER",
+        "TVS MOTOR COMPANY LTD",
+        "154025",
+        "0.225653"
+       ],
+       [
+        "M-CYCLE/SCOOTER",
+        "OLA ELECTRIC TECHNOLOGIES PVT LTD",
+        "136706",
+        "0.20028"
+       ],
+       [
+        "M-CYCLE/SCOOTER",
+        "BAJAJ AUTO LTD",
+        "51124",
+        "0.074899"
+       ],
+       [
+        "M-CYCLE/SCOOTER",
+        "HERO MOTOCORP LTD",
+        "36471",
+        "0.053431"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S46_ka_bev_pre2022_rto_class_year.csv",
+     "bytes": 43251,
+     "sha256": "91659734f6311806c3c1476c299ef8bf2a3ca872cf64bc93cef9799624175b24",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S46_ka_bev_pre2022_rto_class_year.csv",
+     "preview": {
+      "columns": [
+       "year",
+       "rto_code",
+       "vehicle_class",
+       "bev_registrations"
+      ],
+      "rows": [
+       [
+        "2012",
+        "KA10",
+        "M-CYCLE/SCOOTER",
+        "1"
+       ],
+       [
+        "2018",
+        "KA10",
+        "M-CYCLE/SCOOTER",
+        "3"
+       ],
+       [
+        "2019",
+        "KA10",
+        "M-CYCLE/SCOOTER",
+        "6"
+       ],
+       [
+        "2019",
+        "KA10",
+        "MOPED",
+        "2"
+       ],
+       [
+        "2019",
+        "KA10",
+        "MOTOR CAB",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S46_ka_bev_pre2022_state_class_month.csv",
+     "bytes": 39355,
+     "sha256": "d0db07875d839d50b5118f1f49b70f3f2c04c202765301472a14bbe63336ba12",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S46_ka_bev_pre2022_state_class_month.csv",
+     "preview": {
+      "columns": [
+       "month_end_date",
+       "vehicle_class",
+       "bev_registrations"
+      ],
+      "rows": [
+       [
+        "2003-01-31",
+        "M-CYCLE/SCOOTER",
+        "4"
+       ],
+       [
+        "2003-01-31",
+        "MOPED",
+        "1"
+       ],
+       [
+        "2003-01-31",
+        "MOTOR CAR",
+        "5"
+       ],
+       [
+        "2003-01-31",
+        "THREE WHEELER (PASSENGER)",
+        "1"
+       ],
+       [
+        "2003-02-28",
+        "M-CYCLE/SCOOTER",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S46_pmedrive_models.csv",
+     "bytes": 166016,
+     "sha256": "3ac214311c1301ae48e4b03519303d6a83d3ee459c19e8e2562dd961dd237f36",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S46_pmedrive_models.csv",
+     "preview": {
+      "columns": [
+       "sno",
+       "oem",
+       "model",
+       "variant",
+       "segment",
+       "cmvr_category",
+       "valid_from",
+       "valid_upto"
+      ],
+      "rows": [
+       [
+        "1",
+        "GREAVES ELECTRIC MOBILITY LIMITED",
+        "Ampere Magnus FE13A",
+        "NA",
+        "e-2W",
+        "L1",
+        "15-09-26",
+        "21-12-26"
+       ],
+       [
+        "2",
+        "GREAVES ELECTRIC MOBILITY LIMITED",
+        "Ampere Magnus FE13A",
+        "NA",
+        "e-2W",
+        "L1",
+        "18-08-26",
+        "21-12-26"
+       ],
+       [
+        "3",
+        "GREAVES ELECTRIC MOBILITY LIMITED",
+        "Ampere Magnus FE13B",
+        "NA",
+        "e-2W",
+        "L1",
+        "18-08-26",
+        "09-02-27"
+       ],
+       [
+        "4",
+        "GREAVES ELECTRIC MOBILITY LIMITED",
+        "Ampere Magnus RD13A",
+        "NA",
+        "e-2W",
+        "L1",
+        "18-08-26",
+        "29-04-27"
+       ],
+       [
+        "5",
+        "GREAVES ELECTRIC MOBILITY LIMITED",
+        "Ampere Nexus EX",
+        "NA",
+        "e-2W",
+        "L2",
+        "09-09-26",
+        "08-09-27"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S46_summary.json",
+     "bytes": 25525,
+     "sha256": "8a0826034c4a79057577dc6d4291078ebfe3361e1db410e90223f24417f5f396",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S46_summary.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S46"
+       ],
+       [
+        "title",
+        "Karnataka demand evidence for the prediction engine (derived)"
+       ],
+       [
+        "inputs",
+        "{\"state_history\": {\"path\": \"data/raw/S29_vahan_dashboard_ka_state_bev_class_mon…"
+       ],
+       [
+        "registered_stock_before_2022",
+        "{\"statewide_total_2003_2021\": 63479, \"by_segment\": {\"two_wheeler\": 47177, \"car_…"
+       ],
+       [
+        "energy_per_km",
+        "{\"two_wheeler\": {\"registrations\": 705288, \"matched_share\": 0.8837, \"makers_used…"
+       ],
+       [
+        "segments",
+        "{\"unmapped_classes\": [], \"category_checks_2022_01_to_2026_09\": [{\"vahan_categor…"
+       ],
+       [
+        "survey",
+        "{\"source\": \"S38\", \"year\": 2023, \"geography\": \"Bengaluru\", \"personal_n\": {\"two_w…"
+       ],
+       [
+        "still_assumptions",
+        "[\"Active fleet: deregistration/scrappage by fuel is not published; retirement s…"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S46_vahan_class_segment_map.csv",
+     "bytes": 1138,
+     "sha256": "66a2d980365e1f41b22ac61b79c15ad8783e8d21ee8607084afccc61dcaf589d",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S46_vahan_class_segment_map.csv",
+     "preview": {
+      "columns": [
+       "vehicle_class",
+       "segment",
+       "charger_family",
+       "public_planning",
+       "bev_registrations_2022_01_to_2026_09"
+      ],
+      "rows": [
+       [
+        "M-CYCLE/SCOOTER",
+        "two_wheeler",
+        "lev",
+        "True",
+        "682370"
+       ],
+       [
+        "MOTOR CAR",
+        "car_private",
+        "car",
+        "True",
+        "65683"
+       ],
+       [
+        "MOTOR CYCLE/SCOOTER-USED FOR HIRE",
+        "two_wheeler_hire",
+        "lev",
+        "True",
+        "32898"
+       ],
+       [
+        "THREE WHEELER (PASSENGER)",
+        "e_auto",
+        "lev",
+        "True",
+        "23822"
+       ],
+       [
+        "MOPED",
+        "two_wheeler",
+        "lev",
+        "True",
+        "22705"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S47",
@@ -2816,8 +4800,148 @@
    "retrieved_at": "2026-12-07T19:26:38Z",
    "status": "acquired",
    "limitations": "Figures transcribed in S48 with page references; see S48_summary.json",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S47_kerc_apr_fy2024-25_mescom_order_2026-04.pdf",
+     "bytes": 2079212,
+     "sha256": "3456f900c6f528c8029a0247de04815587b26a2bd84257e5a863772a49f2bf00",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S47_kerc_apr_fy2024-25_mescom_order_2026-04.pdf",
+     "preview": null
+    },
+    {
+     "name": "S47_kerc_apr_fy2024-25_mescom_order_2026-04.pdf.manifest.json",
+     "bytes": 726,
+     "sha256": "725985cfcac4d41fb13ebe0204a4c969e15655e82c457e6755943fdeb5366a4f",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S47_kerc_apr_fy2024-25_mescom_order_2026-04.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S47"
+       ],
+       [
+        "title",
+        "KERC order on MESCOM Annual Performance Review FY2024-25 (April 2026)"
+       ],
+       [
+        "url",
+        "https://kerc.karnataka.gov.in/uploads/19911776426955.pdf"
+       ],
+       [
+        "publisher",
+        "KERC"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-07T19:26:38Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S47_kerc_apr_fy2024-25_mescom_order_2026-04.pdf"
+       ],
+       [
+        "sha256",
+        "3456f900c6f528c8029a0247de04815587b26a2bd84257e5a863772a49f2bf00"
+       ],
+       [
+        "bytes",
+        "2079212"
+       ],
+       [
+        "licence_or_terms",
+        "public regulatory order"
+       ],
+       [
+        "nature",
+        "observed: MESCOM LT-6(c) EV charging installations FY24 actual 61, FY25 actual …"
+       ],
+       [
+        "geography",
+        "MESCOM area, Karnataka"
+       ],
+       [
+        "retrieved_by",
+        "Claude Code (curl, generic browser user agent)"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S47_kerc_tariff_order_2025_escoms_2025-03-27.pdf",
+     "bytes": 21755322,
+     "sha256": "d84997a4f7195b5c4ebb94064bd15428d2e8657c4f53e1671a074200595fcf50",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S47_kerc_tariff_order_2025_escoms_2025-03-27.pdf",
+     "preview": null
+    },
+    {
+     "name": "S47_kerc_tariff_order_2025_escoms_2025-03-27.pdf.manifest.json",
+     "bytes": 1043,
+     "sha256": "419bcef76737b67280a35a6775ced1fd857658cbbd4a74bac8df13d31a827826",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S47_kerc_tariff_order_2025_escoms_2025-03-27.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S47"
+       ],
+       [
+        "title",
+        "KERC Combined Tariff Order 2025 for ESCOMs (APR FY24; ARR FY2025-26 to FY2027-2…"
+       ],
+       [
+        "url",
+        "https://kerc.karnataka.gov.in/uploads/96731743148968.pdf"
+       ],
+       [
+        "publisher",
+        "Karnataka Electricity Regulatory Commission (KERC)"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-07T19:25:06Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S47_kerc_tariff_order_2025_escoms_2025-03-27.pdf"
+       ],
+       [
+        "sha256",
+        "d84997a4f7195b5c4ebb94064bd15428d2e8657c4f53e1671a074200595fcf50"
+       ],
+       [
+        "bytes",
+        "21755322"
+       ],
+       [
+        "licence_or_terms",
+        "Government of Karnataka regulatory order (public document); no licence stated"
+       ],
+       [
+        "nature",
+        "observed/metered: BESCOM reply (Appendix 1A, p. 322) gives FY24 LT-6(c) EV char…"
+       ],
+       [
+        "geography",
+        "Karnataka (BESCOM figures for its area)"
+       ],
+       [
+        "retrieved_by",
+        "Claude Code (curl, generic browser user agent)"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S49",
@@ -3178,6 +5302,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -3193,7 +5318,8 @@
    "status": "acquired",
    "limitations": "Figures transcribed in S48 with page references; see S48_summary.json",
    "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "terms_confirmed": false,
+   "note": "News article; copyright of the publisher."
   },
   {
    "id": "S51",
@@ -3207,8 +5333,79 @@
    "retrieved_at": "2026-12-07T19:29:29Z",
    "status": "acquired",
    "limitations": "Figures transcribed in S48 with page references; see S48_summary.json",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S51_ieefa_improving_ev_charging_experience_india_2026-09.pdf",
+     "bytes": 1253209,
+     "sha256": "6c600af0f730f5c8a3f8b0cac866dd537f50928076fddbd11f05dc564a559810",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S51_ieefa_improving_ev_charging_experience_india_2026-09.pdf",
+     "preview": null
+    },
+    {
+     "name": "S51_ieefa_improving_ev_charging_experience_india_2026-09.pdf.manifest.json",
+     "bytes": 850,
+     "sha256": "9c7fe09858a3a535a8ef970fd8b65a920989291acfb4b1e27901a1d88895a59a",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S51_ieefa_improving_ev_charging_experience_india_2026-09.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S51"
+       ],
+       [
+        "title",
+        "IEEFA (2026), Improving the EV charging experience in India: Beyond charger dep…"
+       ],
+       [
+        "url",
+        "https://ieefa.org/sites/default/files/2026-09/EV%20charging%20experience%20in%2…"
+       ],
+       [
+        "publisher",
+        "Institute for Energy Economics and Financial Analysis (IEEFA)"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-07T19:29:29Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S51_ieefa_improving_ev_charging_experience_india_2026-09.pdf"
+       ],
+       [
+        "sha256",
+        "6c600af0f730f5c8a3f8b0cac866dd537f50928076fddbd11f05dc564a559810"
+       ],
+       [
+        "bytes",
+        "1253209"
+       ],
+       [
+        "licence_or_terms",
+        "IEEFA publication"
+       ],
+       [
+        "nature",
+        "cited: IEEFA 2024 Delhi sample, ~84% of examined chargers not functional (other…"
+       ],
+       [
+        "geography",
+        "India / Delhi"
+       ],
+       [
+        "retrieved_by",
+        "Claude Code (curl, generic browser user agent)"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S52",
@@ -3222,8 +5419,79 @@
    "retrieved_at": "2026-12-07T19:31:36Z",
    "status": "acquired",
    "limitations": "Figures transcribed in S48 with page references; see S48_summary.json",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S52_bescom_pm_edrive_eoi_category_c_d_2026-08-21.pdf",
+     "bytes": 690104,
+     "sha256": "41377449eceeda0c45995eb12398deb972e06a01538e4d851937030cb4d3bb60",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S52_bescom_pm_edrive_eoi_category_c_d_2026-08-21.pdf",
+     "preview": null
+    },
+    {
+     "name": "S52_bescom_pm_edrive_eoi_category_c_d_2026-08-21.pdf.manifest.json",
+     "bytes": 898,
+     "sha256": "a5bf56c213cce54b7fdd72646dbf2f88babf8e4628c1384b7f49e0d16525d25d",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S52_bescom_pm_edrive_eoi_category_c_d_2026-08-21.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S52"
+       ],
+       [
+        "title",
+        "BESCOM Expression of Interest BESCOM/BC-53/GM(DSM)/DGM(EV)/2026-27/ENQ03 dated …"
+       ],
+       [
+        "url",
+        "https://evcsmhi.bhel.in/uploads/prev_tenders/1788608905_EOI_for_deploying_EVPCS…"
+       ],
+       [
+        "publisher",
+        "BESCOM (State Nodal Agency, Karnataka)"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-07T19:31:36Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S52_bescom_pm_edrive_eoi_category_c_d_2026-08-21.pdf"
+       ],
+       [
+        "sha256",
+        "41377449eceeda0c45995eb12398deb972e06a01538e4d851937030cb4d3bb60"
+       ],
+       [
+        "bytes",
+        "690104"
+       ],
+       [
+        "licence_or_terms",
+        "public procurement notice"
+       ],
+       [
+        "nature",
+        "documentary: PM E-DRIVE Karnataka at proposal-aggregation stage (Cat C/D); BESC…"
+       ],
+       [
+        "geography",
+        "Karnataka"
+       ],
+       [
+        "retrieved_by",
+        "Claude Code (curl, generic browser user agent)"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S53",
@@ -3238,7 +5506,8 @@
    "status": "acquired",
    "limitations": "Figures transcribed in S48 with page references; see S48_summary.json",
    "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "terms_confirmed": false,
+   "note": "Company web page; copyright Tata Power."
   },
   {
    "id": "S48",
@@ -3252,8 +5521,464 @@
    "retrieved_at": "",
    "status": "derived",
    "limitations": "Desk-labelled match sample (not field-verified); availability is point-in-time status, not uptime; utilisation from aggregate metered energy",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S48_match_labels_assistant_2026-12-10.csv",
+     "bytes": 33831,
+     "sha256": "fd6973ff4b33cd6e1843c76ba58f17f569580caa35253f1614f864594a8089c3",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S48_match_labels_assistant_2026-12-10.csv",
+     "preview": {
+      "columns": [
+       "sample_no",
+       "source",
+       "record",
+       "bee_site",
+       "distance_m",
+       "stratum_m",
+       "stratum_pairs",
+       "label"
+      ],
+      "rows": [
+       [
+        "0",
+        "OSM",
+        "KA-OSM-N12968864355",
+        "KA-BEE-S01816",
+        "2.2",
+        "0-25",
+        "53",
+        "unclear"
+       ],
+       [
+        "1",
+        "OSM",
+        "KA-OSM-N12968864355",
+        "KA-BEE-S01815",
+        "3.8",
+        "0-25",
+        "53",
+        "unclear"
+       ],
+       [
+        "2",
+        "OCM",
+        "309019",
+        "KA-BEE-S01553",
+        "3.8",
+        "0-25",
+        "53",
+        "unclear"
+       ],
+       [
+        "3",
+        "OCM",
+        "308658",
+        "KA-BEE-S00060",
+        "4.1",
+        "0-25",
+        "53",
+        "different"
+       ],
+       [
+        "4",
+        "OCM",
+        "309066",
+        "KA-BEE-S01612",
+        "4.5",
+        "0-25",
+        "53",
+        "same"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S48_match_pairs.csv",
+     "bytes": 307932,
+     "sha256": "5f4133d0d56569dbbf4c3ecc34d069ea5f7675381c58064301c668bafd87ad27",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S48_match_pairs.csv",
+     "preview": {
+      "columns": [
+       "source",
+       "record",
+       "bee_site",
+       "distance_m",
+       "bee_cpo",
+       "bee_location",
+       "other_operator",
+       "other_name"
+      ],
+      "rows": [
+       [
+        "OCM",
+        "103603",
+        "KA-BEE-S01681",
+        "140.7",
+        "Tata Power",
+        "Vivanta Bengaluru Whitefield Whitefield Main Rd, Itpb, Whitefield Bengaluru - 5…",
+        "(Unknown Operator)",
+        "Ather Grid Point - Ascendas Park square mall"
+       ],
+       [
+        "OCM",
+        "103603",
+        "KA-BEE-S01680",
+        "151.5",
+        "Tata Power",
+        "Vivanta Bengaluru Whitefield Whitefield Main Rd, Itpb, Whitefield Bengaluru - 5…",
+        "(Unknown Operator)",
+        "Ather Grid Point - Ascendas Park square mall"
+       ],
+       [
+        "OCM",
+        "103604",
+        "KA-BEE-S01680",
+        "155.7",
+        "Tata Power",
+        "Vivanta Bengaluru Whitefield Whitefield Main Rd, Itpb, Whitefield Bengaluru - 5…",
+        "(Unknown Operator)",
+        "International Tech Park, Bangalore"
+       ],
+       [
+        "OCM",
+        "103604",
+        "KA-BEE-S01681",
+        "228.0",
+        "Tata Power",
+        "Vivanta Bengaluru Whitefield Whitefield Main Rd, Itpb, Whitefield Bengaluru - 5…",
+        "(Unknown Operator)",
+        "International Tech Park, Bangalore"
+       ],
+       [
+        "OCM",
+        "103607",
+        "KA-BEE-S01396",
+        "19.0",
+        "OLA",
+        "915, Kenchena Halli Rd, Kenchenhalli, Rajarajeshwari Nagar, Bengaluru, Karnatak…",
+        "(Unknown Operator)",
+        "Ather Grid Point - Fab Cafe"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S48_match_validation.csv",
+     "bytes": 839,
+     "sha256": "341c22a05243f013265cba97d61faa1a785411ca2958d0bca47b79a17d16d39a",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S48_match_validation.csv",
+     "preview": {
+      "columns": [
+       "source",
+       "radius_m",
+       "links",
+       "links_labelled_same",
+       "links_labelled_different",
+       "links_unclear",
+       "precision_on_labelled",
+       "records_with_a_true_match"
+      ],
+      "rows": [
+       [
+        "OCM",
+        "10",
+        "24",
+        "18",
+        "5",
+        "1",
+        "0.7826",
+        "102"
+       ],
+       [
+        "OCM",
+        "25",
+        "59",
+        "41",
+        "14",
+        "4",
+        "0.7455",
+        "102"
+       ],
+       [
+        "OCM",
+        "50",
+        "95",
+        "63",
+        "20",
+        "12",
+        "0.759",
+        "102"
+       ],
+       [
+        "OCM",
+        "75",
+        "115",
+        "74",
+        "26",
+        "15",
+        "0.74",
+        "102"
+       ],
+       [
+        "OCM",
+        "100",
+        "127",
+        "78",
+        "29",
+        "20",
+        "0.729",
+        "102"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S48_rating_validation.csv",
+     "bytes": 843,
+     "sha256": "cdc83e66d5b27e9525073f042f3e33e59d184fd9b711a67568b80e9e4350c195",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S48_rating_validation.csv",
+     "preview": {
+      "columns": [
+       "charger_type",
+       "engine_class",
+       "rows",
+       "values",
+       "standard_range_kw",
+       "rows_within_standard_range",
+       "share_within"
+      ],
+      "rows": [
+       [
+        "LEV AC Charge point",
+        "lev",
+        "5397",
+        "3.3:5397",
+        "0-7",
+        "5397",
+        "1.0"
+       ],
+       [
+        "Bharat AC-001",
+        "ac_car",
+        "1104",
+        "3.3:609 10:492 3:3",
+        "3-10",
+        "1104",
+        "1.0"
+       ],
+       [
+        "CCS-II",
+        "dc_car",
+        "371",
+        "60:241 30:87 25:39 50:2 80:2",
+        "25-250",
+        "371",
+        "1.0"
+       ],
+       [
+        "Type-II AC",
+        "ac_car",
+        "349",
+        "7.4:168 7:106 15:32 7.5:13 7.7:13 22:8 7.2:7 11:2",
+        "3.3-22",
+        "349",
+        "1.0"
+       ],
+       [
+        "CCS",
+        "dc_car",
+        "325",
+        "60:209 30:82 120:28 25:6",
+        "25-250",
+        "325",
+        "1.0"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S48_site_lifecycle.csv",
+     "bytes": 356022,
+     "sha256": "90bb18bf0a07ca884b47ce849df42890d60537dd2dca720100f011561fd0dda1",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S48_site_lifecycle.csv",
+     "preview": {
+      "columns": [
+       "site_id",
+       "sources",
+       "grade",
+       "lifecycle",
+       "evidence",
+       "ocm_reported_status",
+       "cpo"
+      ],
+      "rows": [
+       [
+        "KA-SUP-00001",
+        "BEE",
+        "B",
+        "listed (unverified)",
+        "BEE",
+        "",
+        "Ather"
+       ],
+       [
+        "KA-SUP-00002",
+        "BEE+OCM",
+        "A",
+        "listed (unverified)",
+        "BEE+OCM (OCM status 'Operational' is a crowd default: 338 of 386 records share …",
+        "Operational",
+        "Ather"
+       ],
+       [
+        "KA-SUP-00003",
+        "BEE",
+        "B",
+        "listed (unverified)",
+        "BEE",
+        "",
+        "Ather"
+       ],
+       [
+        "KA-SUP-00004",
+        "BEE",
+        "B",
+        "listed (unverified)",
+        "BEE",
+        "",
+        "Ather"
+       ],
+       [
+        "KA-SUP-00005",
+        "BEE",
+        "B",
+        "listed (unverified)",
+        "BEE",
+        "",
+        "Ather"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S48_state_lifecycle.csv",
+     "bytes": 1068,
+     "sha256": "57a39cab3881c480847be23b8853d7e36376f7a5354190a1a7cb9bf8d836c7a3",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S48_state_lifecycle.csv",
+     "preview": {
+      "columns": [
+       "stage",
+       "count",
+       "unit",
+       "scheme",
+       "as_on",
+       "source"
+      ],
+      "rows": [
+       [
+        "allocated (sanctioned)",
+        "1571",
+        "chargers",
+        "PM E-DRIVE",
+        "2026-07-22",
+        "S49 LS SQ 227 Table-3"
+       ],
+       [
+        "tendered (proposal aggregation, EoI)",
+        "",
+        "EoI for Cat C/D",
+        "PM E-DRIVE",
+        "2026-08-21",
+        "S52 BESCOM EoI ENQ03"
+       ],
+       [
+        "installed",
+        "0",
+        "chargers",
+        "PM E-DRIVE",
+        "2026-07-22",
+        "S49 LS SQ 227 ('no chargers have been installed')"
+       ],
+       [
+        "sanctioned and installed",
+        "751",
+        "stations",
+        "FAME-II (OMC)",
+        "2025-12-12",
+        "S49 RS UQ 1523"
+       ],
+       [
+        "installed",
+        "788",
+        "stations",
+        "FAME-II",
+        "2026-07-01",
+        "S49 LS SQ 227 Table-2"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S48_summary.json",
+     "bytes": 10309,
+     "sha256": "2c85169e0ceff75c18a6a3e84bfb0f67397cf9a95a5df31fb995ddee8fe46c05",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S48_summary.json",
+     "preview": {
+      "columns": [
+       "stage",
+       "count",
+       "unit",
+       "scheme",
+       "as_on",
+       "source"
+      ],
+      "rows": [
+       [
+        "allocated (sanctioned)",
+        "1571",
+        "chargers",
+        "PM E-DRIVE",
+        "2026-07-22",
+        "S49 LS SQ 227 Table-3"
+       ],
+       [
+        "tendered (proposal aggregation, EoI)",
+        "null",
+        "EoI for Cat C/D",
+        "PM E-DRIVE",
+        "2026-08-21",
+        "S52 BESCOM EoI ENQ03"
+       ],
+       [
+        "installed",
+        "0",
+        "chargers",
+        "PM E-DRIVE",
+        "2026-07-22",
+        "S49 LS SQ 227 ('no chargers have been installed')"
+       ],
+       [
+        "sanctioned and installed",
+        "751",
+        "stations",
+        "FAME-II (OMC)",
+        "2025-12-12",
+        "S49 RS UQ 1523"
+       ],
+       [
+        "installed",
+        "788",
+        "stations",
+        "FAME-II",
+        "2026-07-01",
+        "S49 LS SQ 227 Table-2"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S54",
@@ -3267,8 +5992,75 @@
    "retrieved_at": "2026-12-09T09:25:40Z",
    "status": "acquired",
    "limitations": "No jurisdiction (taluks served); address is office location only",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S54_ka_transport_rto_arto_office_directory_2026-12-09.html",
+     "bytes": 110218,
+     "sha256": "b193f4b4a065e098f0bebfca942f88870fc7ad5915813730f3c2f2cdd5bac45c",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S54_ka_transport_rto_arto_office_directory_2026-12-09.html",
+     "preview": null
+    },
+    {
+     "name": "S54_ka_transport_rto_arto_office_directory_2026-12-09.html.manifest.json",
+     "bytes": 631,
+     "sha256": "e2bc120d14a69477eba9f95ab0c33f18bffada8475005aca3a6b20a7e15d3208",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S54_ka_transport_rto_arto_office_directory_2026-12-09.html.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S54"
+       ],
+       [
+        "document",
+        "kt_rto_arto_office_directory"
+       ],
+       [
+        "source_url",
+        "https://transport.karnataka.gov.in/12/regional-and-assistant-regional-transport…"
+       ],
+       [
+        "final_url",
+        "https://transport.karnataka.gov.in/12/regional-and-assistant-regional-transport…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "text/html; charset=UTF-8"
+       ],
+       [
+        "last_modified",
+        "null"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T09:25:40Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S54_ka_transport_rto_arto_office_directory_2026-12-09.html"
+       ],
+       [
+        "bytes",
+        "110218"
+       ],
+       [
+        "sha256",
+        "b193f4b4a065e098f0bebfca942f88870fc7ad5915813730f3c2f2cdd5bac45c"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S55",
@@ -3282,8 +6074,75 @@
    "retrieved_at": "2026-12-09T09:25:43Z",
    "status": "acquired",
    "limitations": "Press release, not the policy text or government order; no spacing norm",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S55_invest_karnataka_clean_mobility_policy_2025-30_press_release.pdf",
+     "bytes": 909876,
+     "sha256": "e474549c129150cea891e01e06f1dd27a0fc34f4bb7fe423ee222bf93f1187db",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S55_invest_karnataka_clean_mobility_policy_2025-30_press_release.pdf",
+     "preview": null
+    },
+    {
+     "name": "S55_invest_karnataka_clean_mobility_policy_2025-30_press_release.pdf.manifest.json",
+     "bytes": 729,
+     "sha256": "c349b522f28cae3e3e7f77b3c4a29f1c3174bed9d8a2198df7708a8116e74df3",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S55_invest_karnataka_clean_mobility_policy_2025-30_press_release.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S55"
+       ],
+       [
+        "document",
+        "invest_karnataka_clean_mobility_policy_press_release"
+       ],
+       [
+        "source_url",
+        "https://investkarnataka.co.in/wp-content/uploads/2025/03/Government-of-Karnatak…"
+       ],
+       [
+        "final_url",
+        "https://investkarnataka.co.in/wp-content/uploads/2025/03/Government-of-Karnatak…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/pdf"
+       ],
+       [
+        "last_modified",
+        "Mon, 10 Mar 2025 07:11:10 GMT"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T09:25:43Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S55_invest_karnataka_clean_mobility_policy_2025-30_press_release.pdf"
+       ],
+       [
+        "bytes",
+        "909876"
+       ],
+       [
+        "sha256",
+        "e474549c129150cea891e01e06f1dd27a0fc34f4bb7fe423ee222bf93f1187db"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S56",
@@ -3501,6 +6360,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -3515,8 +6375,342 @@
    "retrieved_at": "",
    "status": "derived",
    "limitations": "See data/processed/S57_summary.json limitations / not_acquired",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S57_escom_sr_2025_26_items.csv",
+     "bytes": 3373,
+     "sha256": "780a15bfb13c0b12c887e18f5b64870009e98cac9b6a0a98a2deaca7e13adb04",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S57_escom_sr_2025_26_items.csv",
+     "preview": {
+      "columns": [
+       "key",
+       "description",
+       "unit",
+       "material_and_labour_inr",
+       "inr_lakh",
+       "location",
+       "price_basis"
+      ],
+      "rows": [
+       [
+        "dtc_100kva",
+        "11kV/433V 100 kVA BEE 4-star DTC on 9 m RCC poles (DPTC), with LT distribution …",
+        "each",
+        "307504",
+        "3.07504",
+        "CDS-26 (i)",
+        "ESCOMs Common SR 2025-26, w.e.f. 01.03.2026; excludes overheads, contractor's p…"
+       ],
+       [
+        "dtc_100kva_lt_kit",
+        "11kV/433V 100 kVA BEE 4-star DTC on 9 m RCC poles, with LT protection kit",
+        "each",
+        "288710",
+        "2.8871",
+        "CDS-26 (i)",
+        "ESCOMs Common SR 2025-26, w.e.f. 01.03.2026; excludes overheads, contractor's p…"
+       ],
+       [
+        "dtc_250kva",
+        "11kV/433V 250 kVA 4-star DTC on 9 m RCC poles (DPTC)",
+        "each",
+        "561005",
+        "5.61005",
+        "CDS-27 (i)",
+        "ESCOMs Common SR 2025-26, w.e.f. 01.03.2026; excludes overheads, contractor's p…"
+       ],
+       [
+        "dtc_250kva_5star",
+        "11kV/433V 250 kVA 5-star DTC on 9 m RCC poles (DPTC)",
+        "each",
+        "651789",
+        "6.51789",
+        "CDS-27 (ii)",
+        "ESCOMs Common SR 2025-26, w.e.f. 01.03.2026; excludes overheads, contractor's p…"
+       ],
+       [
+        "css_100kva",
+        "Compact pre-fabricated packaged substation 11kV/433V, 100 kVA (material; instal…",
+        "set",
+        "1655369",
+        "16.55369",
+        "CDS-38 / item 65",
+        "ESCOMs Common SR 2025-26, w.e.f. 01.03.2026; excludes overheads, contractor's p…"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S57_rto_directory_check.csv",
+     "bytes": 9936,
+     "sha256": "9e28b93816a4fa67ab4f8de8861672521f49faf6aa9033fd5d76253af0676122",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S57_rto_directory_check.csv",
+     "preview": {
+      "columns": [
+       "rto_code",
+       "in_directory_2026",
+       "directory_entries",
+       "office_type_directory",
+       "address_directory",
+       "in_crosswalk",
+       "crosswalk_unit",
+       "crosswalk_district"
+      ],
+      "rows": [
+       [
+        "KA1",
+        "1",
+        "1",
+        "RTO",
+        "Regional Transport office, 21st Main Road, Agara village, 1st Sector, H.S.R. La…",
+        "1",
+        "525",
+        "Bengaluru Urban"
+       ],
+       [
+        "KA2",
+        "1",
+        "1",
+        "RTO",
+        "Regional Transport office , Bengaluru (West), Rajajinagar shopping Complex,Beng…",
+        "1",
+        "525",
+        "Bengaluru Urban"
+       ],
+       [
+        "KA3",
+        "1",
+        "1",
+        "RTO",
+        "Regional Transport office ,Bengaluru (East), CA-15, N.G.E.F, East, Kasturi Naga…",
+        "1",
+        "525",
+        "Bengaluru Urban"
+       ],
+       [
+        "KA4",
+        "1",
+        "1",
+        "RTO",
+        "Regional Transport office , Bengaluru (North), 3rd Floor, Shopping Complex, Rai…",
+        "1",
+        "525",
+        "Bengaluru Urban"
+       ],
+       [
+        "KA5",
+        "1",
+        "1",
+        "RTO",
+        "Regional Transport office , Bengaluru(South), Survey No. 64/1, Anjanapura, Utth…",
+        "1",
+        "525",
+        "Bengaluru Urban"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S57_site_configurations_bescom.csv",
+     "bytes": 1235,
+     "sha256": "4866d5b178496c5da35c83afbd0e725a36ff6042e9b96b9f7b296060cd1721d4",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S57_site_configurations_bescom.csv",
+     "preview": {
+      "columns": [
+       "configuration",
+       "station_type_preferred",
+       "transformer_kva",
+       "charger_mix",
+       "guns",
+       "lev_guns",
+       "car_dc_guns",
+       "connected_kw"
+      ],
+      "rows": [
+       [
+        "1",
+        "City",
+        "100",
+        "1 x LEVDC 12 kW; 1 x LECCS 12 kW; 1 x CCS2 60 kW",
+        "3",
+        "2",
+        "1",
+        "84"
+       ],
+       [
+        "2",
+        "City",
+        "100",
+        "1 x CCS2 60 kW",
+        "1",
+        "0",
+        "1",
+        "60"
+       ],
+       [
+        "3",
+        "City",
+        "250",
+        "1 x LEVDC 12 kW; 1 x LECCS 12 kW; 1 x CCS2 60 kW; 1 x CCS2 120 kW",
+        "4",
+        "2",
+        "2",
+        "204"
+       ],
+       [
+        "4",
+        "City",
+        "250",
+        "1 x CCS2 60 kW; 1 x CCS2 120 kW",
+        "2",
+        "0",
+        "2",
+        "180"
+       ],
+       [
+        "5",
+        "City",
+        "250",
+        "1 x CCS2 120 kW",
+        "1",
+        "0",
+        "1",
+        "120"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S57_summary.json",
+     "bytes": 7828,
+     "sha256": "4a3a6c1e30aa3b3a75de315648e8fa114ccb62f6631d8da864a2b89d68a1606f",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S57_summary.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S57"
+       ],
+       [
+        "title",
+        "Planning, siting, grid and geography evidence from official documents"
+       ],
+       [
+        "inputs_sha256",
+        "{\"S33_mop_evci_guidelines_2024-09-17.pdf\": \"12a17ee94f0b5472b1167d04d2799116f2b…"
+       ],
+       [
+        "site_configurations",
+        "{\"max_kw_per_kva\": 0.84, \"note\": \"Configurations a CPO selects on the BESCOM PM…"
+       ],
+       [
+        "escom_sr_2025_26",
+        "{\"deposit_contribution_multiplier\": {\"non_government\": 1.58309, \"government\": 1…"
+       ],
+       [
+        "upstream_baseline_example",
+        "{\"configuration\": 1, \"transformer_kva\": 100, \"extension_km_assumed\": 0.5, \"line…"
+       ],
+       [
+        "rto_directory",
+        "{\"directory_offices\": 67, \"directory_codes\": 67, \"crosswalk_codes\": 67, \"in_dir…"
+       ],
+       [
+        "grid",
+        "{\"kptcl_31_03_2025\": {\"substations_by_voltage\": {\"400 kV\": 9, \"220 kV\": 137, \"1…"
+       ],
+       [
+        "policy_and_budget",
+        "{\"intercity_50km\": {\"found_in\": {\"S33\": [], \"S55\": []}, \"S33_spacing_clauses\": …"
+       ],
+       [
+        "bmtc",
+        "{\"bmtc_depots_listed\": 50, \"fields\": \"depot number, locality, phone, e-mail (no…"
+       ],
+       [
+        "not_acquired",
+        "{\"karnataka_clean_mobility_policy_text\": \"policy PDF / government order not fou…"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S57_upstream_estimates.csv",
+     "bytes": 11955,
+     "sha256": "7df037e00681fc43250bdad2366af6f3e5e09c4346e462beef5983e4fa70cf45",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S57_upstream_estimates.csv",
+     "preview": {
+      "columns": [
+       "configuration",
+       "transformer_kva",
+       "connected_kw",
+       "transformer_basis",
+       "line",
+       "extension_km",
+       "material_labour_inr_lakh",
+       "estimate_non_government_inr_lakh"
+      ],
+      "rows": [
+       [
+        "1",
+        "100",
+        "84",
+        "pole-mounted DTC (CDS-26)",
+        "11 kV overhead (CDS-1)",
+        "0.0",
+        "3.075",
+        "4.8681"
+       ],
+       [
+        "1",
+        "100",
+        "84",
+        "pole-mounted DTC (CDS-26)",
+        "11 kV overhead (CDS-1)",
+        "0.5",
+        "5.2208",
+        "8.265"
+       ],
+       [
+        "1",
+        "100",
+        "84",
+        "pole-mounted DTC (CDS-26)",
+        "11 kV overhead (CDS-1)",
+        "1.0",
+        "7.3666",
+        "11.662"
+       ],
+       [
+        "1",
+        "100",
+        "84",
+        "pole-mounted DTC (CDS-26)",
+        "11 kV overhead (CDS-1)",
+        "2.0",
+        "11.6582",
+        "18.4559"
+       ],
+       [
+        "1",
+        "100",
+        "84",
+        "pole-mounted DTC (CDS-26)",
+        "11 kV UG 3x95 (CDS-19)",
+        "0.0",
+        "3.075",
+        "4.8681"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S58",
@@ -3530,8 +6724,75 @@
    "retrieved_at": "2026-12-09T09:25:45Z",
    "status": "acquired",
    "limitations": "Announcement; no allocation head, sanction, release or expenditure traced",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S58_ka_budget_speech_2026-27_english.pdf",
+     "bytes": 2257841,
+     "sha256": "08656aeb01ff71ce4e52b9538bffdcd903ade928ac9c56974ec31489c768bb2b",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S58_ka_budget_speech_2026-27_english.pdf",
+     "preview": null
+    },
+    {
+     "name": "S58_ka_budget_speech_2026-27_english.pdf.manifest.json",
+     "bytes": 613,
+     "sha256": "3813d25278c2c19d41849940d88325785e3d63a61f86aa148345a051cf7e7bac",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S58_ka_budget_speech_2026-27_english.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S58"
+       ],
+       [
+        "document",
+        "ka_budget_speech_2026_27_en"
+       ],
+       [
+        "source_url",
+        "https://finance.karnataka.gov.in/uploads/Eng%20Final%20BS%202026-27_1772786310.…"
+       ],
+       [
+        "final_url",
+        "https://finance.karnataka.gov.in/uploads/Eng%20Final%20BS%202026-27_1772786310.…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/pdf"
+       ],
+       [
+        "last_modified",
+        "Fri, 06 Mar 2026 08:38:30 GMT"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T09:25:45Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S58_ka_budget_speech_2026-27_english.pdf"
+       ],
+       [
+        "bytes",
+        "2257841"
+       ],
+       [
+        "sha256",
+        "08656aeb01ff71ce4e52b9538bffdcd903ade928ac9c56974ec31489c768bb2b"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S59",
@@ -3545,8 +6806,75 @@
    "retrieved_at": "2026-12-09T09:26:11Z",
    "status": "acquired",
    "limitations": "Counts by voltage only; no per-substation list, loading or headroom",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S59_kptcl_annual_report_2024-25.pdf",
+     "bytes": 75441402,
+     "sha256": "930ed1f882eb9e500b561e50933b8b2b93e579e3cd157e253a4cdf217ab9c4e2",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S59_kptcl_annual_report_2024-25.pdf",
+     "preview": null
+    },
+    {
+     "name": "S59_kptcl_annual_report_2024-25.pdf.manifest.json",
+     "bytes": 581,
+     "sha256": "977c7f239ebe2c6fccae156e9de4630a60ec7d8045deb4313fbc53331ce92f98",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S59_kptcl_annual_report_2024-25.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S59"
+       ],
+       [
+        "document",
+        "kptcl_annual_report_2024_25"
+       ],
+       [
+        "source_url",
+        "https://kptcl.karnataka.gov.in/uploads/media_to_upload1768298445.pdf"
+       ],
+       [
+        "final_url",
+        "https://kptcl.karnataka.gov.in/uploads/media_to_upload1768298445.pdf"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/pdf"
+       ],
+       [
+        "last_modified",
+        "Tue, 13 Jan 2026 10:00:45 GMT"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T09:26:11Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S59_kptcl_annual_report_2024-25.pdf"
+       ],
+       [
+        "bytes",
+        "75441402"
+       ],
+       [
+        "sha256",
+        "930ed1f882eb9e500b561e50933b8b2b93e579e3cd157e253a4cdf217ab9c4e2"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S60",
@@ -3560,8 +6888,75 @@
    "retrieved_at": "2026-12-09T09:26:14Z",
    "status": "acquired",
    "limitations": "Standard rates, not site estimates; compact substations material only",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S60_escom_common_sr_2025-26_vol6_wef_2026-03-01.pdf",
+     "bytes": 4093753,
+     "sha256": "98c4669c574406fc6f14b311c3a5a0bec84ae8081d7096437e7ffffa7f718c48",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S60_escom_common_sr_2025-26_vol6_wef_2026-03-01.pdf",
+     "preview": null
+    },
+    {
+     "name": "S60_escom_common_sr_2025-26_vol6_wef_2026-03-01.pdf.manifest.json",
+     "bytes": 643,
+     "sha256": "f469d7a68b5fae368689f72765e2f806bbc8b9276e14dd98aa11570ea6d50f84",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S60_escom_common_sr_2025-26_vol6_wef_2026-03-01.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S60"
+       ],
+       [
+        "document",
+        "escom_common_sr_2025_26_vol6"
+       ],
+       [
+        "source_url",
+        "https://cescmysore.karnataka.gov.in/uploads/ESCOM%20SR-2025-26%20wef%20%2001_17…"
+       ],
+       [
+        "final_url",
+        "https://cescmysore.karnataka.gov.in/uploads/ESCOM%20SR-2025-26%20wef%20%2001_17…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/pdf"
+       ],
+       [
+        "last_modified",
+        "Tue, 21 Apr 2026 05:44:09 GMT"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T09:26:14Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S60_escom_common_sr_2025-26_vol6_wef_2026-03-01.pdf"
+       ],
+       [
+        "bytes",
+        "4093753"
+       ],
+       [
+        "sha256",
+        "98c4669c574406fc6f14b311c3a5a0bec84ae8081d7096437e7ffffa7f718c48"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S61",
@@ -3575,8 +6970,75 @@
    "retrieved_at": "2026-12-09T09:26:16Z",
    "status": "acquired",
    "limitations": "Locality names only; no coordinates, area or ownership",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S61_bmtc_depot_directory_2026-12-09.html",
+     "bytes": 120954,
+     "sha256": "61d9804367725491c0716cfd2abe3f511350f166971bb3784385c307aafa1f24",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S61_bmtc_depot_directory_2026-12-09.html",
+     "preview": null
+    },
+    {
+     "name": "S61_bmtc_depot_directory_2026-12-09.html.manifest.json",
+     "bytes": 511,
+     "sha256": "3030116cef7cabe1cd21bfdb408e3994c3df16f32957033f2da5e38f75f4d6bf",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S61_bmtc_depot_directory_2026-12-09.html.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S61"
+       ],
+       [
+        "document",
+        "bmtc_depot_directory"
+       ],
+       [
+        "source_url",
+        "https://mybmtc.karnataka.gov.in/40/depots/en"
+       ],
+       [
+        "final_url",
+        "https://mybmtc.karnataka.gov.in/40/depots/en"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "text/html; charset=UTF-8"
+       ],
+       [
+        "last_modified",
+        "null"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T09:26:16Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S61_bmtc_depot_directory_2026-12-09.html"
+       ],
+       [
+        "bytes",
+        "120954"
+       ],
+       [
+        "sha256",
+        "61d9804367725491c0716cfd2abe3f511350f166971bb3784385c307aafa1f24"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S62",
@@ -3652,6 +7114,71 @@
        [
         "sha256",
         "98b7ad109a12b59815ad974f290bd9b106f5faf3fb98b9eafe0068bc99a20314"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S62_mop_electricity_rights_of_consumers_amendment_rules_2026_draft.pdf",
+     "bytes": 1535639,
+     "sha256": "195fedfadf77ffb9d6da8ddd59456994d11108da19f74caa923c3f2879e0acfa",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S62_mop_electricity_rights_of_consumers_amendment_rules_2026_draft.pdf",
+     "preview": null
+    },
+    {
+     "name": "S62_mop_electricity_rights_of_consumers_amendment_rules_2026_draft.pdf.manifest.json",
+     "bytes": 660,
+     "sha256": "5e333366fbd7f0628a48f4462bf340ef27f23ad4adc33131b63da269c6dab9b8",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S62_mop_electricity_rights_of_consumers_amendment_rules_2026_draft.pdf.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S62"
+       ],
+       [
+        "document",
+        "mop_roc_amendment_rules_2026_draft"
+       ],
+       [
+        "source_url",
+        "https://www.powermin.gov.in/static/uploads/2026/11/91cbea9d2d77a3f233f8cfce17c3…"
+       ],
+       [
+        "final_url",
+        "https://www.powermin.gov.in/static/uploads/2026/11/91cbea9d2d77a3f233f8cfce17c3…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/pdf"
+       ],
+       [
+        "last_modified",
+        "Mon, 23 Nov 2026 11:03:10 GMT"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T11:23:37Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S62_mop_electricity_rights_of_consumers_amendment_rules_2026_draft.pdf"
+       ],
+       [
+        "bytes",
+        "1535639"
+       ],
+       [
+        "sha256",
+        "195fedfadf77ffb9d6da8ddd59456994d11108da19f74caa923c3f2879e0acfa"
        ]
       ]
      }
@@ -3785,8 +7312,74 @@
        ]
       ]
      }
+    },
+    {
+     "name": "S62_kerc_regulations_index_2026-12-09.html",
+     "bytes": 161884,
+     "sha256": "1180739377d95c67fb6539053740e199c5ce03bf4ff5d57714fe1ad81a1109ed",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S62_kerc_regulations_index_2026-12-09.html",
+     "preview": null
+    },
+    {
+     "name": "S62_kerc_regulations_index_2026-12-09.html.manifest.json",
+     "bytes": 521,
+     "sha256": "efba65201fc80dbc439eb7f230beab475749127497a62e5d8987b696801bdd9a",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S62_kerc_regulations_index_2026-12-09.html.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S62"
+       ],
+       [
+        "document",
+        "kerc_regulations_index"
+       ],
+       [
+        "source_url",
+        "https://kerc.karnataka.gov.in/27/regulations/en"
+       ],
+       [
+        "final_url",
+        "https://kerc.karnataka.gov.in/27/regulations/en"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "text/html; charset=UTF-8"
+       ],
+       [
+        "last_modified",
+        "null"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T11:23:43Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S62_kerc_regulations_index_2026-12-09.html"
+       ],
+       [
+        "bytes",
+        "161884"
+       ],
+       [
+        "sha256",
+        "1180739377d95c67fb6539053740e199c5ce03bf4ff5d57714fe1ad81a1109ed"
+       ]
+      ]
+     }
     }
    ],
+   "terms_confirmed": false,
    "note": null
   },
   {
@@ -4063,6 +7656,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -4144,6 +7738,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   },
   {
@@ -4158,8 +7753,292 @@
    "retrieved_at": "",
    "status": "derived",
    "limitations": "Programme-level only; no project-level milestone record found",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S65_connection_deadlines.csv",
+     "bytes": 6572,
+     "sha256": "94bfcbb3fda9d5a8ac76a251c38425c2d0883df64b22825f425ae5d1cc679d72",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S65_connection_deadlines.csv",
+     "preview": {
+      "columns": [
+       "instrument",
+       "status",
+       "clause",
+       "supply_case",
+       "applies_to",
+       "days",
+       "day_type",
+       "milestone"
+      ],
+      "rows": [
+       [
+        "MoP Electricity (Rights of Consumers) Amendment Rules 2024, G.S.R. 125(E)",
+        "in_force_from_2024-02-22",
+        "rule 4(11)",
+        "existing network",
+        "metropolitan areas",
+        "3",
+        "days (maximum the State Commission may specify)",
+        "new connection or modification, after an application complete in all respects"
+       ],
+       [
+        "MoP Electricity (Rights of Consumers) Amendment Rules 2024, G.S.R. 125(E)",
+        "in_force_from_2024-02-22",
+        "rule 4(11)",
+        "existing network",
+        "other municipal areas",
+        "7",
+        "days (maximum the State Commission may specify)",
+        "new connection or modification, after an application complete in all respects"
+       ],
+       [
+        "MoP Electricity (Rights of Consumers) Amendment Rules 2024, G.S.R. 125(E)",
+        "in_force_from_2024-02-22",
+        "rule 4(11)",
+        "existing network",
+        "rural areas",
+        "15",
+        "days (maximum the State Commission may specify)",
+        "new connection or modification, after an application complete in all respects"
+       ],
+       [
+        "MoP Electricity (Rights of Consumers) Amendment Rules 2024, G.S.R. 125(E)",
+        "in_force_from_2024-02-22",
+        "rule 4(11) first proviso",
+        "existing network",
+        "rural areas of States/UTs having hilly terrain (not Karnataka in the 2026 draft…",
+        "30",
+        "days",
+        "new connection or modification"
+       ],
+       [
+        "MoP Electricity (Rights of Consumers) Amendment Rules 2024, G.S.R. 125(E)",
+        "in_force_from_2024-02-22",
+        "rule 4(11) second proviso",
+        "extension of distribution mains or new substation",
+        "all areas",
+        "90",
+        "days",
+        "supply after the extension or commissioning"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S65_lead_time_evidence.csv",
+     "bytes": 842,
+     "sha256": "7058697d73378b5edd827bca3076e8a121a7cdd37f0cfbbbd22b0ddc6d09619f",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S65_lead_time_evidence.csv",
+     "preview": {
+      "columns": [
+       "observation",
+       "geography",
+       "start",
+       "end",
+       "months",
+       "measure",
+       "share_complete",
+       "censoring"
+      ],
+      "rows": [
+       [
+        "FAME-II OMC tranche: planned sanction-to-completion",
+        "India",
+        "2023-03-28",
+        "2024-03-31",
+        "12.1",
+        "planned (official target)",
+        "",
+        ""
+       ],
+       [
+        "FAME-II: share of sanctioned stations operational 35 months after the OMC sanct…",
+        "India",
+        "2023-03-28",
+        "2026-03-01",
+        "35.1",
+        "observed aggregate (all FAME-II sanctions, not only the 2023 tranche)",
+        "0.7121",
+        "28.8% not operational at this date (right-censored)"
+       ],
+       [
+        "FAME-II Karnataka installed count still rising",
+        "Karnataka",
+        "2025-12-12",
+        "2026-07-01",
+        "6.6",
+        "observed: 751 -> 788 installed (+37)",
+        "",
+        "Karnataka sanctioned count not stated"
+       ],
+       [
+        "PM E-DRIVE Karnataka: guidelines to first installation",
+        "Karnataka",
+        "2025-09-26",
+        "2026-07-22",
+        "9.8",
+        "observed: 0 of 1,571 allocated installed",
+        "0.0",
+        "right-censored (no installation yet)"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S65_policy_breaks.csv",
+     "bytes": 1539,
+     "sha256": "fdb73333bf242b186d6de53274919b8d69ebf2e0cd945eedc05496eadab8d33b",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S65_policy_breaks.csv",
+     "preview": {
+      "columns": [
+       "break_id",
+       "model_month",
+       "event",
+       "instrument",
+       "notification_date",
+       "gazette_publication_date",
+       "effective_date",
+       "categories_affected"
+      ],
+      "rows": [
+       [
+        "e2w_incentive_cut",
+        "2023-06",
+        "FAME-II e-2W demand incentive cut (Rs 15,000 to Rs 10,000 per kWh; cap 40% to 1…",
+        "S.O. 2235(E)",
+        "2023-05-19",
+        "2023-05-21",
+        "2023-06-01 (e-2W registered on or after)",
+        "electric two-wheelers (FAME-II eligible models)"
+       ],
+       [
+        "fame2_end",
+        "2024-04",
+        "FAME-II scheme period ends (1 Apr 2019 to 31 Mar 2024)",
+        "S.O. 2526(E) (validity to 31-03-2024); confirmed in S.O. 1334(E) para 2",
+        "2021-06-25",
+        "2021-06-25",
+        "2024-04-01 (no FAME-II incentive after 31-03-2024)",
+        "e-2W, e-3W, e-4W commercial, e-buses (FAME-II demand incentives)"
+       ],
+       [
+        "emps_2024_start",
+        "2024-04",
+        "EMPS 2024 begins (e-2W Rs 5,000/kWh up to Rs 10,000 per EV; e-3W incl. e-ricksh…",
+        "S.O. 1334(E)",
+        "2024-03-13",
+        "2024-03-13",
+        "2024-04-01",
+        "e-2W, e-3W (L5), e-rickshaw and e-cart"
+       ],
+       [
+        "emps_2024_end_pm_edrive_start",
+        "2024-10",
+        "EMPS 2024 ends (extended to 30 Sep 2024); PM E-DRIVE begins 1 Oct 2024",
+        "S.O. 3009(E) (EMPS extension); S.O. 4259(E) 29-09-2024 (PM E-DRIVE, cited in S3…",
+        "2024-07-26",
+        "2024-07-26",
+        "2024-10-01",
+        "e-2W, e-3W, e-ambulances, e-trucks, e-buses (PM E-DRIVE)"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S65_programme_milestones.csv",
+     "bytes": 1630,
+     "sha256": "4ed612adec4eec55982f0fae260f51ad2ca5da4a29e7f040d257a90d84a6b996",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S65_programme_milestones.csv",
+     "preview": {
+      "columns": [
+       "programme_id",
+       "scheme",
+       "implementing_agency",
+       "geography",
+       "capacity",
+       "funding",
+       "proposed",
+       "administrative_approval"
+      ],
+      "rows": [
+       [
+        "FAME2_OMC_EVPCS_2023",
+        "FAME-II (capital subsidy to OMCs)",
+        "IOCL, BPCL, HPCL",
+        "India (Karnataka share of the 7,432 not stated)",
+        "7,432 stations (5,662 x 50/60 kW, 1,770 x 100/120 kW)",
+        "Rs 800 crore sanctioned (MHI)",
+        "",
+        ""
+       ],
+       [
+        "PMEDRIVE_EVPCS_KA",
+        "PM E-DRIVE EV public charging",
+        "BESCOM (state nodal agency) and CPOs",
+        "Karnataka",
+        "1,571 chargers allocated (S49 LS SQ227)",
+        "allocated (amount for Karnataka not stated in held sources)",
+        "scheme notified 2024-09-29 (S.O. 4259(E), cited in S34); EV PCS guidelines 2025…",
+        ""
+       ],
+       [
+        "KA_BUDGET_2026_27_PARA325",
+        "Karnataka Budget 2026-27 para 325 (under PM E-DRIVE through ESCOMs)",
+        "ESCOMs",
+        "Karnataka",
+        "1,250 stations",
+        "Rs 777 crore estimated (announced, not sanctioned)",
+        "announced in the 2026-27 budget speech (S58)",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S65_summary.json",
+     "bytes": 5027,
+     "sha256": "779225e14923999960d65e74aa559c16fbff8b451582b157b5fac8153f43e48d",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S65_summary.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S65"
+       ],
+       [
+        "title",
+        "Timing evidence: connection deadlines, policy-break dates, programme milestones…"
+       ],
+       [
+        "inputs_sha256",
+        "{\"S62_mop_electricity_rights_of_consumers_amendment_rules_2024_gsr125e.pdf\": \"9…"
+       ],
+       [
+        "connection_deadlines",
+        "{\"rows\": 21, \"kerc_index_sop_entries\": 1, \"kerc_index_sop_amendment_listed\": fa…"
+       ],
+       [
+        "policy_breaks",
+        "{\"rows\": 4, \"model_months\": [\"2023-06\", \"2024-04\", \"2024-10\"], \"note\": \"Dates a…"
+       ],
+       [
+        "programme_milestones",
+        "{\"programmes\": 3, \"stages\": [\"proposed\", \"administrative_approval\", \"funding_sa…"
+       ],
+       [
+        "lead_time_evidence",
+        "{\"observations\": 4, \"finding\": \"The only dated plan (FAME-II OMC tranche, 12 mo…"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S66",
@@ -4173,8 +8052,56 @@
    "retrieved_at": "",
    "status": "derived",
    "limitations": "Design-choice sensitivity; no labelled bulk/fleet cases exist",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "timing_region_study.json",
+     "bytes": 15421,
+     "sha256": "771c258d6e27d550ef459e192197f23ca058babefbd1eb3aa6b2a45d9b68854a",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/timing_region_study.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "title",
+        "S66 timing and region-classification study"
+       ],
+       [
+        "observed_end",
+        "2026-09"
+       ],
+       [
+        "region_thresholds",
+        "{\"baseline_thresholds\": {\"pressure_quantile\": 0.5, \"capacity_insufficient_ratio…"
+       ],
+       [
+        "bulk_fleet_spikes",
+        "{\"absolute\": {\"candidates\": 19, \"possible_bulk\": 19, \"possible_bulk_rto_months\"…"
+       ],
+       [
+        "policy_breaks",
+        "{\"method\": \"For each gazetted effective month m: log(mean of m..m+2 / mean of m…"
+       ],
+       [
+        "lead_time",
+        "{\"observed_end\": \"2026-09\", \"unit_family_decisions_by_lead_months\": {\"6\": {\"dec…"
+       ],
+       [
+        "status",
+        "estimated (design-choice sensitivity); none of the thresholds is an official st…"
+       ],
+       [
+        "engine_stamp",
+        "{\"config_sha256\": \"1135df6d18f749333d584a9edeb6dcfdfaecd7f236c393a1e5cf8ca04496…"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "H5",
@@ -4188,8 +8115,70 @@
    "retrieved_at": "",
    "status": "derived",
    "limitations": "All snapshots observe to 2026-09; forecast error not yet measurable",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "prediction_archive.json",
+     "bytes": 41363,
+     "sha256": "d00bc302311e9d4bfa06aa8dd6a8c0526b95a64c8a20d379b929252517269add",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/prediction_archive.json",
+     "preview": {
+      "columns": [
+       "snapshot",
+       "time",
+       "config_sha256",
+       "inputs_sha256",
+       "observed_start",
+       "observed_end",
+       "forecast_horizon_end",
+       "selected_model"
+      ],
+      "rows": [
+       [
+        "7098f16",
+        "2026-12-04T09:33:12+05:30",
+        "90e357564c2434e8405ace3b8986280d6da6de7c0e2e991ae1778faf38e84725",
+        "{\"data/processed/S09_karnataka_district_indicators.csv\": \"ec4175a1eb76edd50f625…",
+        "2022-01",
+        "2026-09",
+        "2030-12",
+        "ENS(M2+M5)"
+       ],
+       [
+        "c7648ad",
+        "2026-12-04T10:36:10+05:30",
+        "3fbe906c4187b0db7d4e21d50bec63884f3e3d5c6eb09f8c9948fb3c0a7f6fcf",
+        "{\"data/processed/S09_karnataka_district_indicators.csv\": \"ec4175a1eb76edd50f625…",
+        "2022-01",
+        "2026-09",
+        "2030-12",
+        "ENS(M2+M5)"
+       ],
+       [
+        "d96c765",
+        "2026-12-10T12:31:32+05:30",
+        "40d40b9d488cd036ff198ca0a51b875d778e3fac2c77d63cf66a2abc36e3ca70",
+        "{\"data/processed/S09_karnataka_district_indicators.csv\": \"ec4175a1eb76edd50f625…",
+        "2022-01",
+        "2026-09",
+        "2030-12",
+        "ENS(M2+M5)"
+       ],
+       [
+        "working tree",
+        "uncommitted",
+        "3f5dbf5c1eddd80a81b8abeb6cd7001ba56a980e8492cbbdeb5d2e9fa8511a5f",
+        "{\"data/processed/S09_karnataka_district_indicators.csv\": \"ec4175a1eb76edd50f625…",
+        "2022-01",
+        "2026-09",
+        "2030-12",
+        "ENS(M2+M5)"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S67",
@@ -4203,8 +8192,722 @@
    "retrieved_at": "2026-12-09T12:23:56Z",
    "status": "acquired",
    "limitations": "Screening layers only; not legal availability; not joined to the engine",
-   "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "files": [
+    {
+     "name": "S67_kgis_bescom_escom_boundary_2026-12-09.geojson",
+     "bytes": 654073,
+     "sha256": "d543d700cb82964895e3589e926172a113e9fbc2846577bd14236c76d2efcd73",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_bescom_escom_boundary_2026-12-09.geojson",
+     "preview": {
+      "columns": [
+       "geometry",
+       "OBJECTID",
+       "KGISEscomID",
+       "EscomName",
+       "EscomCode"
+      ],
+      "rows": [
+       [
+        "Polygon",
+        "1",
+        "1",
+        "Bangalore Electric Supply Company",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_bescom_escom_boundary_2026-12-09.geojson.manifest.json",
+     "bytes": 775,
+     "sha256": "7fc79bf22d8b3fcfe74537eb38520f49030d8eea9a0a9202ceab71d54c1632ce",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_bescom_escom_boundary_2026-12-09.geojson.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S67"
+       ],
+       [
+        "document",
+        "kgis_bescom_escom_boundary"
+       ],
+       [
+        "source_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/Bescom/Bescom/MapServer/11/query…"
+       ],
+       [
+        "final_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/Bescom/Bescom/MapServer/11/query…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/geo+json; charset=UTF-8"
+       ],
+       [
+        "last_modified",
+        "null"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T12:23:56Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S67_kgis_bescom_escom_boundary_2026-12-09.geojson"
+       ],
+       [
+        "bytes",
+        "654073"
+       ],
+       [
+        "sha256",
+        "d543d700cb82964895e3589e926172a113e9fbc2846577bd14236c76d2efcd73"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_flood_vulnerable_locations_2026-12-09.geojson",
+     "bytes": 51461,
+     "sha256": "3341a20e6f43ea9c815b816aa6b88bb5aed320ac92cb1d3e4638d1a201a5441f",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_flood_vulnerable_locations_2026-12-09.geojson",
+     "preview": {
+      "columns": [
+       "geometry",
+       "OBJECTID",
+       "WARD_NAME",
+       "WARDNO",
+       "LocationName",
+       "ZONE",
+       "KGISFVLID"
+      ],
+      "rows": [
+       [
+        "Point",
+        "1",
+        "Hemmigepura",
+        "198",
+        "Mantri Lake view Appartment Next to Talagattapura Lake",
+        "RR Nagar",
+        "1"
+       ],
+       [
+        "Point",
+        "2",
+        "Hemmigepura",
+        "198",
+        "Kendriya nagara",
+        "RR Nagar",
+        "2"
+       ],
+       [
+        "Point",
+        "3",
+        "Hemmigepura",
+        "198",
+        "Raghuvanahalli ",
+        "RR Nagar",
+        "3"
+       ],
+       [
+        "Point",
+        "4",
+        "Hemmigepura",
+        "198",
+        "Balaji Layout, Kanakapura Road",
+        "RR Nagar",
+        "4"
+       ],
+       [
+        "Point",
+        "5",
+        "Begur",
+        "192",
+        "Singasandra Country club road",
+        "Bommanahalli",
+        "5"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_flood_vulnerable_locations_2026-12-09.geojson.manifest.json",
+     "bytes": 816,
+     "sha256": "01cf23b0d0c50d8f0b6061c4af0d1150829f190880ef3b66a1f18a595835beda",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_flood_vulnerable_locations_2026-12-09.geojson.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S67"
+       ],
+       [
+        "document",
+        "kgis_flood_vulnerable_locations"
+       ],
+       [
+        "source_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/Flooding/Flooding/MapServer/0/qu…"
+       ],
+       [
+        "final_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/Flooding/Flooding/MapServer/0/qu…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/geo+json; charset=UTF-8"
+       ],
+       [
+        "last_modified",
+        "null"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T12:23:50Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S67_kgis_flood_vulnerable_locations_2026-12-09.geojson"
+       ],
+       [
+        "bytes",
+        "51461"
+       ],
+       [
+        "sha256",
+        "3341a20e6f43ea9c815b816aa6b88bb5aed320ac92cb1d3e4638d1a201a5441f"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_govt_land_count_2026-12-09.json",
+     "bytes": 16,
+     "sha256": "703882b71ceb3cf722329ac83797195de60421db759264def7d8ba0f1d384534",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_govt_land_count_2026-12-09.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "count",
+        "752102"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_govt_land_count_2026-12-09.json.manifest.json",
+     "bytes": 690,
+     "sha256": "9576b4770620ef085ce237a4ca4859636fa8b0adfce49af1d10b7d6741693811",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_govt_land_count_2026-12-09.json.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S67"
+       ],
+       [
+        "document",
+        "kgis_govt_land_count"
+       ],
+       [
+        "source_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/Govt_Land/Govt_Land_Details/MapS…"
+       ],
+       [
+        "final_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/Govt_Land/Govt_Land_Details/MapS…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/json; charset=UTF-8"
+       ],
+       [
+        "last_modified",
+        "null"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T12:23:44Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S67_kgis_govt_land_count_2026-12-09.json"
+       ],
+       [
+        "bytes",
+        "16"
+       ],
+       [
+        "sha256",
+        "703882b71ceb3cf722329ac83797195de60421db759264def7d8ba0f1d384534"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_govt_land_layer_metadata_2026-12-09.json",
+     "bytes": 6569,
+     "sha256": "843ca48a2258a968a4831c6764fccb304bcfbc2d43ff3c77d82c14a571b93a93",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_govt_land_layer_metadata_2026-12-09.json",
+     "preview": {
+      "columns": [
+       "name",
+       "type",
+       "alias",
+       "domain",
+       "length"
+      ],
+      "rows": [
+       [
+        "OBJECTID",
+        "esriFieldTypeOID",
+        "OBJECTID",
+        "null",
+        ""
+       ],
+       [
+        "Bhoomivillagecode",
+        "esriFieldTypeString",
+        "Bhoomivillagecode",
+        "null",
+        "30"
+       ],
+       [
+        "Survey_No",
+        "esriFieldTypeInteger",
+        "Survey_No",
+        "null",
+        ""
+       ],
+       [
+        "PercOfGovtOwnExtent",
+        "esriFieldTypeDouble",
+        "PercOfGovtOwnExtent",
+        "null",
+        ""
+       ],
+       [
+        "Shape",
+        "esriFieldTypeGeometry",
+        "Shape",
+        "null",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_govt_land_layer_metadata_2026-12-09.json.manifest.json",
+     "bytes": 632,
+     "sha256": "ec7b5eac3a2f8e2bdd13120e78dc502ea508cad657c52885cb7c2b5421364e92",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_govt_land_layer_metadata_2026-12-09.json.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S67"
+       ],
+       [
+        "document",
+        "kgis_govt_land_layer_metadata"
+       ],
+       [
+        "source_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/Govt_Land/Govt_Land_Details/MapS…"
+       ],
+       [
+        "final_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/Govt_Land/Govt_Land_Details/MapS…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/json; charset=UTF-8"
+       ],
+       [
+        "last_modified",
+        "null"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T12:23:44Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S67_kgis_govt_land_layer_metadata_2026-12-09.json"
+       ],
+       [
+        "bytes",
+        "6569"
+       ],
+       [
+        "sha256",
+        "843ca48a2258a968a4831c6764fccb304bcfbc2d43ff3c77d82c14a571b93a93"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_kiadb_industrial_areas_2026-12-09.geojson",
+     "bytes": 54823,
+     "sha256": "60c9b7e696b0ac3bbdf81c6a4d61852e56728fb88466ac2da255e7635c73f31c",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_kiadb_industrial_areas_2026-12-09.geojson",
+     "preview": {
+      "columns": [
+       "geometry",
+       "objectid",
+       "industrycode",
+       "industryname",
+       "kgisdistrictcode"
+      ],
+      "rows": [
+       [
+        "Point",
+        "1",
+        "0031",
+        "Sompura 1st and 2nd Phase",
+        "null"
+       ],
+       [
+        "Point",
+        "2",
+        "0008",
+        "Hassan_Pharamceutical SEZ",
+        "null"
+       ],
+       [
+        "Point",
+        "3",
+        "0178",
+        "Hebbal Weavers Layout",
+        "null"
+       ],
+       [
+        "Point",
+        "5",
+        "0173",
+        "Vantamuri",
+        "null"
+       ],
+       [
+        "Point",
+        "6",
+        "0179",
+        "Miyar",
+        "null"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_kiadb_industrial_areas_2026-12-09.geojson.manifest.json",
+     "bytes": 792,
+     "sha256": "95bc69eb66cacbbad88bf2bb1d9c024a04fdd49329b0da2290926f8518cc0b0b",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_kiadb_industrial_areas_2026-12-09.geojson.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S67"
+       ],
+       [
+        "document",
+        "kgis_kiadb_industrial_areas"
+       ],
+       [
+        "source_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/KIADB/KIADB/MapServer/0/query?wh…"
+       ],
+       [
+        "final_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/KIADB/KIADB/MapServer/0/query?wh…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/geo+json; charset=UTF-8"
+       ],
+       [
+        "last_modified",
+        "null"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T12:23:44Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S67_kgis_kiadb_industrial_areas_2026-12-09.geojson"
+       ],
+       [
+        "bytes",
+        "54823"
+       ],
+       [
+        "sha256",
+        "60c9b7e696b0ac3bbdf81c6a4d61852e56728fb88466ac2da255e7635c73f31c"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_rest_services_directory_2026-12-09.json",
+     "bytes": 649,
+     "sha256": "374b233f686776e4322e8d1974f560e93b59787e64c06059ea0b3df77695b533",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_rest_services_directory_2026-12-09.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "currentVersion",
+        "11.5"
+       ],
+       [
+        "folders",
+        "[\"AEROShow\", \"AHVS\", \"AssetRegistry\", \"Base_Layers\", \"BBMP\", \"BDA\", \"Bescom\", \"…"
+       ],
+       [
+        "services",
+        "[]"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_rest_services_directory_2026-12-09.json.manifest.json",
+     "bytes": 544,
+     "sha256": "7eb17d51d4954d9fdcdc092ac87b4a614447450334900c89bc98662cbfd0e145",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_rest_services_directory_2026-12-09.json.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S67"
+       ],
+       [
+        "document",
+        "kgis_services_directory"
+       ],
+       [
+        "source_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services?f=json"
+       ],
+       [
+        "final_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services?f=json"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/json; charset=UTF-8"
+       ],
+       [
+        "last_modified",
+        "null"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T12:23:43Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S67_kgis_rest_services_directory_2026-12-09.json"
+       ],
+       [
+        "bytes",
+        "649"
+       ],
+       [
+        "sha256",
+        "374b233f686776e4322e8d1974f560e93b59787e64c06059ea0b3df77695b533"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_transport_depots_2026-12-09.geojson",
+     "bytes": 57992,
+     "sha256": "db5bddcb148a87c1fb71f9a8df1a9888e6fad3407cbce7e22d1dc4e75f7a6dea",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_transport_depots_2026-12-09.geojson",
+     "preview": {
+      "columns": [
+       "geometry",
+       "OBJECTID",
+       "DepartmentCode",
+       "Department",
+       "DepotName",
+       "Division_Eng",
+       "Location",
+       "KGISDepotID"
+      ],
+      "rows": [
+       [
+        "Point",
+        "1",
+        "KSRTC-1",
+        "KSRTC",
+        "Mangalore-1",
+        "Mangalore",
+        "null",
+        "1"
+       ],
+       [
+        "Point",
+        "2",
+        "KSRTC-2",
+        "KSRTC",
+        "Mangalore-3",
+        "Mangalore",
+        "null",
+        "2"
+       ],
+       [
+        "Point",
+        "3",
+        "KSRTC-3",
+        "KSRTC",
+        "Mangalore-2",
+        "Mangalore",
+        "null",
+        "3"
+       ],
+       [
+        "Point",
+        "4",
+        "KSRTC-4",
+        "KSRTC",
+        "Kundapura",
+        "Mangalore",
+        "null",
+        "4"
+       ],
+       [
+        "Point",
+        "5",
+        "KSRTC-5",
+        "KSRTC",
+        "Bagepalli",
+        "Chikkaballpura",
+        "null",
+        "5"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "S67_kgis_transport_depots_2026-12-09.geojson.manifest.json",
+     "bytes": 892,
+     "sha256": "e4ad373754ff9200a5306c511374a5326bc3281d54fea0f8c1d1f1b5b1680026",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S67_kgis_transport_depots_2026-12-09.geojson.manifest.json",
+     "preview": {
+      "columns": [
+       "field",
+       "value"
+      ],
+      "rows": [
+       [
+        "dataset_id",
+        "S67"
+       ],
+       [
+        "document",
+        "kgis_transport_depots"
+       ],
+       [
+        "source_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/Transport/Depot/MapServer/0/quer…"
+       ],
+       [
+        "final_url",
+        "https://kgis.ksrsac.in/kgismaps2/rest/services/Transport/Depot/MapServer/0/quer…"
+       ],
+       [
+        "http_status",
+        "200"
+       ],
+       [
+        "content_type",
+        "application/geo+json; charset=UTF-8"
+       ],
+       [
+        "last_modified",
+        "null"
+       ],
+       [
+        "retrieved_at",
+        "2026-12-09T12:23:55Z"
+       ],
+       [
+        "local_filename",
+        "data/raw/S67_kgis_transport_depots_2026-12-09.geojson"
+       ],
+       [
+        "bytes",
+        "57992"
+       ],
+       [
+        "sha256",
+        "db5bddcb148a87c1fb71f9a8df1a9888e6fad3407cbce7e22d1dc4e75f7a6dea"
+       ]
+      ]
+     }
+    }
+   ],
+   "terms_confirmed": false,
+   "note": null
   },
   {
    "id": "S70",
@@ -4219,7 +8922,8 @@
    "status": "acquired",
    "limitations": "30 districts (before Vijayanagara); no EV data by constituency; 2 ACs differ from Census 2011 district lines by more than 10% of their area",
    "files": [],
-   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+   "terms_confirmed": false,
+   "note": "K-GIS Assembly Constituency outlines: non-commercial use only, and not redistributed without KSRSAC permission."
   },
   {
    "id": "S72",
@@ -4305,6 +9009,7 @@
      }
     }
    ],
+   "terms_confirmed": true,
    "note": null
   }
  ]

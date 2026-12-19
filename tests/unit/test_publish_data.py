@@ -27,6 +27,10 @@ class PublishDataTests(unittest.TestCase):
         self.assertEqual(len(t1["files"][0]["sha256"]), 64)
         self.assertEqual((t2["files"], uploads[0].name), ([], "source_register.csv"))
         self.assertIsNotNone(t2["note"])
+        self.assertTrue(t1["terms_confirmed"])
+        unclear = {**CFG, "unconfirmed_terms": ["T1"], "withheld": {"T2": "copyright"}}
+        t1, t2 = P.build_index([row("T1", "configs/source_register.csv"), row("T2", "configs/data_release.json")], unclear)[0]["sources"]
+        self.assertEqual((t1["terms_confirmed"], t2["note"]), (False, "copyright"))
 
     def test_preview_shows_first_rows_or_fields(self):
         csv_preview = P.preview(P.ROOT / "configs/source_register.csv")
@@ -44,6 +48,8 @@ class PublishDataTests(unittest.TestCase):
             P.build_index([row("T2", "configs/source_register.csv")], CFG)
         with self.assertRaises(SystemExit):
             P.build_index([row("T1", "configs/not_there.csv")], CFG)
+        with self.assertRaises(SystemExit):  # a withheld source cannot also be published
+            P.build_index([row("T1", "configs/source_register.csv")], {**CFG, "withheld": {"T1": "copyright"}})
 
 
 if __name__ == "__main__":

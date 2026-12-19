@@ -105,10 +105,10 @@ PYTHONPATH=src python -m evinfra.prediction.dynamic_bundle       # browser engin
 
 Every builder refuses to overwrite a different existing output unless it is given `--force`.
 
-**Download or publish the data.** The open-licence files (OpenStreetMap, India Data Portal, WorldPop, gazettes and parliamentary answers, about 1.2 GB) are on the [`data-2026-12-19` release](https://github.com/psdspace0073/planevo/releases/tag/data-2026-12-19). Sources whose licence does not clearly allow redistribution are not copied there; the site links to their publishers instead. To publish more data:
+**Download or publish the data.** The data held in this project, about 1.4 GB in 170 files from 58 sources, is on the [`data-2026-12-19` release](https://github.com/psdspace0073/planevo/releases/tag/data-2026-12-19). On the site, open a source card on Evidence & Data and use its Download section. Each file has its SHA-256 and a preview of its first rows. A few copyrighted or restricted sources are not copied (see [Data and attribution](#data-and-attribution)), and their cards link to the publisher. To publish more data:
 
 1. Put the file in `data/` and add its row to `configs/source_register.csv`.
-2. Add its source ID to `configs/data_release.json`, but only if its licence allows redistribution.
+2. Add its source ID to `sources` in `configs/data_release.json`. If its licence is not stated or not confirmed, also add the ID to `unconfirmed_terms`. If it is copyrighted or restricted, add it to `withheld` with the reason instead.
 3. Run `python scripts/publish_data.py`, which uploads the new files (needs the GitHub CLI) and updates `outputs/web/data_downloads.json`.
 4. Rebuild the site.
 
@@ -146,6 +146,18 @@ The open items are tracked in [`reports/OUTSTANDING_SHORTCOMINGS.md`](reports/OU
 ## Data and attribution
 
 Sources include VAHAN (MoRTH), the BEE public charging-station list, Open Charge Map, OpenStreetMap (ODbL), WorldPop 2025 (CC BY 4.0), Census 2011, LGD, K-GIS/KSRSAC layers, KPTCL, KERC tariff orders and MHI programme records. Each source's terms are recorded in `configs/source_register.csv`. Assembly Constituency boundaries (K-GIS) are non-commercial and are **not** included in this repository or the built site. Third-party fonts and design references are listed in [`NOTICE.md`](NOTICE.md).
+
+**Redistribution and takedown.** The data release mixes two kinds of source:
+
+- **Open licence.** OpenStreetMap (ODbL), India Data Portal (ODC-BY) and WorldPop (CC BY 4.0) files are redistributed under those licences. Keep the attribution each one asks for.
+- **Terms not stated or not confirmed.** This covers the sources listed in `unconfirmed_terms` in `configs/data_release.json`: government web pages, gazettes and orders, the BEE list, VAHAN exports, KPTCL and ESCOM documents, K-GIS layers, published reports from ICCT, WRI, CEEW and IEEFA, and the tables derived from them. Their publishers have not stated reuse terms, or the terms have not been confirmed. They are shared in good faith, unmodified, for non-commercial research, reference and the reproducibility of this project's results.
+  - All rights stay with the original publishers. Inclusion here grants no licence, and the MIT License does not cover them.
+  - Cite the publisher, and check their terms before any further reuse, especially commercial use.
+  - **If you hold rights in any of these files and want it removed, open an issue on this repository, and the file will be taken down from the release and the site.**
+
+Copyrighted or restricted sources are not redistributed at all: the CSTEP reports (S38, S44, S45), a news article (S50), a company web page (S53) and the K-GIS Assembly Constituency outlines (S70).
+
+The data is provided as-is, without warranty of accuracy, completeness or fitness for any purpose.
 
 ## Licence
 

@@ -117,10 +117,14 @@ def build_index(rows: list[dict], cfg: dict) -> tuple[dict, list[Path]]:
     missing = sorted(set(chosen) - set(sources))
     if missing:
         raise SystemExit(f"configs/data_release.json names sources not in the register: {missing}")
+    unconfirmed, withheld = set(cfg.get("unconfirmed_terms", [])), cfg.get("withheld", {})
+    if unconfirmed - set(chosen) or set(withheld) & set(chosen):
+        raise SystemExit("unconfirmed_terms must be chosen sources, and a withheld source cannot be chosen")
     for s in sources.values():
         if chosen.get(s["id"]) and not s["files"]:
             raise SystemExit(f"{s['id']} is chosen for release but none of its files is held locally")
-        s["note"] = None if s["files"] else "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+        s["terms_confirmed"] = bool(s["files"]) and s["id"] not in unconfirmed
+        s["note"] = None if s["files"] else withheld.get(s["id"], "No file is held in this project. Get it from the publisher.")
     index = {"release": {"repo": cfg["repo"], "tag": cfg["tag"], "url": f"https://github.com/{cfg['repo']}/releases/tag/{cfg['tag']}"},
              "files": len(uploads), "bytes": sum(p.stat().st_size for p in uploads), "sources": list(sources.values())}
     return index, uploads
