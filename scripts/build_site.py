@@ -9,9 +9,6 @@ dist/
   app.bundle.js       all ES modules bundled into one classic script (file:// cannot load ES modules)
   src/*.css, public/images/*
 
-Stadia street tiles for everyone: put a Stadia Maps API key in outputs/maps/basemap_config.js (gitignored; copy
-src/maps/basemap_config.example.js) and rebuild. The key is built into dist/, so the BEE map shows Stadia tiles
-wherever the folder is opened or hosted; without it, only localhost and Stadia-registered domains get them.
 
 The database is generated from outputs/ and nothing in outputs/ is written. The data files to include are found
 by scanning index.html and src/ for "outputs/..." references, so a new module's data is picked up automatically.
@@ -36,15 +33,13 @@ ASSETS = ["src/styles.css", "src/scenario-workspace.css", "src/design-system.css
 OUTPUT_REF = re.compile(r"""["'(]/?(outputs/[^"'()\s*]+\.(?:json|geojson|html|csv))["')]""")
 IMPORT = re.compile(r'^import \{([^}]*)\} from "([^"]+)";\s*$', re.M)
 EXPORT_DECL = re.compile(r"^export (async function\*?|function\*?|const|let|class) ([A-Za-z_$][\w$]*)", re.M)
-# The BEE map optionally loads a local Stadia key file; inside the single-file site that request would only 404,
-# so the tag is replaced by the key itself (when one is configured) or removed.
+# Older BEE map builds load a local basemap key file; inside the single-file site that request would only 404, so the tag is removed.
 STRIP_FROM_MAPS = '<script src="basemap_config.js"></script>'
 # Assembly Constituency outlines (S70, K-GIS) stay out of dist/: the licence is non-commercial and does not clearly allow
 # redistribution. The map layer is shown as unavailable there. Remove this only after KSRSAC confirms permission.
 # Private builds only: EVINFRA_DIST_INCLUDE_ASSEMBLY=1 (environment or the gitignored .env) or --include-assembly keeps them, for a
 # copy that is not shared or committed. The default stays excluded, and --exclude-assembly forces it for a copy that will be shared.
 BUNDLE, RESTRICTED_LAYER = "outputs/dynamic/engine_bundle.json", "assembly_constituencies"
-KEY_FILE = ROOT / "outputs" / "maps" / "basemap_config.js"  # gitignored; format in src/maps/basemap_config.example.js
 HOW_TO_OPEN = """Planevo - Karnataka EV charging infrastructure planning (self-contained site)
 
 Open:   double-click index.html (Chrome, Edge or Firefox). No install, server or internet needed.
@@ -57,10 +52,7 @@ Contents
   app.bundle.js     the application code
   src/, public/     styles and the hero image
 
-Internet is used for one thing: Stadia street tiles behind the BEE map and the workspace map. If this folder was built with a Stadia API
-key they load everywhere (from disk or any web address); otherwise only on localhost or a domain registered with
-Stadia Maps. Wherever they cannot load (no key, offline) both maps draw their built-in road map (OpenStreetMap major
-roads, cities and towns) instead. Nothing else needs a network connection.
+No internet is needed: both charger maps draw a built-in road map (OpenStreetMap major roads, cities and towns).
 
 Scenarios you save are kept in this browser only (localStorage); use Export JSON in the workspace to keep them.
 Rebuild from the repository with: python scripts/build_site.py
@@ -83,16 +75,6 @@ def data_files(html: str) -> list[str]:
         raise SystemExit(f"referenced data files are missing: {missing}")
     return found
 
-
-def stadia_key() -> str:
-    """The Stadia key from outputs/maps/basemap_config.js, or "" when none is configured."""
-    if not KEY_FILE.is_file():
-        return ""
-    m = re.search(r"""stadiaApiKey\s*:\s*["']([^"']*)["']""", KEY_FILE.read_text(encoding="utf-8"))
-    key = m.group(1).strip() if m else ""
-    if key and not re.fullmatch(r"[A-Za-z0-9_-]{8,128}", key):  # it is written into a page: plain key characters only
-        raise SystemExit(f"{KEY_FILE}: stadiaApiKey has unexpected characters; paste only the key")
-    return key
 
 
 ENV_FILE = ROOT / ".env"  # gitignored; the same file scripts/serve_local.py reads
@@ -133,15 +115,14 @@ def include_assembly() -> bool:
     return (v or "").lower() in ("1", "true", "yes")
 
 
-def build_database(files: list[str], key: str = "", gemini: dict[str, str] | None = None, keep_restricted: bool = False) -> str:
+def build_database(files: list[str], gemini: dict[str, str] | None = None, keep_restricted: bool = False) -> str:
     db = {"format": "voltplan-db/1", "sha256": {}, "files": {}}
-    key_tag = f'<script>window.EVINFRA_BASEMAP_CONFIG={{stadiaApiKey:"{key}"}};</script>' if key else ""
     for rel in files:
         raw = (ROOT / rel).read_bytes()
         db["sha256"][rel] = sha256(raw)  # hash of the source file in outputs/, before any change below
         text = raw.decode("utf-8")
         if rel.endswith(".html"):
-            text = text.replace(STRIP_FROM_MAPS, key_tag)
+            text = text.replace(STRIP_FROM_MAPS, "")
         if rel.endswith((".json", ".geojson")):
             data = json.loads(text)  # fail the build on a corrupt data file rather than in the browser
             if rel == BUNDLE and data.get(RESTRICTED_LAYER) and not keep_restricted:
@@ -149,8 +130,7 @@ def build_database(files: list[str], key: str = "", gemini: dict[str, str] | Non
                 text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         db["files"][rel] = text
     body = json.dumps(db, ensure_ascii=False, separators=(",", ":"))
-    # the workspace street map (src/modules/basemap.js) reads the same key; dist/ is gitignored because of it
-    key_js = f'window.EVINFRA_BASEMAP_CONFIG={{stadiaApiKey:"{key}"}};\n' if key else ""
+    key_js = ""
     # the planning assistant (src/modules/assistant-panel.js) calls Gemini from the page with this key when no server provides Gemini
     key_js += f"window.EVINFRA_ASSISTANT_CONFIG={json.dumps({'gemini': gemini})};\n" if gemini else ""
     return "// Planevo database: generated by scripts/build_site.py from outputs/. Do not edit.\n" + key_js + "window.VOLTPLAN_DB=" + body + ";\n"
@@ -208,7 +188,7 @@ def build(include_restricted: bool | None = None) -> dict[str, bytes]:
     if 'type="module"' in page or re.search(r'(href|src)="/(?!/)', page):
         raise SystemExit("dist/index.html still has a module script or a root-absolute path")
     out["index.html"] = page.encode("utf-8")
-    out["voltplan-data.js"] = build_database(data_files(html), stadia_key(), gemini_config(), include_restricted).encode("utf-8")
+    out["voltplan-data.js"] = build_database(data_files(html), gemini_config(), include_restricted).encode("utf-8")
     out["app.bundle.js"] = bundle(entries).encode("utf-8")
     for a in ASSETS:
         out[a] = (ROOT / a).read_bytes()
@@ -249,9 +229,6 @@ def main() -> int:
     print(f"wrote {DIST} ({len(files)} files, {size / 1e6:.1f} MB); database holds {len(db['files'])} data files:")
     for rel, h in db["sha256"].items():
         print(f"  {h[:12]}  {rel}")
-    print("Stadia key: built in from outputs/maps/basemap_config.js - street tiles load wherever dist/ is opened"
-          if stadia_key() else
-          "Stadia key: none - street tiles only on localhost or a Stadia-registered domain (see outputs/maps/basemap_config.js)")
     g = gemini_config()
     print(f"Gemini key: built in from .env (model {g['model']}) - the planning assistant works wherever dist/ is opened; do not share dist/ outside people allowed to use this key"
           if g else

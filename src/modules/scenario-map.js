@@ -97,7 +97,7 @@ export function createScenarioMap(root, M, { onSelect, legend }) {
   const base = createBasemap(root, { onChange: () => { syncBaseToggle(); draw(); } });
   // no on/off control (removed at the user's request): the street map is always on; the root flags when tiles fall back to the built-in base
   if (!base.isOn()) base.setOn(true);
-  function syncBaseToggle() { const off = base.isOn() && !base.active(); root.classList.toggle("is-basemap-unavailable", off);
+  function syncBaseToggle() { const off = base.isOn() && !base.active() && base.status().skipped !== "no_provider"; root.classList.toggle("is-basemap-unavailable", off);
     root.title = off ? "Street tiles unavailable here (offline, refused, or opened from disk without a key): the built-in base is shown" : ""; }
   syncBaseToggle();
   const KM_PER_DEG_LON = project(0, 1)[0], KM_PER_DEG_LAT = project(1, 0)[1]; // inverse of the engine projection (separable)

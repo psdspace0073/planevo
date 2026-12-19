@@ -159,9 +159,9 @@ class BeeMapTests(unittest.TestCase):
 
     def test_html_is_self_contained_apart_from_the_basemap(self):
         page = self.html.decode("utf-8")
-        # BEE data is embedded; the only external hosts are the tile provider and the attribution links.
+        # BEE data is embedded; the only external host is the OpenStreetMap attribution link (no tile provider).
         hosts = set(re.findall(r"https?://([^/\s'\"]+)", page)) - {"www.w3.org", "127.0.0.1:8000"}  # SVG namespace; local-server hint in the notice text
-        self.assertEqual(hosts, {"tiles.stadiamaps.com", "stadiamaps.com", "openmaptiles.org", "www.openstreetmap.org"})
+        self.assertEqual(hosts, {"www.openstreetmap.org"})
         self.assertIsNone(re.search(r'\ssrc\s*=\s*"(https?:)?//', page), "no external scripts, images or frames")
         self.assertNotIn("<link", page)
         self.assertNotIn("fetch(", page)
@@ -214,12 +214,11 @@ class BeeMapTests(unittest.TestCase):
 
     # ---------------------------------------------------------- browser
 
-    def test_basemap_is_stadia_tiles_under_the_markers_with_attribution(self):
+    def test_no_tile_provider_and_osm_credit(self):
         page = self.html.decode("utf-8")
-        self.assertIn("'https://tiles.stadiamaps.com/tiles/osm_bright/{z}/{x}/{y}.png'", page)
-        self.assertNotIn("tile.openstreetmap.org", page)  # the OSM volunteer tile server is not used
-        for href in ("https://stadiamaps.com/attribution/", "https://openmaptiles.org/", "https://www.openstreetmap.org/copyright"):
-            self.assertIn(f'href="{href}"', page)
+        self.assertIn("const TILE_URL = '',", page)
+        self.assertNotRegex(page, r"(?i)stadia|tile\.openstreetmap\.org")
+        self.assertIn('href="https://www.openstreetmap.org/copyright"', page)
         tiles, svg, canvas = (page.index('<div id="tiles"'), page.index('<svg id="map"'), page.index('<canvas id="pts"'))
         self.assertLess(tiles, svg)
         self.assertLess(svg, canvas)
@@ -229,15 +228,11 @@ class BeeMapTests(unittest.TestCase):
         blob = json.dumps(self.payload)
         self.assertNotIn("KA-OSM-", blob)  # basemap only: no OSM charging points join the BEE layer
 
-    def test_basemap_key_is_runtime_configuration_never_in_the_page(self):
+    def test_no_basemap_key_in_the_page(self):
         page = self.html.decode("utf-8")
-        self.assertIn('<script src="basemap_config.js"></script>', page)  # optional, relative, gitignored
+        self.assertNotIn("basemap_config.js", page)
         self.assertIsNone(re.search(r"api_key=[A-Za-z0-9]", page))
-        self.assertNotRegex(page, r"stadiaApiKey\s*:\s*['\"][^'\"]+")
-        example = (ROOT / "src/maps/basemap_config.example.js").read_text(encoding="utf-8")
-        self.assertIn('stadiaApiKey: ""', example)
-        ignored = subprocess.run(["git", "check-ignore", "-q", "outputs/maps/basemap_config.js"], cwd=ROOT)
-        self.assertEqual(ignored.returncode, 0, "outputs/maps/basemap_config.js must be gitignored")
+        self.assertNotIn("BASEMAP_KEY", page)
 
     def _run_browser(self, fragment: str, over_http: bool = True) -> str:
         """Open the page in headless Chrome with no network access.
@@ -280,34 +275,23 @@ class BeeMapTests(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stderr[-2000:])
         return res.stdout
 
-    def test_markers_render_when_basemap_tiles_are_unavailable(self):
-        dom = self._run_browser("")
-        status = json.loads(htmlmod.unescape(re.search(r'<pre id="basemap-status" hidden="">(.*?)</pre>', dom, re.S).group(1)))
-        self.assertGreater(status["requested"], 0)
-        self.assertEqual(status["loaded"], 0)
-        self.assertEqual(status["failed"], status["requested"])
-        # No tile at all: the built-in road map stands in (no warning box); the credit line says why.
-        self.assertIn('<div id="basemap-note" role="status" hidden="">', dom)
-        self.assertIn("built-in road map (Stadia street tiles could not load)", dom)
-        self.assertIn('class="map-shell no-basemap"', dom)
-        n_loc = len(self.payload["locations"])
-        self.assertIn(f'id="map-counts">{n_loc:,} of {n_loc:,} locations', dom, "every BEE location is drawn without tiles")
-
-    def test_file_page_without_key_requests_no_tiles_and_explains(self):
-        dom = self._run_browser("", over_http=False)
-        status = json.loads(htmlmod.unescape(re.search(r'<pre id="basemap-status" hidden="">(.*?)</pre>', dom, re.S).group(1)))
-        self.assertEqual((status["requested"], status["skipped"]), (0, "file_without_key"))
-        self.assertIn("built-in road map (Stadia street tiles are not authorised for a page opened from disk)", dom)
-        self.assertIn('<div id="basemap-note" role="status" hidden="">', dom)
-        n_loc = len(self.payload["locations"])
-        self.assertIn(f'id="map-counts">{n_loc:,} of {n_loc:,} locations', dom)
+    def test_markers_render_on_the_built_in_road_map_without_tile_requests(self):
+        for over_http in (True, False):
+            dom = self._run_browser("", over_http=over_http)
+            status = json.loads(htmlmod.unescape(re.search(r'<pre id="basemap-status" hidden="">(.*?)</pre>', dom, re.S).group(1)))
+            self.assertEqual((status["requested"], status["skipped"]), (0, "no_provider"))
+            self.assertIn('<div id="basemap-note" role="status" hidden="">', dom)
+            self.assertIn("contributors · built-in road map</div>", dom)
+            self.assertIn('class="map-shell no-basemap"', dom)
+            n_loc = len(self.payload["locations"])
+            self.assertIn(f'id="map-counts">{n_loc:,} of {n_loc:,} locations', dom, "every BEE location is drawn without tiles")
 
     def test_auth_error_tiles_are_detected_not_drawn(self):
         page = self.html.decode("utf-8")
-        # Stadia's 401/403 body is a 512 x 512 PNG; only 256 x 256 tiles count as loaded.
+        # A tile server's refusal can arrive as an image of another size; only 256 x 256 tiles count as loaded.
         self.assertIn("img.naturalWidth !== 256 || img.naturalHeight !== 256", page)
         self.assertIn("tileStats.auth_failed++", page)
-        self.assertIn("tileStats.skipped = 'stadia_rejected_domain'", page)  # a rejected domain stops tile requests
+        self.assertIn("tileStats.skipped = 'rejected_domain'", page)  # a rejected domain stops tile requests
 
     def test_offline_road_map_is_simplified_osm_major_roads_and_places(self):
         ob = self.payload["offline_basemap"]
@@ -356,18 +340,17 @@ class BeeMapTests(unittest.TestCase):
                 self.assertTrue(value, key)
         self.assertGreaterEqual(result["interactions"]["search_matches"], 1)
         b = c["basemap"]
-        self.assertEqual(b["tile_url"], "https://tiles.stadiamaps.com/tiles/osm_bright/{z}/{x}/{y}.png")
+        self.assertEqual(b["tile_url"], "")  # no street tile provider
         self.assertFalse(b["key_configured"])
         self.assertLess(b["max_marker_offset_px_z18"], 0.01, "markers sit on the same Web Mercator grid as the tiles")
         self.assertTrue(b["order_tiles_svg_canvas"] and b["tiles_ignore_pointer"] and b["canvas_ignores_pointer"])
         self.assertEqual(b["z_index_tiles_svg_canvas"], ["0", "1", "2"], "tiles below boundaries below BEE markers")
-        self.assertGreater(b["tiles_requested_at_fit"], 0)
-        self.assertLessEqual(b["tiles_requested_at_fit"], 30, "only tiles for the visible area are requested")
+        self.assertEqual(b["tiles_requested_at_fit"], 0)
         self.assertTrue(b["tile_srcs_valid"])
         self.assertLessEqual(b["zoom_at_fit"], 8, "fit view shows the whole state")
         self.assertGreaterEqual(b["zoom_at_max"], 18, "zoom reaches street level")
-        self.assertEqual(b["attribution"], "© Stadia Maps © OpenMapTiles © OpenStreetMap")
-        self.assertEqual(b["attribution_links"], ["https://stadiamaps.com/attribution/", "https://openmaptiles.org/", "https://www.openstreetmap.org/copyright"])
+        self.assertEqual(b["attribution"], "© OpenStreetMap contributors · built-in road map")
+        self.assertEqual(b["attribution_links"], ["https://www.openstreetmap.org/copyright"])
         self.assertTrue(b["hidden_when_off"])
         self.assertEqual(b["represented_without_basemap"], n_loc)
 

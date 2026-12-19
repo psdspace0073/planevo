@@ -150,7 +150,7 @@ Only strengths that the code supports are listed.
    - A review of an externally supplied site list.
    - "What would change the answer."
 7. **A safe AI integration pattern.** The language model only proposes settings. `validateChanges` checks them, the officer confirms, and the deterministic engine runs. Provider text never reaches results. Keys live only on the server. This pattern carries over to every stakeholder workspace.
-8. **Offline, single-file delivery.** `dist/` runs from `file://` with no network. The only external request, the Stadia basemap, has a built-in OSM fallback. That suits government demonstration settings with restricted networks.
+8. **Offline, single-file delivery.** `dist/` runs from `file://` with no network. Both maps draw a built-in OpenStreetMap road map, so the site makes no external request. That suits government demonstration settings with restricted networks.
 
 **Limits found in the same audit** (detail in section 14):
 - no server-side state;

@@ -344,8 +344,8 @@ export async function initScenarioWorkspace(root) {
   // ⚙ menu: street-map style (Plain = quiet default; Detailed = shops, fuel, food, hotels at street zoom). Kept outside .sw-layers on purpose.
   const styleGroup = el("fieldset", { class: "sw-menu-group sw-basemap-styles", "data-basemap-styles": "" }, el("legend", {}, "Street map"),
     map.basemapStyles().map((s) => el("label", { title: s.hint }, el("input", { type: "radio", name: "sw-basemap-style", value: s.id, checked: s.selected, onchange: () => map.setBasemapStyle(s.id) }), el("span", {}, s.label, el("small", {}, s.hint)))),
-    el("p", { class: "sw-menu-note", text: "Places come from OpenStreetMap through Stadia Maps and show at street zoom." }));
-  layerMenu.append(styleGroup);
+    el("p", { class: "sw-menu-note", text: "Places come from OpenStreetMap and show at street zoom." }));
+  if (map.basemapStyles().length) layerMenu.append(styleGroup); // no street tile provider: the built-in road map needs no choice
 
   function syncMapControls() {
     metricSel.value = METRICS.some(([v]) => v === state.metric) ? state.metric : (state.metric = "stateCar");

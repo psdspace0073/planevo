@@ -60,7 +60,7 @@
       BEE listed locations <span class="n" id="n-bee"></span></label>
     <label class="opt"><input type="checkbox" id="toggle-basemap" checked>
       <svg class="sym" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#f2efe9" stroke="#c9c2b6"/><path d="M2 10L7 6L10 9L14 5" stroke="#e8a64f" stroke-width="1.6" fill="none"/></svg>
-      Street basemap (Stadia Maps online; built-in roads offline)</label>
+      Road map (built in, from OpenStreetMap)</label>
     <label class="opt"><input type="checkbox" id="toggle-districts" checked>
       <svg class="sym" viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="10" fill="#f7f7f1" stroke="#aebbc0"/></svg>
       Census 2011 districts <span class="n" id="n-districts"></span></label>
@@ -97,7 +97,7 @@
     <h2>Sources</h2>
     <ul class="notes">
       <li>Charging locations: Bureau of Energy Efficiency (BEE), EV public charging station list (<code id="source-doc"></code>).</li>
-      <li>Basemap: Stadia Maps raster tiles, OSM Bright style (<code>tiles.stadiamaps.com</code>), loaded only for the visible area. &copy; Stadia Maps &copy; OpenMapTiles &copy; OpenStreetMap contributors (ODbL). Where those tiles cannot load (page opened from disk, a domain Stadia does not authorise, or no network) a built-in road map is drawn instead: OSM motorway, trunk and primary roads (simplified to about 150 m) with city and town names, &copy; OpenStreetMap contributors (ODbL). Background only; no OSM charging points are plotted.</li>
+      <li>Basemap: a built-in road map (OpenStreetMap major roads, cities and towns, S23) embedded in the page; no map tiles are downloaded. &copy; OpenStreetMap contributors (ODbL).</li>
       <li>State boundary: &copy; OpenStreetMap contributors, ODbL.</li>
       <li>District boundaries: DataMeet, Census 2011 districts (licence not verified; internal use).</li>
       <li id="build-inputs"></li>
@@ -110,7 +110,7 @@
     <canvas id="bounds" aria-hidden="true"></canvas>
     <canvas id="pts" aria-hidden="true"></canvas>
     <div class="map-toolbar"><span><strong>BEE listed locations</strong> · hover for a summary · select for full details</span><span id="map-counts"></span></div>
-    <div class="attribution" id="attribution">&copy; <a href="https://stadiamaps.com/attribution/" target="_blank" rel="noopener">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+    <div class="attribution" id="attribution">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &middot; built-in road map</div>
     <div id="basemap-note" role="status" hidden>Basemap tiles could not load. BEE locations and boundaries are unaffected.</div>
     <div class="zoom">
       <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
@@ -124,7 +124,6 @@
 <pre id="selftest-result" hidden></pre>
 <pre id="basemap-status" hidden></pre>
 <!-- Optional local key configuration (gitignored); format in src/maps/basemap_config.example.js -->
-<script src="basemap_config.js"></script>
 <script type="application/json" id="map-data">__MAP_DATA_JSON__</script>
 <script>
 (function () {
@@ -306,26 +305,19 @@
     view.fit = Math.min(view.w / W0, view.h / H0) * 0.92; apply();
   }
 
-  // ---------------------------------------------------------------- basemap tiles (Stadia Maps, OSM Bright)
-  // No key is needed from localhost/127.0.0.1; deployed sites use Stadia domain authentication. An optional
-  // key for other cases is read at runtime from basemap_config.js (gitignored), never written into this file.
-  // Tiles of one zoom level sit in one container that moves with a single transform per frame. While the
-  // view is moving, the current level is scaled instead of fetching every intermediate zoom level; once it
-  // settles, the right level loads (plus a one-tile prefetch ring) and replaces the old one when complete.
-  const BASEMAP_KEY = (window.EVINFRA_BASEMAP_CONFIG && window.EVINFRA_BASEMAP_CONFIG.stadiaApiKey) || '';
-  const TILE_URL = 'https://tiles.stadiamaps.com/tiles/osm_bright/{z}/{x}/{y}.png', TILE_MAX_Z = 20;
-  const tileSrc = (z, x, y) => TILE_URL.replace('{z}', z).replace('{x}', x).replace('{y}', y) + (BASEMAP_KEY ? '?api_key=' + encodeURIComponent(BASEMAP_KEY) : '');
+  // ---------------------------------------------------------------- basemap tiles (none configured)
+  // No street tile provider is configured (the tile service trial ended), so no tile is requested and the built-in
+  // road map is drawn. To restore tiles, set TILE_URL (with {z}/{x}/{y}) and its credit in #attribution.
+  const TILE_URL = '', TILE_MAX_Z = 20;
+  const tileSrc = (z, x, y) => TILE_URL.replace('{z}', z).replace('{x}', x).replace('{y}', y);
   const tileLayer = $('tiles'), levels = new Map(), shell = document.querySelector('.map-shell');
   const tileStats = { requested: 0, loaded: 0, failed: 0, auth_failed: 0, zoom: null, skipped: '' };
-  const STADIA_CREDIT = [...$('attribution').childNodes];
+  const TILE_CREDIT = [...$('attribution').childNodes];
   const OSM_LINK = Object.assign(document.createElement('a'), { href: 'https://www.openstreetmap.org/copyright', target: '_blank', rel: 'noopener', textContent: 'OpenStreetMap' });
-  const OFFLINE_WHY = { file_without_key: 'are not authorised for a page opened from disk', origin_without_key: 'are not authorised for a page opened from disk', stadia_rejected_domain: 'were refused by Stadia for this address or key', '': 'could not load' };
-  let creditShown = 'stadia';
-  // Stadia answers 401/403 with a 512 x 512 PNG saying "Invalid Authentication", which the browser loads as an
-  // ordinary image; real tiles requested here are 256 x 256. Anything else counts as an authentication failure.
-  // A page opened as a file, or embedded in one (origin "null"), sends no Origin/Referer, so Stadia rejects every
-  // keyless tile: skip them and draw the built-in road map. A domain Stadia rejects is skipped after its first answer.
-  if (!BASEMAP_KEY && !/^https?:/.test(self.origin)) tileStats.skipped = location.protocol === 'file:' ? 'file_without_key' : 'origin_without_key';
+  const OFFLINE_WHY = { no_provider: '', file_without_key: ' (street tiles are not authorised for a page opened from disk)', origin_without_key: ' (street tiles are not authorised for a page opened from disk)', rejected_domain: ' (street tiles were refused for this address)', '': ' (street tiles could not load)' };
+  let creditShown = 'tiles';
+  // A tile server that refuses a request may still answer with an image of another size: anything but 256 x 256 counts as refused.
+  if (!TILE_URL) tileStats.skipped = 'no_provider';
   const tileZoom = (s) => Math.max(0, Math.min(TILE_MAX_Z, Math.round(Math.log2(K * s))));
   const allTiles = () => [...levels.values()].flatMap((L) => [...L.tiles.values()]);
   let tileZ = null, current = null;
@@ -334,12 +326,12 @@
     const partial = !none && tileStats.failed >= Math.max(3, tileStats.requested * 0.25);
     // No tiles at all: the built-in road map stands in, and the credit line says why. Some tiles missing: a note.
     $('basemap-note').hidden = !(state.basemap && partial);
-    $('basemap-note').textContent = 'Some basemap tiles did not load' + (tileStats.auth_failed ? ': Stadia Maps rejected the authentication for this address.' : ': offline or rate-limited.') + ' BEE locations and boundaries are unaffected.';
-    const offline = state.basemap && none, credit = offline ? 'offline:' + tileStats.skipped : 'stadia';
+    $('basemap-note').textContent = 'Some basemap tiles did not load' + (tileStats.auth_failed ? ': the tile server refused this address.' : ': offline or rate-limited.') + ' BEE locations and boundaries are unaffected.';
+    const offline = state.basemap && none, credit = offline ? 'offline:' + tileStats.skipped : 'tiles';
     if (credit !== creditShown) {
       creditShown = credit;
-      if (offline) $('attribution').replaceChildren('\u00a9 ', OSM_LINK, ' contributors \u00b7 built-in road map (Stadia street tiles ' + OFFLINE_WHY[tileStats.skipped] + ')');
-      else $('attribution').replaceChildren(...STADIA_CREDIT);
+      if (offline) $('attribution').replaceChildren('\u00a9 ', OSM_LINK, ' contributors \u00b7 built-in road map' + OFFLINE_WHY[tileStats.skipped]);
+      else $('attribution').replaceChildren(...TILE_CREDIT);
     }
     const nb = !state.basemap || none;
     shell.classList.toggle('no-basemap', nb);
@@ -370,8 +362,8 @@
         img.onload = () => {
           if (img.naturalWidth !== 256 || img.naturalHeight !== 256) {
             tileStats.failed++; tileStats.auth_failed++; img.classList.add('failed');
-            if (!tileStats.skipped) {   // Stadia refused this domain: stop asking and use the built-in road map
-              tileStats.skipped = 'stadia_rejected_domain';
+            if (!tileStats.skipped) {   // the tile server refused this address: stop asking and use the built-in road map
+              tileStats.skipped = 'rejected_domain';
               for (const M of levels.values()) M.el.remove();
               levels.clear(); current = null;
             }
@@ -381,7 +373,7 @@
         };
         img.onerror = () => { tileStats.failed++; img.classList.add('failed'); basemapStatus(); dropStale(); };
         img.dataset.z = z; img.dataset.x = tx; img.dataset.y = ty;
-        img.referrerPolicy = 'strict-origin-when-cross-origin';   // Stadia domain auth reads Origin/Referer
+        img.referrerPolicy = 'strict-origin-when-cross-origin';
         img.src = tileSrc(z, tx, ty);
         tileStats.requested++; L.tiles.set(key, img); L.el.appendChild(img);
       }
@@ -869,8 +861,8 @@
       z_index_tiles_svg_canvas: stack.map((e) => getComputedStyle(e).zIndex),
       canvas_ignores_pointer: getComputedStyle(canvas).pointerEvents === 'none',
       attribution: $('attribution').textContent.replace(/\s+/g, ' ').trim(), attribution_links: [...$('attribution').querySelectorAll('a')].map((a) => a.href),
-      tile_srcs_valid: allTiles().every((img) => /^https:\/\/tiles\.stadiamaps\.com\/tiles\/osm_bright\/\d+\/\d+\/\d+\.png(\?api_key=[^&]+)?$/.test(img.src)),
-      key_configured: !!BASEMAP_KEY,
+      tile_srcs_valid: allTiles().length === 0,
+      key_configured: false,
       offline_road_cells: ROAD_CELLS.major.length + ROAD_CELLS.primary.length, offline_places: PLACES.length,
       // Every BEE location vs the standard OSM slippy-tile formula, in tile pixels at zoom 18.
       max_marker_offset_px_z18: (() => { const n = Math.pow(2, 18); let worst = 0; for (const l of LOCS) {

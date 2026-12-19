@@ -10,7 +10,7 @@ import { launch } from "./cdp.mjs";
 const OUT = process.env.QA_OUT || "outputs/site_qa"; // QA_OUT: a new folder instead of replacing existing screenshots
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const TILE_HOSTS = ["tiles.stadiamaps.com"]; // BEE map street tiles; where Stadia cannot authorise, a built-in road map is drawn
+const TILE_HOSTS = []; // no street tile provider: both maps draw their built-in road map
 
 async function serveDist(port) {
   const py = process.platform === "win32" ? "python" : "python3";
@@ -20,7 +20,7 @@ async function serveDist(port) {
   proc.kill(); throw new Error("dist server did not start");
 }
 
-async function audit(label, url, port, { expectProvider, args = [], tolerateTileErrors = false } = {}) {
+async function audit(label, url, port, { args = [] } = {}) {
   const b = await launch({ port, width: 1500, height: 950, args });
   const checks = [];
   const check = (name, ok, detail = "") => { checks.push({ name, ok: !!ok, detail }); console.log(`${ok ? "PASS" : "FAIL"}  [${label}] ${name}${detail ? ` — ${detail}` : ""}`); };
@@ -50,9 +50,8 @@ async function audit(label, url, port, { expectProvider, args = [], tolerateTile
         const doc = "document.getElementById('bee-map-frame').contentDocument";
         const note = await b.evaluate(`${doc}.getElementById('basemap-note').hidden`);
         const credit = await b.evaluate(`${doc}.getElementById('attribution').textContent`);
-        const ok = expectProvider === "stadia" ? st.loaded > 0 && st.failed === 0 && !st.skipped && credit.includes("Stadia Maps")
-          : st.skipped === expectProvider && credit.includes("built-in road map");
-        check(`BEE map background: ${expectProvider === "stadia" ? "Stadia street tiles" : "built-in road map (" + expectProvider + ")"}`, ok && note, `${JSON.stringify(st)} | ${credit}`);
+        const ok = st.skipped === "no_provider" && st.requested === 0 && credit.includes("built-in road map");
+        check("BEE map background: built-in road map, no tile requests", ok && note, `${JSON.stringify(st)} | ${credit}`);
       }
       writeFileSync(`${OUT}/${label}_${id}.png`, await b.screenshot());
     }
@@ -91,12 +90,11 @@ async function audit(label, url, port, { expectProvider, args = [], tolerateTile
     const own = /^https?:/.test(url) ? new URL(url).host : "";
     const external = [...new Set(resources.filter((r) => /^https?:/.test(r)).map((r) => new URL(r).host).filter((h) => h !== own))];
     check("no request reaches outputs/ (all data from voltplan-data.js)", fromOutputs.length === 0, fromOutputs.slice(0, 3).join(", "));
-    check("only external hosts are the basemap tile servers", external.every((h) => TILE_HOSTS.includes(h)), external.join(", ") || "none");
+    check("no external requests", external.every((h) => TILE_HOSTS.includes(h)), external.join(", ") || "none");
 
-    const errors = tolerateTileErrors ? b.errors.filter((e) => !e.includes(TILE_HOSTS[0])) : b.errors;
+    const errors = b.errors;
     check("no JavaScript or load errors", errors.length === 0, errors.slice(0, 3).join(" | "));
-    const tileErrors = b.errors.length - errors.length; // Stadia's 401 answers on a domain it rejects (expected there)
-    return { label, url, checks, tile_errors: tileErrors, external_hosts: external };
+    return { label, url, checks, external_hosts: external };
   } finally { await b.close(); }
 }
 
@@ -104,15 +102,10 @@ const fileUrl = pathToFileURL(resolve("dist/index.html")).href;
 const server = await serveDist(8766);
 const results = [];
 try {
-  // with a Stadia key built into dist/ (outputs/maps/basemap_config.js) the street tiles load from disk as well
-  const keyBuiltIn = readFileSync("dist/voltplan-data.js", "utf8").includes("EVINFRA_BASEMAP_CONFIG={stadiaApiKey:");
-  results.push(await audit("file", fileUrl, 9341, { expectProvider: keyBuiltIn ? "stadia" : "origin_without_key" }));
-  results.push(await audit("http", "http://127.0.0.1:8766/", 9342, { expectProvider: "stadia" }));
-  // a public domain not registered with Stadia: Stadia rejects it, the map must switch to its built-in road map
-  results.push(await audit("unregistered-domain", "http://voltplan-qa.test:8766/", 9343,
-    { expectProvider: keyBuiltIn ? "stadia" : "stadia_rejected_domain", args: ["--host-resolver-rules=MAP voltplan-qa.test 127.0.0.1"], tolerateTileErrors: true }));
+  results.push(await audit("file", fileUrl, 9341, {}));
+  results.push(await audit("http", "http://127.0.0.1:8766/", 9342, {}));
 } finally { server.kill(); }
 const failed = results.flatMap((r) => r.checks.filter((c) => !c.ok).map((c) => `[${r.label}] ${c.name}`));
 writeFileSync(`${OUT}/site_qa_report.json`, JSON.stringify({ results, failed }, null, 1));
-console.log(`\n${results.reduce((n, r) => n + r.checks.filter((c) => c.ok).length, 0)}/${results.reduce((n, r) => n + r.checks.length, 0)} checks passed; Stadia rejections: ${results.map((r) => `${r.label} ${r.tile_errors}`).join(", ")}`);
+console.log(`\n${results.reduce((n, r) => n + r.checks.filter((c) => c.ok).length, 0)}/${results.reduce((n, r) => n + r.checks.length, 0)} checks passed`);
 process.exit(failed.length ? 1 : 0);

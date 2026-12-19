@@ -3,28 +3,16 @@
 // canvas (colour audit, snapshots) never meet cross-origin images. Web Mercator tiles are placed by projecting each
 // tile's corner lat/lon through the caller's projection (the engine's equirectangular km plane): the projection is
 // separable in lat and lon, so each tile maps exactly onto an axis-aligned rectangle at its corners.
-// Falls back to "unavailable" (the caller draws its built-in base) on file:// without a key, on refusal, or offline.
+// Falls back to "unavailable" (the caller draws its built-in base) with no provider, on refusal, or offline.
 
-export const PROVIDERS = {
-  stadia_smooth: {
-    label: "Stadia Maps · Alidade Smooth",
-    url: "https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}.png",
-    maxZoom: 20,
-    credit: [["Stadia Maps", "https://stadiamaps.com/"], ["OpenMapTiles", "https://openmaptiles.org/"], ["OpenStreetMap", "https://www.openstreetmap.org/copyright"]],
-    key: () => (globalThis.EVINFRA_BASEMAP_CONFIG && globalThis.EVINFRA_BASEMAP_CONFIG.stadiaApiKey) || "",
-    keyParam: "api_key",
-    tileSize: 256, // Stadia answers a refused request with a 512 x 512 "Invalid Authentication" PNG: any other size = refused
-    short: "Plain", hint: "Quiet background for the planning layers (default)",
-  },
-};
-// More detailed Stadia styles (same key, credits and tile size): OSM Bright draws shops, fuel, food, hotels and other amenities
-// with icons and labels at street zoom; Outdoors adds terrain and parks. Same OpenStreetMap data, different drawing.
-PROVIDERS.stadia_bright = { ...PROVIDERS.stadia_smooth, label: "Stadia Maps · OSM Bright", url: "https://tiles.stadiamaps.com/tiles/osm_bright/{z}/{x}/{y}.png", short: "Detailed", hint: "Shops, fuel, food, hotels and other places at street zoom" };
-PROVIDERS.stadia_outdoors = { ...PROVIDERS.stadia_smooth, label: "Stadia Maps · Outdoors", url: "https://tiles.stadiamaps.com/tiles/outdoors/{z}/{x}/{y}.png", short: "Terrain", hint: "Terrain, parks and places" };
+// No street tile provider is configured (the street tile service trial ended): the caller always draws its built-in base
+// (OpenStreetMap major roads, cities and towns). Add an entry here to bring street tiles back; the code below handles it.
+export const PROVIDERS = {};
 
 const PREF = "voltplan.basemap.v1", STYLE_PREF = "voltplan.basemap.style.v1";
 
-export function createBasemap(container, { provider = "stadia_smooth", onChange } = {}) {
+export function createBasemap(container, { provider = Object.keys(PROVIDERS)[0], onChange } = {}) {
+  if (!PROVIDERS[provider]) return { paint() {}, active: () => false, isOn: () => true, setOn() {}, status: () => ({ provider: null, on: true, active: false, keyed: false, skipped: "no_provider" }), styles: () => [], style: () => null, setStyle() {} };
   let style = (() => { try { const s = localStorage.getItem(STYLE_PREF); return s && PROVIDERS[s] ? s : provider; } catch { return provider; } })();
   let P = PROVIDERS[style]; const key = P.key();
   const canvas = document.createElement("canvas");

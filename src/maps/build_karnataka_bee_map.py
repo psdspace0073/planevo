@@ -84,8 +84,8 @@ INPUT_ROLES = {
     "osm_roads": "OSM major roads (built-in offline road map where street tiles are unavailable)",
     "osm_places": "OSM cities and towns (labels of the built-in offline road map)",
 }
-# Built-in road map: drawn only where the Stadia street tiles cannot load (page opened from disk, a domain
-# Stadia does not authorise, or no network), so the BEE map always has geographic context without a key.
+# Built-in road map: the BEE map's base (no street tile provider is configured), so it always has geographic
+# context without a key or a network.
 OFFLINE_ROAD_CLASSES = {"motorway": "major", "trunk": "major", "primary": "primary"}
 OFFLINE_PLACE_TYPES = ("city", "town")
 OFFLINE_TOLERANCE_DEG = 0.0015  # about 150 m: background detail only, never used for measurement

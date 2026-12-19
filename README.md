@@ -93,7 +93,7 @@ python scripts/build_site.py             # writes dist/ ; --check compares witho
 **Optional extras:**
 
 - **Planning assistant:** set `GEMINI_API_KEY` and `EVINFRA_GEMINI_MODEL` in the environment or a `.env` file, then start `serve_local.py`. The key stays on the server.
-- **Street basemap:** copy `src/maps/basemap_config.example.js` to `outputs/maps/basemap_config.js` and add a Stadia Maps key. Without a key, the map draws its own OpenStreetMap road layer.
+- **Basemap:** both maps draw a built-in road map (OpenStreetMap major roads, cities and towns). No street tiles are downloaded, so no key or network is needed. To add a tile provider, put its URL template in `PROVIDERS` in `src/modules/basemap.js`.
 - **Hosted with the assistant:** the live demo runs the same `/api/assistant` handler as a small serverless function, so the key never reaches the browser.
 
 **Rebuild from raw data.** The raw and processed datasets are not in this repository; several are large or licence-bound. Each source's URL, retrieval date, licence and builder are listed in [`configs/source_register.csv`](configs/source_register.csv). With `data/` in place:

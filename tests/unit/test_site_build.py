@@ -63,14 +63,11 @@ class SiteBuildTests(unittest.TestCase):
         self.assertNotRegex(page, r'<iframe[^>]* src="')
         self.assertEqual(len(re.findall(r'data-db-src="outputs/maps/', page)), 0)  # held map frames are not mounted (Portion 1)
 
-    def test_stadia_key_is_built_into_the_bee_map_only_when_configured(self):
-        files = ["outputs/maps/karnataka_bee_inventory_map.html"]
-        with_key = build_site.build_database(files, key="abc-123_TESTKEY")
-        self.assertIn('window.EVINFRA_BASEMAP_CONFIG={stadiaApiKey:\\"abc-123_TESTKEY\\"};', with_key)
-        self.assertNotIn('src=\\"basemap_config.js\\"', with_key)  # the 404-ing key-file tag is replaced
-        without = build_site.build_database(files)
-        self.assertNotIn("EVINFRA_BASEMAP_CONFIG={", without)
-        self.assertNotIn('src=\\"basemap_config.js\\"', without)
+    def test_no_basemap_key_or_tile_provider_in_the_site(self):
+        db = build_site.build_database(["outputs/maps/karnataka_bee_inventory_map.html"])
+        self.assertNotIn("EVINFRA_BASEMAP_CONFIG={", db)  # no key is ever written
+        self.assertNotIn('src=\"basemap_config.js\"', db)  # an older map's key-file tag is removed
+        self.assertNotRegex(self.files["voltplan-data.js"].decode("utf-8"), r'EVINFRA_BASEMAP_CONFIG=\{|stadiaApiKey:\\?"[A-Za-z0-9]')
 
     def test_build_is_reproducible(self):
         again = build_site.build(include_restricted=False)  # same setting as setUpClass, whatever this machine's .env opts in to
