@@ -1,0 +1,58 @@
+// Browser QA, Portion 6 (Phase 3-4 parameters): removed and retired controls, percentage sliders, conditional and custom values,
+// technology shown in the plan, corridor sides toggle.   node scripts/qa_portion6.mjs  -> outputs/overhaul/portion6/
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { launch, startServer } from "./cdp.mjs";
+const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"); process.chdir(ROOT);
+const OUT = join(ROOT, "outputs", "overhaul", "portion6"); mkdirSync(OUT, { recursive: true });
+const report = { started: new Date().toISOString(), checks: [] }, check = (name, ok, detail) => { report.checks.push({ name, ok: !!ok, detail }); console.log(`${ok ? "PASS" : "FAIL"} ${name}${!ok && detail !== undefined ? ` · ${JSON.stringify(detail).slice(0, 320)}` : ""}`); };
+const srv = await startServer(8796), b = await launch({ port: 9374, width: 1440, height: 1000 }), W = "document.querySelector('#scenario-workspace')", q = (s) => `${W}.querySelector(${JSON.stringify(s)})`;
+const sw = (e) => b.evaluate(`(() => { const S = ${W}.__sw, o = S.state.out; return (${e}); })()`), text = (s) => b.evaluate(`(${q(s)} || {}).textContent || ""`), count = async () => +(await b.evaluate(`${W}.dataset.recalcCount || 0`));
+const act = async (e) => { const n = await count(); await b.evaluate(e); await b.waitFor(`+(${W}.dataset.recalcCount || 0) > ${n}`, 30000); await b.sleep(450); }, click = (s) => b.evaluate(`${q(s)}.click()`), has = (s) => b.evaluate(`!!${q(s)}`);
+const fire = (sel, v, ev = "change") => `(() => { const i = ${q(sel)}; i.value = ${JSON.stringify(String(v))}; i.dispatchEvent(new Event('${ev}', { bubbles: true })); })()`;
+const shot = async (name, sel) => { await b.evaluate(`${q(sel)}.scrollIntoView({ block: 'start' })`); await b.sleep(600); writeFileSync(join(OUT, `${name}.png`), Buffer.from((await b.send("Page.captureScreenshot", { format: "png" })).data, "base64")); };
+try {
+  await b.goto("http://127.0.0.1:8796/index.html"); await b.waitFor(`${W}.dataset.ready === 'true'`, 90000); await b.sleep(800);
+  await b.evaluate("document.querySelector('#scenario-workspace').__sw.setMode('analyst')"); await b.sleep(200); await click('[data-phase="2"]'); await b.sleep(200);
+  check("P20: retirement is labelled an assumption and shown in %", /Annual EV Retirement Rate \(assumption\)/.test(await text('[data-param="demand.retirement"]')) && /0%/.test(await text('[data-param="demand.retirement"] output')));
+  await click('[data-phase="3"]'); await b.sleep(300);
+  check("P25, P29, P31: no capacity-model, utilisation or availability controls", !(await has('[data-param="cap.model"]')) && !(await has('[data-param="cap.utilisation"]')) && !(await has('[data-param="cap.availability"]')));
+  check("P22, P23, P24, P44: officer names", /Requirement Pooling/.test(await text('[data-param="cap.aggregation"]')) && /Inventory Check/.test(await text('[data-param="states.inventoryCheck"]')) && /Charging Supply Confidence/.test(await text('[data-param="cap.scenario"]')) && /Local EV Growth Trend/.test(await text('[data-param="states.trendMethod"]')));
+  check("P32: compatibility is a technical override", /technical override/.test(await text('[data-param="cap.compat"]')));
+  check("P26: queue limit slider shows 30% with its reference points", /30%/.test(await text('[data-param="cap.service"] output')) && /strict 20% · base 30% · tolerant 50%/.test(await text('[data-param="cap.service"] .sw-marks')));
+  const st0 = await sw("o.units.rows.map((r) => r.state.car.state).join()"), add0 = await sw("o.statewide.unitSum.car");
+  await act(fire('[data-param="cap.service"] input[type=range]', 0.2, "input"));
+  check("P26: a stricter limit (20%) needs more extra chargers", (await sw("o.statewide.unitSum.car")) >= add0 && /20%/.test(await text('[data-param="cap.service"] output')));
+  await act(`${W}.__sw.setParam('cap.service', 0.3)`);
+  check("P28: viability is a % slider at 9%", /Minimum Utilisation for Viability \(%\)/.test(await text('[data-param="cap.viability"]')) && /9%/.test(await text('[data-param="cap.viability"] output')));
+  await act(fire('[data-param="cap.scenario"] select', "0"));
+  check("P24: unit states change with low supply confidence", (await sw("o.units.rows.map((r) => r.state.car.state).join()")) !== st0);
+  await act(`${W}.__sw.setParam('cap.scenario', 'central')`);
+  check("P36: amenities slider shown for the OSM proxy, 5 by default", (await has('[data-param="norm.urbanK"] input[type=range]')) && /^5$/.test((await text('[data-param="norm.urbanK"] output')).trim()));
+  await click('[data-param="norm.urbanK"] [data-action="custom-norm.urbanK"]'); await b.sleep(150);
+  const g5 = await sw("o.urbanGap.gaps.length"); await act(fire('[data-custom="norm.urbanK"]', 35));
+  check("P36: a custom value beyond the slider is applied and labelled", (await sw("S.state.params['norm.urbanK']")) === 35 && /35 \(entered\)/.test(await text('[data-param="norm.urbanK"] output')) && (await sw("o.urbanGap.gaps.length")) < g5);
+  await act(fire('[data-param="norm.urbanBasis"] select', "1"));
+  check("P36: hidden under K-GIS ULB, value kept", !(await has('[data-param="norm.urbanK"]')) && (await sw("S.state.params['norm.urbanK']")) === 35);
+  await act(`${W}.__sw.setParam('norm.urbanBasis', 'osm_proxy')`); await act(`${W}.__sw.setParam('norm.urbanK', 5)`);
+  await act(fire('[data-param="access.detour"] input[type=range]', 1.45, "input"));
+  check("P40: detour is continuous (1.45 accepted), with S56 marks", (await sw("S.state.params['access.detour']")) === 1.45 && /P25 1.20 · median 1.32 · P75 1.51/.test(await text('[data-param="access.detour"] .sw-marks')));
+  await act(`${W}.__sw.setParam('access.detour', 1.32)`);
+  check("P45: minimum registrations hidden while no unit is below it", !(await has('[data-param="states.minReg"]')));
+  await shot("01_phase3", ".sw-phase-panel");
+  await click('[data-phase="4"]'); await b.sleep(300);
+  await b.evaluate(fire('[data-param="cost.gst"] select', "custom")); await b.sleep(150);
+  await act(fire('[data-custom="cost.gst"]', 12));
+  check("P46: a custom GST of 12% is stored as 0.12 and labelled", (await sw("S.state.params['cost.gst']")) === 0.12 && /12 % \(entered\)/.test(await text('[data-param="cost.gst"] select')));
+  const c0 = await count(); await b.evaluate(fire('[data-custom="cost.gst"]', 40)); await b.sleep(300);
+  check("P46: an out-of-range rate is refused", (await count()) === c0 && /Enter 0 to 28 %/.test(await text('[data-param="cost.gst"] .po-warn')));
+  await act(`${W}.__sw.setParam('cost.gst', 0.05)`);
+  await click('[data-phase="3"]'); await b.sleep(200);
+  const n60 = await sw("o.planner.sites.length"); await act(`${W}.__sw.setParam('tech.carKw', 240)`);
+  check("P33: 240 kW chargers buy fewer sites for the same budget", (await sw("o.planner.sites.length")) < n60);
+  await click('[data-sw-nav="portfolio"]'); await click('[data-tab="sites"]'); await b.sleep(300);
+  check("P33: the Portfolio table, export and map legend name the technology", /1 × CCS-II 240 kW/.test(await text(".sw-table tbody")) && /CCS-II 240 kW/.test(await sw("S.sitesCSV().split('\\n')[2]")) && /CCS-II 240 kW/.test(await b.evaluate(`document.querySelector('#scenario-workspace .sw-legend').textContent`)));
+  await act(`${W}.__sw.setParam('tech.carKw', 60)`);
+  const errs = b.errors.filter((e) => !/favicon\.ico|basemap_config\.js|stadiamaps|status of 503/.test(e)); check("no console errors", errs.length === 0, errs.slice(0, 4));
+} catch (e) { check("script completed", false, String(e.stack || e).slice(0, 700)); console.log(b.errors.slice(0, 4)); } finally { await b.close(); srv.kill(); }
+report.passed = report.checks.filter((c) => c.ok).length; report.total = report.checks.length; writeFileSync(join(OUT, "qa_portion6.json"), JSON.stringify(report, null, 2)); console.log(`${report.passed}/${report.total}`); process.exit(report.passed === report.total ? 0 : 1);

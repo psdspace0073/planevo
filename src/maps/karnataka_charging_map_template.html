@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karnataka EV Charging Infrastructure | Record Explorer</title>
+<style>
+  :root{--ink:#182a35;--ink2:#49606e;--muted:#637987;--line:#d5e0e5;--paper:#fff;--canvas:#edf3f5;--land:#f7f7f1;--district:#aebbc0;--state:#34505c;--ocm:#007c78;--osm:#9a4a00;--focus:#152e3a;--warn:#fff5d8;--warn-line:#d69d25;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+  *{box-sizing:border-box}html,body{margin:0;height:100%;min-height:0}body{display:flex;flex-direction:column;background:var(--canvas)}
+  header{height:78px;flex:none;display:flex;align-items:center;gap:18px;padding:12px 22px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .brandmark{width:38px;height:38px;border-radius:10px;background:#e4f2f0;color:var(--ocm);display:grid;place-items:center;font-size:21px;font-weight:800}
+  header .heading{min-width:0}header h1{margin:0;font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.02em}header p{margin:3px 0 0;font-size:12px;color:var(--ink2)}
+  .header-note{margin-left:auto;max-width:330px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;color:var(--ink2);font-size:11px;line-height:1.35;background:#fbfcfc}
+  .app{flex:1;min-height:0;display:grid;grid-template-columns:286px minmax(360px,1fr) 340px;gap:12px;padding:12px}
+  aside,.map-shell{background:var(--paper);border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 7px rgba(24,42,53,.035);min-height:0}
+  #controls{overflow-y:auto;padding:15px 16px;font-size:12px;transition:width .18s ease,padding .18s ease}
+  #controls.collapsed{width:56px;padding:12px 9px;overflow:hidden}#controls.collapsed .control-content{display:none}#controls.collapsed .collapse-label{writing-mode:vertical-rl}
+  .control-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:14px}.control-head strong{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  button{font:inherit;color:inherit}.icon-button{border:1px solid var(--line);background:#fff;border-radius:7px;min-width:30px;min-height:30px;cursor:pointer}.icon-button:hover,.zoom button:hover{background:#edf5f5;border-color:#9db9be}
+  #controls h2,#info-panel h2{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:16px 0 8px}label.opt{display:flex;align-items:center;gap:8px;min-height:27px;padding:3px 0;cursor:pointer;line-height:1.35}label.opt .n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.sym{width:16px;height:16px;flex:none}
+  input[type=search]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;font-size:12px;outline:none}input[type=search]:focus,button:focus-visible{outline:3px solid #75bdb8;outline-offset:2px}
+  .sub{color:var(--muted);font-size:10.5px;line-height:1.4;margin:10px 0 5px}.shown{margin-top:12px;padding:9px 10px;background:#f1f6f7;border:1px solid #e2ebee;border-radius:7px;font-size:11px;line-height:1.55;font-variant-numeric:tabular-nums}
+  ul.notes{margin:0;padding-left:15px;color:var(--ink2);font-size:10.5px;line-height:1.45}ul.notes li{margin:5px 0}code{overflow-wrap:anywhere;font-size:10px}
+  .map-shell{position:relative;overflow:hidden;min-width:0;background:#e9f0ef}.map-toolbar{position:absolute;z-index:2;left:14px;right:14px;top:13px;display:flex;align-items:center;gap:8px;pointer-events:none}.map-toolbar span{pointer-events:auto;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:10px;color:var(--ink2);box-shadow:0 2px 6px #21384312}.map-toolbar strong{color:var(--ink)}
+  svg#map{width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none}svg#map.dragging{cursor:grabbing}.district{fill:var(--land);stroke:var(--district);stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer}.district:hover{fill:#e7f0eb}.district.active{fill:#d8e9df}#state path{fill:none;stroke:var(--state);stroke-width:1.5;stroke-dasharray:6 3;vector-effect:non-scaling-stroke;pointer-events:none}
+  .mk{stroke-width:1.35;vector-effect:non-scaling-stroke;cursor:pointer;transition:filter .12s ease}.mk:hover{filter:brightness(.82)}.mk.ocm{fill:var(--ocm);stroke:#fff}.mk.ocm.hollow{fill:#fff;stroke:var(--ocm);stroke-width:2}.mk.osm{fill:var(--osm);stroke:#fff}.mk:focus{outline:none;stroke:var(--focus);stroke-width:2.8;filter:drop-shadow(0 0 2px #fff)}#sel circle{fill:none;stroke:var(--focus);stroke-width:2.2;vector-effect:non-scaling-stroke;pointer-events:none}
+  .zoom{position:absolute;z-index:3;left:14px;bottom:14px;display:flex;gap:5px}.zoom button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:7px;font-size:16px;cursor:pointer;box-shadow:0 2px 5px #243b4514}.zoom button.wide{font-size:10px;padding:0 9px;width:auto}
+  #tip{position:absolute;z-index:5;width:min(280px,calc(100% - 28px));pointer-events:none;background:#fff;border:1px solid #cbd9de;border-radius:9px;box-shadow:0 8px 24px #18303b24;padding:11px 12px;font-size:11px;display:none;transition:opacity .1s ease}#tip .tip-top{display:flex;align-items:center;gap:6px;margin-bottom:5px}#tip .tip-title{font-weight:700;font-size:12px;line-height:1.3}#tip .tip-grid{display:grid;grid-template-columns:72px 1fr;gap:3px 7px;color:var(--ink2)}#tip .tip-key{color:var(--muted)}#tip .tip-warning{margin-top:7px;color:#775719;font-size:10px}
+  #info-panel{overflow-y:auto;padding:17px 18px;font-size:12px}#info-panel .panel-title{font-size:14px;margin:0 0 3px}#info-panel .panel-intro{color:var(--muted);font-size:11px;line-height:1.5;margin:0 0 14px}#details{min-height:40px}#details[hidden]{display:none}#details .close{float:right;border:1px solid var(--line);background:#fff;border-radius:6px;width:29px;height:29px;font-size:19px;line-height:1;cursor:pointer;color:var(--muted)}
+  .badge{display:inline-block;font-size:10px;font-weight:700;padding:4px 8px;border-radius:5px;color:#fff;letter-spacing:.02em}.badge.OCM{background:var(--ocm)}.badge.OSM{background:var(--osm)}.badge.District{background:#52666d}#details h3{margin:10px 38px 2px 0;font-size:16px;line-height:1.3}#details h4{margin:16px 0 7px;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+  dl{display:grid;grid-template-columns:105px 1fr;gap:6px 9px;margin:0;line-height:1.4}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}.missing{color:var(--muted);font-style:italic}.caveat{color:var(--ink2);font-size:10.5px;line-height:1.5;margin:7px 0}.flag{background:var(--warn);border-left:3px solid var(--warn-line);padding:8px 9px;margin:9px 0;font-size:10.5px;line-height:1.45}table{border-collapse:collapse;width:100%;font-size:10px}th,td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:650}td.num{text-align:right;font-variant-numeric:tabular-nums}button.link{border:0;background:none;padding:0;color:#006b67;text-decoration:underline;cursor:pointer;font:inherit}
+  .empty-state{padding:13px 11px;border:1px dashed #bbccd2;border-radius:8px;background:#fafcfc;color:var(--ink2);font-size:11px;line-height:1.55}.empty-state strong{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
+  @media(max-width:1120px){.app{grid-template-columns:245px minmax(300px,1fr) 290px;gap:8px;padding:8px}#controls{padding:12px}.header-note{max-width:250px}}
+  @media(max-width:820px){html,body{height:auto;min-height:100%}header{height:auto;min-height:72px;padding:10px 14px}.header-note{display:none}.app{display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(480px,62vh) auto;padding:8px}#controls{max-height:none;overflow:visible}#controls.collapsed{width:auto;height:44px;overflow:hidden}#controls.collapsed .control-head{margin:0}#controls.collapsed .collapse-label{writing-mode:initial}.control-content{columns:2;column-gap:20px}.control-content>h2,.control-content>.shown{break-inside:avoid}#info-panel{max-height:45vh}}
+  @media(max-width:520px){header h1{font-size:15px}.brandmark{width:32px;height:32px}.app{grid-template-rows:auto minmax(390px,56vh) auto}.control-content{columns:1}#info-panel{max-height:50vh}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brandmark" aria-hidden="true">⚡</div>
+  <div class="heading"><h1>Karnataka EV Charging Infrastructure</h1><p>Geospatial record explorer · Karnataka, India</p></div>
+  <div class="header-note">OCM and OSM are separate source records. Their combined total does not represent unique physical stations.</div>
+</header>
+<div class="app">
+  <aside id="controls">
+    <div class="control-head"><strong class="collapse-label">Map controls</strong><button class="icon-button" id="collapse-controls" type="button" aria-label="Collapse layer and filter panel" aria-expanded="true">‹</button></div>
+    <div class="control-content">
+    <h2>Layers</h2>
+    <label class="opt"><input type="checkbox" id="toggle-ocm" checked>
+      <svg class="sym" viewBox="-8 -8 16 16"><circle r="5.5" fill="#007c78" stroke="#fff" stroke-width="1.2"/></svg>
+      Open Charge Map sites <span class="n" id="n-ocm"></span></label>
+    <label class="opt"><input type="checkbox" id="toggle-osm" checked>
+      <svg class="sym" viewBox="-8 -8 16 16"><path d="M0 -6.5L6.5 0L0 6.5L-6.5 0Z" fill="#9a4a00" stroke="#fff" stroke-width="1.2"/></svg>
+      OpenStreetMap charging points <span class="n" id="n-osm"></span></label>
+    <label class="opt"><input type="checkbox" id="toggle-districts" checked>
+      <svg class="sym" viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="10" fill="#f7f7f1" stroke="#aebbc0"/></svg>
+      Census 2011 districts <span class="n" id="n-districts"></span></label>
+    <label class="opt"><input type="checkbox" id="toggle-state" checked>
+      <svg class="sym" viewBox="0 0 16 16"><path d="M1 8H15" stroke="#34505c" stroke-width="1.6" stroke-dasharray="4 2"/></svg>
+      State boundary used for filtering (OSM)</label>
+
+    <h2>Filters</h2>
+    <input type="search" id="search" placeholder="Search name, operator, ID or town" aria-label="Search records">
+    <p class="sub" style="margin-top:10px">OCM status, as reported to OCM (not independently verified)</p>
+    <div id="f-ocm-status"></div>
+    <p class="sub" style="margin-top:8px">OSM access tag, as mapped</p>
+    <div id="f-osm-access"></div>
+    <div class="shown" id="shown" aria-live="polite"></div>
+
+    <h2>Legend</h2>
+    <label class="opt" style="cursor:default"><svg class="sym" viewBox="-8 -8 16 16"><circle r="5.5" fill="#007c78" stroke="#fff" stroke-width="1.2"/></svg> OCM circle · reported Operational</label>
+    <label class="opt" style="cursor:default"><svg class="sym" viewBox="-8 -8 16 16"><circle r="5" fill="#fff" stroke="#007c78" stroke-width="2"/></svg> OCM outlined circle · other reported status</label>
+    <label class="opt" style="cursor:default"><svg class="sym" viewBox="-8 -8 16 16"><path d="M0 -6.5L6.5 0L0 6.5L-6.5 0Z" fill="#9a4a00" stroke="#fff" stroke-width="1.2"/></svg> OSM diamond · no status recorded in OSM</label>
+    <label class="opt" style="cursor:default"><svg class="sym" viewBox="-8 -8 16 16"><circle r="6.5" fill="none" stroke="#152e3a" stroke-width="2"/></svg> Selected record</label>
+
+    <h2>Read before use</h2>
+    <ul class="notes" id="notes">
+      <li>A record is a listing, not proof of a working charger. OCM status is crowd-sourced and is shown as reported. OSM has no status at all.</li>
+      <li>The same physical site may appear in both sources. Possible overlaps (within <span id="radius"></span> m) are listed in each record's details and are never merged.</li>
+      <li>District boundaries are Census 2011 (30 districts). Vijayanagar was carved from Ballari after 2011 and is not drawn separately.</li>
+      <li>Out-of-state records returned by the OCM query are excluded here and audited in <code>data/interim/S13_ocm_excluded_outside_karnataka.csv</code>.</li>
+      <li>OSM <code>capacity</code> counts vehicles that can charge at once. It is not power in kW.</li>
+      <li>The map uses a simple latitude-scaled projection for display; it is not for measurement.</li>
+    </ul>
+
+    <h2>Sources and attribution</h2>
+    <ul class="notes">
+      <li>Charging sites: Open Charge Map contributors and the data provider named on each record (CC BY 4.0, or CC0 where stated). Retrieved 2026-11-29.</li>
+      <li>Charging points and state boundary: &copy; OpenStreetMap contributors, ODbL.</li>
+      <li>District boundaries: DataMeet, Census 2011 districts (licence not verified; internal use).</li>
+      <li id="build-inputs"></li>
+    </ul>
+    </div>
+  </aside>
+  <main class="map-shell">
+    <div class="map-toolbar"><span><strong>Map canvas</strong> · hover for a summary · select for full details</span><span id="map-counts"></span></div>
+    <svg id="map" role="img" aria-label="Map of Karnataka with charging records">
+      <g id="world">
+        <g id="districts"></g>
+        <g id="state"></g>
+        <g id="ocm"></g>
+        <g id="osm"></g>
+        <g id="sel"></g>
+      </g>
+    </svg>
+    <div class="zoom">
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="zoom-reset" class="wide" aria-label="Reset view">Fit</button>
+    </div>
+    <section id="tip" aria-hidden="true"></section>
+  </main>
+  <aside id="info-panel" aria-label="Selected charger information"><h2>Record information</h2><p class="panel-title">Explore charger records</p><p class="panel-intro">Hover over or keyboard-focus a marker for a summary. Select a marker to pin the complete source record here.</p><div class="empty-state"><strong>Separate source records</strong>OCM and OSM listings can refer to the same physical location. Potential overlaps are listed for review and are never combined.</div><section id="details" hidden aria-live="polite"></section></aside>
+</div>
+<pre id="selftest-result" hidden></pre>
+<script type="application/json" id="map-data">__MAP_DATA_JSON__</script>
+<script>
+(function () {
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('map-data').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+  const svg = $('map'), world = $('world'), tip = $('tip'), details = $('details');
+
+  // ---------------------------------------------------------------- projection
+  let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+  for (const d of DATA.districts) for (const r of d.rings) for (let i = 0; i < r.length; i += 2) {
+    minLon = Math.min(minLon, r[i]); maxLon = Math.max(maxLon, r[i]);
+    minLat = Math.min(minLat, r[i + 1]); maxLat = Math.max(maxLat, r[i + 1]);
+  }
+  const KX = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180), U = 100;
+  const px = (lon) => (lon - minLon) * KX * U;
+  const py = (lat) => (maxLat - lat) * U;
+  const W0 = px(maxLon), H0 = py(minLat);
+  const ringPath = (r) => {
+    let s = 'M' + px(r[0]).toFixed(3) + ' ' + py(r[1]).toFixed(3);
+    for (let i = 2; i < r.length; i += 2) s += 'L' + px(r[i]).toFixed(3) + ' ' + py(r[i + 1]).toFixed(3);
+    return s + 'Z';
+  };
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+
+  // ---------------------------------------------------------------- layers
+  const districtEls = new Map();
+  for (const d of DATA.districts) {
+    const p = el('path', { d: d.rings.map(ringPath).join(''), 'fill-rule': 'evenodd', class: 'district', 'data-code': d.code }, $('districts'));
+    p.addEventListener('click', (e) => { if (!dragMoved) showDistrict(d); e.stopPropagation(); });
+    p.addEventListener('pointermove', (e) => showTip(e, d.name_2011 + (d.lgd_name && d.lgd_name !== d.name_2011 ? ' (now ' + d.lgd_name + ')' : '')));
+    p.addEventListener('pointerleave', hideTip);
+    districtEls.set(d.code, p);
+  }
+  el('path', { d: DATA.state_boundary.map(ringPath).join('') }, $('state'));
+
+  const markers = [];   // {src, rec, el, x, y}
+  const index = { OCM: new Map(), OSM: new Map() };
+  const R = 5.2;        // marker radius in screen pixels
+  for (const rec of DATA.ocm) {
+    const x = px(rec.lon), y = py(rec.lat);
+    const c = el('circle', { cx: x, cy: y, r: R, class: 'mk ocm' + (rec.status_type === 'Operational' ? '' : ' hollow'), tabindex: 0, role: 'button', 'data-id': rec.id, 'data-src': 'OCM' }, $('ocm'));
+    const m = { src: 'OCM', rec, el: c, x, y }; markers.push(m); index.OCM.set(rec.id, m);
+  }
+  for (const rec of DATA.osm) {
+    const x = px(rec.lon), y = py(rec.lat);
+    const p = el('path', { class: 'mk osm', tabindex: 0, role: 'button', 'data-id': rec.id, 'data-src': 'OSM' }, $('osm'));
+    const m = { src: 'OSM', rec, el: p, x, y }; markers.push(m); index.OSM.set(rec.id, m);
+  }
+  for (const m of markers) {
+    const label = (m.src === 'OCM' ? 'OCM · ' + (m.rec.title || m.rec.id) : 'OSM · ' + (m.rec.name || 'Unnamed (' + m.rec.id + ')'));
+    m.el.setAttribute('aria-label', label);
+    m.el.addEventListener('click', (e) => { e.stopPropagation(); if (!dragMoved) select(m); });
+    m.el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(m); } });
+    m.el.addEventListener('pointerenter', (e) => showPreview(m, e.clientX, e.clientY));
+    m.el.addEventListener('pointermove', (e) => showPreview(m, e.clientX, e.clientY));
+    m.el.addEventListener('pointerleave', hideTip);
+    m.el.addEventListener('focus', () => { const b = m.el.getBoundingClientRect(); showPreview(m, b.left + b.width / 2, b.top + b.height / 2, true); });
+    m.el.addEventListener('blur', hideTip);
+  }
+  const selRing = el('circle', { r: 0, cx: 0, cy: 0, style: 'display:none' }, $('sel'));
+
+  // ---------------------------------------------------------------- view
+  const view = { s: 1, tx: 0, ty: 0, fit: 1 };
+  function sizeMarkers() {
+    const r = R / view.s;
+    for (const m of markers) {
+      if (m.src === 'OCM') m.el.setAttribute('r', (m.el.classList.contains('hollow') ? r * 0.92 : r).toFixed(4));
+      else {
+        const h = r * 1.25;
+        m.el.setAttribute('d', 'M' + m.x + ' ' + (m.y - h) + 'L' + (m.x + h) + ' ' + m.y + 'L' + m.x + ' ' + (m.y + h) + 'L' + (m.x - h) + ' ' + m.y + 'Z');
+      }
+    }
+    selRing.setAttribute('r', (R * 1.9 / view.s).toFixed(4));
+  }
+  function apply() {
+    world.setAttribute('transform', 'translate(' + view.tx + ' ' + view.ty + ') scale(' + view.s + ')');
+    sizeMarkers();
+  }
+  function fit() {
+    const w = svg.clientWidth, h = svg.clientHeight;
+    view.fit = Math.min(w / W0, h / H0) * 0.92;
+    view.s = view.fit; view.tx = (w - W0 * view.s) / 2; view.ty = (h - H0 * view.s) / 2;
+    view.w = w; view.h = h;
+    apply();
+  }
+  function resized() {
+    // Keep the user's view: shift so the same point stays in the centre.
+    const w = svg.clientWidth, h = svg.clientHeight;
+    view.tx += (w - view.w) / 2; view.ty += (h - view.h) / 2; view.w = w; view.h = h;
+    view.fit = Math.min(w / W0, h / H0) * 0.92; apply();
+  }
+  function zoomAt(cx, cy, f) {
+    const s = Math.min(view.fit * 80, Math.max(view.fit * 0.7, view.s * f));
+    view.tx = cx - (cx - view.tx) * (s / view.s); view.ty = cy - (cy - view.ty) * (s / view.s); view.s = s; apply();
+  }
+  function centerOn(x, y, minScale) {
+    if (minScale && view.s < minScale) view.s = minScale;
+    view.tx = svg.clientWidth * 0.4 - x * view.s; view.ty = svg.clientHeight / 2 - y * view.s; apply();
+  }
+  svg.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const b = svg.getBoundingClientRect();
+    zoomAt(e.clientX - b.left, e.clientY - b.top, Math.exp(-e.deltaY * 0.0015));
+  }, { passive: false });
+  let drag = null, dragMoved = false;
+  svg.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty }; dragMoved = false; });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragMoved && Math.hypot(dx, dy) > 4) { dragMoved = true; svg.classList.add('dragging'); hideTip(); }
+    if (dragMoved) { view.tx = drag.tx + dx; view.ty = drag.ty + dy; apply(); }
+  });
+  window.addEventListener('pointerup', () => { drag = null; svg.classList.remove('dragging'); setTimeout(() => { dragMoved = false; }, 0); });
+  svg.addEventListener('click', () => { if (!dragMoved) closeDetails(); });
+  $('zoom-in').onclick = () => zoomAt(svg.clientWidth / 2, svg.clientHeight / 2, 1.6);
+  $('zoom-out').onclick = () => zoomAt(svg.clientWidth / 2, svg.clientHeight / 2, 1 / 1.6);
+  $('zoom-reset').onclick = fit;
+  window.addEventListener('resize', resized);
+
+  function showTip(e, text) {
+    if (drag && dragMoved) return;
+    const b = svg.getBoundingClientRect();
+    tip.textContent = text; tip.style.display = 'block';
+    tip.style.left = (e.clientX - b.left + 12) + 'px'; tip.style.top = (e.clientY - b.top + 12) + 'px';
+  }
+  function hideTip() { tip.style.display = 'none'; }
+  function showPreview(m, clientX, clientY, keyboard) {
+    if (drag && dragMoved) return;
+    const r = m.rec, src = m.src;
+    const title = src === 'OCM' ? (r.title || 'No title in OCM') : (r.name || 'No name tag in OSM');
+    const missing = (v, label) => v === '' || v == null ? label : String(v);
+    tip.replaceChildren();
+    const top = document.createElement('div'); top.className = 'tip-top';
+    const badge = document.createElement('span'); badge.className = 'badge ' + src; badge.textContent = src === 'OCM' ? 'Open Charge Map' : 'OpenStreetMap';
+    const heading = document.createElement('div'); heading.className = 'tip-title'; heading.textContent = title;
+    top.append(badge, heading); tip.appendChild(top);
+    const grid = document.createElement('div'); grid.className = 'tip-grid';
+    const add = (k, v) => { const key = document.createElement('span'); key.className = 'tip-key'; key.textContent = k; const val = document.createElement('span'); val.textContent = v; grid.append(key, val); };
+    add('Operator', missing(r.operator, src === 'OCM' ? 'Not recorded' : 'Not tagged in OSM'));
+    add('District', r.district_2011_name ? (r.district_2011_name + (r.district_lgd_name && r.district_lgd_name !== r.district_2011_name ? ' · current: ' + r.district_lgd_name : '')) : 'Not assigned');
+    if (src === 'OCM') {
+      add('Status', missing(r.status_type, 'Not recorded') + ' · reported');
+      add('Connectors', r.connections.length ? r.connections.length + ' listed' : 'None listed');
+      add('Max. power', missing(r.max_connection_power_kw, 'Not recorded') + (r.max_connection_power_kw ? ' kW · reported' : ''));
+    } else {
+      add('Access', r.access_class === 'unknown' ? 'Not tagged / unclear' : r.access_class === 'public_tagged' ? 'Tagged public' : 'Tagged restricted');
+      add('Sockets', missing(r.socket_tags, 'Not tagged in OSM'));
+      add('Operational', 'Not recorded in OSM');
+    }
+    tip.appendChild(grid);
+    if (src === 'OCM') { const note = document.createElement('div'); note.className = 'tip-warning'; note.textContent = 'Crowd-sourced status; not independently verified.'; tip.appendChild(note); }
+    tip.setAttribute('aria-hidden', 'false'); tip.style.display = 'block';
+    const shell = document.querySelector('.map-shell').getBoundingClientRect();
+    const left = clientX - shell.left, topY = clientY - shell.top;
+    const w = tip.offsetWidth, h = tip.offsetHeight, gap = 16;
+    let x = left + gap;
+    if (x + w > shell.width - 8) x = left - w - gap;
+    x = Math.max(8, Math.min(x, shell.width - w - 8));
+    let y = keyboard ? topY - h / 2 : topY + gap;
+    if (!keyboard && y + h > shell.height - 8) y = topY - h - gap;
+    y = Math.max(8, Math.min(y, shell.height - h - 8));
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hideTip() { tip.style.display = 'none'; tip.setAttribute('aria-hidden', 'true'); }
+
+  // ---------------------------------------------------------------- filters
+  const state = { layers: { ocm: true, osm: true }, ocmStatus: new Set(), osmAccess: new Set(), q: '' };
+  function buildChecks(container, values, set, labelFor) {
+    const counts = new Map();
+    for (const v of values) counts.set(v, (counts.get(v) || 0) + 1);
+    for (const [v, n] of [...counts.entries()].sort((a, b) => b[1] - a[1])) {
+      set.add(v);
+      const lab = document.createElement('label'); lab.className = 'opt';
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true; cb.dataset.value = v;
+      cb.addEventListener('change', () => { cb.checked ? set.add(v) : set.delete(v); applyFilters(); });
+      const t = document.createElement('span'); t.textContent = labelFor(v);
+      const c = document.createElement('span'); c.className = 'n'; c.textContent = n;
+      lab.append(cb, t, c); container.appendChild(lab);
+    }
+  }
+  buildChecks($('f-ocm-status'), DATA.ocm.map((r) => r.status_type), state.ocmStatus, (v) => v || '(blank)');
+  const ACCESS_LABEL = { public_tagged: 'Tagged public', restricted_tagged: 'Tagged restricted', unknown: 'Not tagged / unclear' };
+  buildChecks($('f-osm-access'), DATA.osm.map((r) => r.access_class), state.osmAccess, (v) => ACCESS_LABEL[v] || v || '(blank)');
+
+  function haystack(m) {
+    const r = m.rec;
+    return [r.id, r.title, r.name, r.operator, r.brand, r.town, r.address_line1, r.source_record_id].filter(Boolean).join(' ').toLowerCase();
+  }
+  for (const m of markers) m.hay = haystack(m);
+  function passes(m) {
+    if (m.src === 'OCM') { if (!state.layers.ocm || !state.ocmStatus.has(m.rec.status_type)) return false; }
+    else if (!state.layers.osm || !state.osmAccess.has(m.rec.access_class)) return false;
+    return !state.q || m.hay.includes(state.q);
+  }
+  function applyFilters() {
+    let nO = 0, nS = 0;
+    for (const m of markers) {
+      const ok = passes(m);
+      m.el.style.display = ok ? '' : 'none';
+      if (ok) m.src === 'OCM' ? nO++ : nS++;
+    }
+    $('ocm').style.display = state.layers.ocm ? '' : 'none';
+    $('osm').style.display = state.layers.osm ? '' : 'none';
+    $('shown').textContent = 'Showing ' + nO + ' of ' + DATA.ocm.length + ' OCM sites · ' + nS + ' of ' + DATA.osm.length + ' OSM points';
+  }
+  $('toggle-ocm').addEventListener('change', (e) => { state.layers.ocm = e.target.checked; applyFilters(); });
+  $('toggle-osm').addEventListener('change', (e) => { state.layers.osm = e.target.checked; applyFilters(); });
+  $('toggle-districts').addEventListener('change', (e) => { $('districts').style.display = e.target.checked ? '' : 'none'; });
+  $('toggle-state').addEventListener('change', (e) => { $('state').style.display = e.target.checked ? '' : 'none'; });
+  $('collapse-controls').addEventListener('click', () => {
+    const collapsed = $('controls').classList.toggle('collapsed');
+    $('collapse-controls').setAttribute('aria-expanded', String(!collapsed));
+    $('collapse-controls').setAttribute('aria-label', collapsed ? 'Expand layer and filter panel' : 'Collapse layer and filter panel');
+    $('collapse-controls').textContent = collapsed ? '›' : '‹';
+    setTimeout(resized, 200);
+  });
+  $('search').addEventListener('input', (e) => { state.q = e.target.value.trim().toLowerCase(); applyFilters(); });
+  $('n-ocm').textContent = DATA.ocm.length; $('n-osm').textContent = DATA.osm.length; $('n-districts').textContent = DATA.districts.length;
+  $('map-counts').textContent = DATA.ocm.length + ' OCM · ' + DATA.osm.length + ' OSM records';
+  $('radius').textContent = DATA.meta.overlap_radius_m;
+  $('build-inputs').textContent = 'Built by ' + DATA.meta.builder + ' from: ' + DATA.meta.inputs.filter((i) => i.key !== 'ocm_raw').map((i) => i.path).join('; ') + '.';
+
+  // ---------------------------------------------------------------- details panel
+  const node = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  function section(title) { details.appendChild(node('h4', title)); const dl = node('dl'); details.appendChild(dl); return dl; }
+  function field(dl, label, value, key, missingText) {
+    dl.appendChild(node('dt', label));
+    const dd = node('dd'); if (key) dd.dataset.field = key;
+    if (value === '' || value == null) dd.appendChild(node('span', missingText || 'Not recorded', 'missing'));
+    else dd.textContent = value;
+    dl.appendChild(dd);
+  }
+  function header(src, id, title, titleMissing) {
+    $('info-panel').querySelector('h2').hidden = true;
+    $('info-panel').querySelector('.panel-title').hidden = true;
+    $('info-panel').querySelector('.panel-intro').hidden = true;
+    $('info-panel').querySelector('.empty-state').hidden = true;
+    details.replaceChildren();
+    const close = node('button', '×', 'close'); close.type = 'button'; close.setAttribute('aria-label', 'Close details'); close.onclick = closeDetails;
+    details.appendChild(close);
+    const b = node('span', src === 'OCM' ? 'Open Charge Map' : src === 'OSM' ? 'OpenStreetMap' : 'District', 'badge ' + src); b.id = 'd-source'; details.appendChild(b);
+    const h = node('h3'); h.id = 'd-title';
+    if (title) h.textContent = title; else h.appendChild(node('span', titleMissing, 'missing'));
+    details.appendChild(h);
+    const idl = node('div', id, 'caveat'); idl.id = 'd-id'; details.appendChild(idl);
+    details.dataset.src = src; details.dataset.id = id; details.hidden = false; details.scrollTop = 0;
+  }
+  function flags(list) { for (const f of list) details.appendChild(node('div', f, 'flag')); }
+  const district = (r) => r.district_2011_name ? r.district_2011_name + ' (2011 code ' + r.district_2011_code + ')' + (r.district_lgd_name ? '; current LGD: ' + r.district_lgd_name : '') : '';
+  function relatedLinks(r, sameSrc) {
+    const rel = [];
+    for (const id of r.colocated_same_source) rel.push([sameSrc, id, 'same coordinates, same source']);
+    if (r.possible_duplicate_of) for (const id of r.possible_duplicate_of) rel.push([sameSrc, id, 'S11 flag: same name or operator within 50 m']);
+    for (const n of r.near_other_source) rel.push([n.source, n.id, n.distance_m + ' m away, other source']);
+    if (!rel.length) return;
+    details.appendChild(node('h4', 'Possibly related records (not merged)'));
+    details.appendChild(node('p', 'Listed for review only. They may or may not be the same physical site.', 'caveat'));
+    const ul = node('ul'); ul.style.margin = '0'; ul.style.paddingLeft = '16px';
+    for (const [src, id, why] of rel) {
+      const li = node('li'); const b = node('button', src + ' ' + id, 'link'); b.type = 'button';
+      b.onclick = () => { const m = index[src].get(id); if (m) { select(m); centerOn(m.x, m.y); } };
+      li.append(b, document.createTextNode(' (' + why + ')')); ul.appendChild(li);
+    }
+    details.appendChild(ul);
+  }
+  function showOCM(r) {
+    header('OCM', 'OCM ID ' + r.id, r.title, 'No title in OCM');
+    flags(r.flags);
+    let dl = section('Site');
+    field(dl, 'Operator', r.operator, 'operator');
+    field(dl, 'Usage type', r.usage_type, 'usage_type');
+    field(dl, 'Address', [r.address_line1, r.town, r.postcode].filter(Boolean).join(', '), 'address');
+    field(dl, 'State as recorded', r.state_as_recorded, 'state_as_recorded');
+    field(dl, 'Coordinates', r.latitude + ', ' + r.longitude, 'coordinates');
+    field(dl, 'District', district(r), 'district', 'Not inside any Census 2011 district polygon');
+    field(dl, 'Number of points', r.number_of_points, 'number_of_points');
+    dl = section('Status as reported to OCM');
+    field(dl, 'Status', r.status_type, 'status_type');
+    field(dl, 'Status updated', r.date_last_status_update, 'date_last_status_update');
+    field(dl, 'Last verified', r.date_last_verified, 'date_last_verified');
+    details.appendChild(node('p', 'Crowd-sourced. Not independently verified, and a listing is not proof that the charger works.', 'caveat'));
+    details.appendChild(node('h4', 'Connectors (' + r.connections.length + ' listed)'));
+    if (r.connections.length) {
+      const t = node('table'), th = node('thead'), tb = node('tbody'), hr = node('tr');
+      for (const h of ['Type', 'Level', 'Current', 'kW', 'Qty', 'Status']) hr.appendChild(node('th', h));
+      th.appendChild(hr); t.append(th, tb);
+      for (const c of r.connections) {
+        const tr = node('tr');
+        for (const [v, num] of [[c.connection_type], [c.level], [c.current_type], [c.power_kw, 1], [c.quantity, 1], [c.status_type]]) {
+          const td = node('td', v || '—', num ? 'num' : null); if (!v) td.title = 'Not recorded'; tr.appendChild(td);
+        }
+        tb.appendChild(tr);
+      }
+      details.appendChild(t);
+      details.appendChild(node('p', 'Power in kW as reported to OCM; a dash means not recorded.', 'caveat'));
+    }
+    dl = section('Provenance');
+    field(dl, 'Data provider', r.data_provider, 'data_provider');
+    field(dl, 'Licence', r.data_provider_licence, 'data_provider_licence');
+    field(dl, 'OCM UUID', r.uuid, 'uuid');
+    field(dl, 'Date created', r.date_created, 'date_created');
+    field(dl, 'Raw file', 'data/raw/' + r.source_file, 'source_file');
+    field(dl, 'Table', 'data/interim/S13_ocm_karnataka_poi_flat.csv', 'table');
+    relatedLinks(r, 'OCM');
+  }
+  function showOSM(r) {
+    header('OSM', 'Inventory ID ' + r.id, r.name, 'No name tag in OSM');
+    flags(r.flags);
+    let dl = section('Site');
+    field(dl, 'Operator', r.operator, 'operator', 'Not tagged');
+    field(dl, 'Brand', r.brand, 'brand', 'Not tagged');
+    field(dl, 'OSM element', r.source_record_id + ' (' + r.coordinate_basis + ')', 'source_record_id');
+    field(dl, 'Coordinates', r.latitude + ', ' + r.longitude, 'coordinates');
+    field(dl, 'District', district(r), 'district', 'Not assigned');
+    dl = section('Access and use, as tagged');
+    field(dl, 'Access tag', r.access_tag, 'access_tag', 'Not tagged');
+    field(dl, 'Access class', ACCESS_LABEL[r.access_class] || r.access_class, 'access_class');
+    field(dl, 'Fee', r.fee, 'fee', 'Not tagged');
+    field(dl, 'Vehicle types', ['motorcar', 'motorcycle', 'scooter', 'bicycle'].map((k) => k + ': ' + r['compat_' + k]).join('; '), 'compat');
+    field(dl, 'Battery swapping', r.battery_swapping_tag, 'battery_swapping_tag', 'Not tagged');
+    dl = section('Connectors and sockets, as tagged');
+    field(dl, 'Socket tags', r.socket_tags, 'socket_tags', 'Not tagged in OSM');
+    field(dl, 'Output tags', r.output_tags, 'output_tags', 'Not tagged in OSM');
+    field(dl, 'Capacity tag', r.capacity_tag ? r.capacity_tag + ' (vehicles at once, not kW)' : '', 'capacity_tag', 'Not tagged');
+    dl = section('Status');
+    field(dl, 'Operational', r.operational_status, 'operational_status', 'Not recorded: OSM does not show whether a charger works');
+    dl = section('Provenance');
+    field(dl, 'Source files', r.source_ids, 'source_ids');
+    field(dl, 'OSM version', r.osm_version, 'osm_version');
+    field(dl, 'Last OSM edit', r.osm_last_edited ? r.osm_last_edited + ' (edit time, not a survey date)' : '', 'osm_last_edited');
+    field(dl, 'Check date', r.check_date, 'check_date', 'Not tagged');
+    field(dl, 'Licence', '© OpenStreetMap contributors, ODbL', 'licence');
+    field(dl, 'Table', 'data/processed/S11_karnataka_charger_inventory.csv', 'table');
+    relatedLinks(r, 'OSM');
+  }
+  function showDistrict(d) {
+    clearSelection();
+    header('District', 'Census 2011 code ' + d.code, d.name_2011, '');
+    districtEls.get(d.code).classList.add('active');
+    const dl = section('District');
+    field(dl, 'Census 2011 name', d.name_2011, 'name_2011');
+    field(dl, 'Current LGD name', d.lgd_name + ' (LGD ' + d.lgd_code + ')', 'lgd_name');
+    field(dl, 'OCM records inside', String(d.ocm_records), 'ocm_records');
+    field(dl, 'OSM records inside', String(d.osm_records), 'osm_records');
+    details.appendChild(node('p', 'Record counts inside the 2011 polygon, by source. They are not unique stations and are not added together.', 'caveat'));
+    if (d.note) flags([d.note]);
+  }
+  function clearSelection() {
+    for (const p of districtEls.values()) p.classList.remove('active');
+    selRing.style.display = 'none';
+  }
+  function select(m) {
+    clearSelection();
+    selRing.setAttribute('cx', m.x); selRing.setAttribute('cy', m.y); selRing.style.display = '';
+    m.src === 'OCM' ? showOCM(m.rec) : showOSM(m.rec);
+  }
+  function closeDetails() {
+    details.hidden = true; clearSelection(); hideTip();
+    $('info-panel').querySelector('h2').hidden = false;
+    $('info-panel').querySelector('.panel-title').hidden = false;
+    $('info-panel').querySelector('.panel-intro').hidden = false;
+    $('info-panel').querySelector('.empty-state').hidden = false;
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetails(); });
+
+  applyFilters();
+  fit();
+
+  // ---------------------------------------------------------------- self-test (open with #selftest)
+  function selftest() {
+    const shown = (e) => { for (let x = e; x && x !== document.body; x = x.parentElement) if (getComputedStyle(x).display === 'none') return false; return true; };
+    const vis = (sel) => [...document.querySelectorAll(sel)].filter(shown).length;
+    const both = () => ({ ocm: vis('#ocm .mk'), osm: vis('#osm .mk') });
+    const out = { checks: {} }, c = out.checks;
+    const appStyle = getComputedStyle(document.querySelector('.app'));
+    out.layout = { columns: appStyle.gridTemplateColumns, map_width: Math.round(document.querySelector('.map-shell').getBoundingClientRect().width),
+      controls_present: !!$('controls'), information_panel_present: !!$('info-panel') };
+    const paths = [...document.querySelectorAll('#districts path')];
+    c.district_paths = paths.length;
+    c.district_paths_with_area = paths.filter((p) => { const b = p.getBBox(); return b.width > 0 && b.height > 0; }).length;
+    const wb = world.getBoundingClientRect(); c.map_px = [Math.round(wb.width), Math.round(wb.height)];
+    c.markers = { ocm: document.querySelectorAll('#ocm .mk').length, osm: document.querySelectorAll('#osm .mk').length };
+    c.visible_initial = both();
+    $('toggle-ocm').click(); c.visible_ocm_off = both(); $('toggle-ocm').click();
+    $('toggle-osm').click(); c.visible_osm_off = both(); $('toggle-osm').click();
+    $('toggle-ocm').click(); $('toggle-osm').click(); c.visible_both_off = both(); $('toggle-ocm').click(); $('toggle-osm').click();
+    $('toggle-districts').click(); c.district_paths_visible_when_off = vis('#districts path'); $('toggle-districts').click();
+    c.district_paths_visible_when_on = vis('#districts path');
+    $('toggle-state').click(); c.state_paths_visible_when_off = vis('#state path'); $('toggle-state').click();
+    c.state_paths_visible_when_on = vis('#state path');
+    c.visible_restored = both();
+    out.panels = [];
+    for (const m of markers) {
+      m.el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      const f = (k) => { const e = details.querySelector('[data-field="' + k + '"]'); return e ? e.textContent : null; };
+      out.panels.push({ src: details.dataset.src, id: m.rec.id, panel_id: details.dataset.id, source_badge: $('d-source').textContent,
+        title: $('d-title').textContent, operator: f('operator'), coordinates: f('coordinates'), status: f('status_type'),
+        connector_rows: details.querySelectorAll('tbody tr').length, licence: f('data_provider_licence') || f('licence'),
+        operational: f('operational_status'), socket_tags: f('socket_tags'), power: f('max_connection_power_kw') });
+    }
+    out.interactions = {};
+    const search = $('search'), probe = markers[0];
+    search.value = probe.rec.id; search.dispatchEvent(new Event('input', { bubbles: true }));
+    out.interactions.search_matches = markers.filter((m) => m.el.style.display !== 'none').length;
+    out.interactions.search_finds_record = probe.el.style.display !== 'none';
+    search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true }));
+    const statusCheck = $('f-ocm-status').querySelector('input'); statusCheck.click();
+    out.interactions.status_filter_reduces = vis('#ocm .mk') < DATA.ocm.length;
+    statusCheck.click();
+    const accessCheck = $('f-osm-access').querySelector('input'); accessCheck.click();
+    out.interactions.access_filter_reduces = vis('#osm .mk') < DATA.osm.length;
+    accessCheck.click();
+    probe.el.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: 80, clientY: 80 }));
+    out.interactions.hover_card = tip.style.display !== 'none' && tip.textContent.includes('Operator');
+    probe.el.dispatchEvent(new PointerEvent('pointerleave', { bubbles: false }));
+    out.interactions.hover_dismisses = tip.style.display === 'none';
+    probe.el.dispatchEvent(new Event('focus'));
+    out.interactions.focus_card = tip.style.display !== 'none' && tip.textContent.includes('District');
+    probe.el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    out.interactions.keyboard_opens_panel = !details.hidden;
+    probe.el.dispatchEvent(new PointerEvent('pointerleave'));
+    out.interactions.pinned_survives_pointerleave = !details.hidden;
+    details.querySelector('.close').click();
+    out.interactions.close_button_closes = details.hidden;
+    probe.el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    out.interactions.click_pins_panel = !details.hidden;
+    probe.el.dispatchEvent(new PointerEvent('pointerleave'));
+    out.interactions.click_pin_survives_pointerleave = !details.hidden;
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    out.interactions.escape_closes = details.hidden;
+    out.interactions.keyboard_focusable = probe.el.getAttribute('tabindex') === '0' && probe.el.getAttribute('role') === 'button';
+    out.interactions.zero_kept_distinct = (() => { const dl = document.createElement('dl'); field(dl, 'Probe', '0'); return dl.querySelector('dd').textContent === '0'; })();
+    closeDetails();
+    out.rendered_ids = { ocm: DATA.ocm.map((r) => index.OCM.get(r.id).el.dataset.id), osm: DATA.osm.map((r) => index.OSM.get(r.id).el.dataset.id) };
+    out.marker_coords = markers.map((m) => [m.src, m.rec.id, +(m.x / (KX * U) + minLon).toFixed(6), +(maxLat - m.y / U).toFixed(6)]);
+    $('selftest-result').textContent = JSON.stringify(out);
+    document.body.dataset.selftest = 'done';
+  }
+  if (location.hash === '#selftest') selftest();
+  // Deep link: #show=OCM:<ocm_id> or #show=OSM:<inventory_id> opens that record.
+  const deep = /^#show=(OCM|OSM):(.+)$/.exec(location.hash);
+  if (deep) { const m = index[deep[1]].get(decodeURIComponent(deep[2])); if (m) { select(m); centerOn(m.x, m.y, view.fit * 6); } }
+})();
+</script>
+</body>
+</html>

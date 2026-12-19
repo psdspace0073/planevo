@@ -1,0 +1,255 @@
+{
+ "stage": "0_ingest",
+ "title": "Engine input audit",
+ "datasets": {
+  "S35": {
+   "role": "primary demand input (observed registrations by registering office)",
+   "rows": 14445,
+   "columns": [
+    "month_end_date",
+    "rto_code",
+    "vehicle_class",
+    "bev_registrations"
+   ],
+   "first_month": "2022-01",
+   "last_month": "2026-09",
+   "months_present": 57,
+   "months_missing_from_range": [],
+   "rtos": 66,
+   "vehicle_classes": 24,
+   "duplicate_keys": 0,
+   "negative_values": 0,
+   "missing_key_fields": 0,
+   "zero_rows_note": "S35 stores non-zero cells only; an absent RTO x class x month cell is a published zero in the VAHAN export (S29), not a missing value.",
+   "statewide_total": 863764,
+   "min_month_total": 4939,
+   "max_month_total": 29789
+  },
+  "S26": {
+   "role": "cross-check of S35 monthly totals (S24-derived; 33 RTO-months unpublished)",
+   "rows": 3819,
+   "rto_months_without_source_rows": 33,
+   "s35_minus_s26_by_month_abs_max": 124,
+   "s35_minus_s26_total": 783
+  },
+  "crosswalk": {
+   "role": "official registering-office grouping (S30 Tables 27-29, verified S31)",
+   "rows": 67,
+   "units": 29,
+   "statuses": {
+    "verified_official": 61,
+    "verified_official_combined": 6
+   },
+   "s35_rtos_not_in_crosswalk": [],
+   "crosswalk_rtos_without_s35_rows": [
+    "KA57"
+   ]
+  },
+  "S18": {
+   "role": "BEE listed charger rows (charger entries, not stations)",
+   "rows": 8246,
+   "duplicate_source_row_ids": 0,
+   "coordinate_status": {
+    "valid": 8232,
+    "outside_karnataka_polygons": 8,
+    "latitude_equals_longitude": 6
+   },
+   "coordinates": {
+    "lat_equals_lon": 6,
+    "outside_state_bbox": 4,
+    "valid_in_bbox": 8236
+   },
+   "charger_types": {
+    "LEV AC Charge point": 5397,
+    "Bharat AC-001": 1104,
+    "CCS-II": 371,
+    "Type-II AC": 349,
+    "CCS": 325,
+    "LEV DC Charge Point (IS-17017-2-6)": 254,
+    "LEV DC Charge Point (IS-17017-2-7)": 166,
+    "Bharat AC": 110,
+    "Bharat DC-001": 104,
+    "Combo (CCS-II+CHAdeMO)": 29,
+    "LEV DC": 24,
+    "CHAdeMo": 11,
+    "CHAdeMO": 1,
+    "LEV AC Charge Point": 1
+   },
+   "rows_with_operating_status": 0,
+   "exact_duplicate_rows_flagged": 2377,
+   "rating_unit_note": "BEE charger and connector ratings carry no stated unit."
+  },
+  "S19": {
+   "role": "BEE candidate physical sites (distinct valid coordinates)",
+   "rows": 6056,
+   "duplicate_site_ids": 0,
+   "coordinates": {
+    "valid_in_bbox": 6056
+   },
+   "site_clusters_25m": 4636
+  },
+  "S11": {
+   "role": "OSM charging records (Karnataka)",
+   "rows": 67,
+   "coordinates": {
+    "valid_in_bbox": 67
+   }
+  },
+  "S13": {
+   "role": "Open Charge Map records (Karnataka), read from the committed Day 3 export because the raw S13 snapshot is not present in this checkout",
+   "rows": 386,
+   "export_snapshot_date": "2026-11-29",
+   "raw_sha256_recorded_in_export": "a8f77469ce997e64dfec058ae9bd50edbe5963ba9dd77ad39396eb1f159cbddd",
+   "duplicate_record_ids": 0,
+   "coordinates": {
+    "valid_in_bbox": 386
+   },
+   "reported_status_crowd_sourced": {
+    "Not Operational": 5,
+    "Operational": 379,
+    "Temporarily Unavailable": 2
+   }
+  },
+  "S23_roads": {
+   "features": 82920,
+   "outside_admin_boundary_flagged": 2776,
+   "geometry_types": {
+    "LineString": 82920
+   },
+   "duplicate_osm_ids": 0
+  },
+  "S23_settlements": {
+   "features": 27881,
+   "outside_admin_boundary_flagged": 1369,
+   "geometry_types": {
+    "Point": 27881
+   },
+   "duplicate_osm_ids": 0
+  },
+  "S23_amenities": {
+   "features": 46729,
+   "outside_admin_boundary_flagged": 650,
+   "geometry_types": {
+    "Point": 46729
+   },
+   "duplicate_osm_ids": 0
+  },
+  "S23_fuel": {
+   "features": 2273,
+   "outside_admin_boundary_flagged": 49,
+   "geometry_types": {
+    "Point": 2273
+   },
+   "duplicate_osm_ids": 0
+  },
+  "S23_parking": {
+   "features": 2183,
+   "outside_admin_boundary_flagged": 7,
+   "geometry_types": {
+    "Point": 2183
+   },
+   "duplicate_osm_ids": 0
+  },
+  "S23_power_points": {
+   "features": 9194,
+   "outside_admin_boundary_flagged": 193,
+   "geometry_types": {
+    "Point": 9194
+   },
+   "duplicate_osm_ids": 0
+  },
+  "S37": {
+   "role": "WorldPop 2025 population allocated to in-state S23 settlements (modelled estimate)",
+   "raster": {
+    "path": "data/raw/S37_worldpop_ind_pop_2025_CN_100m_R2025A_v1.tif",
+    "sha256": "f5717c622d79052d4aacf0f67365165575855ba8059375b5d87ea655ed26fa53",
+    "resolution": "100m",
+    "epsg": 4326,
+    "year": 2025
+   },
+   "licence": "CC BY 4.0 (WorldPop open data; attribution required)",
+   "settlements": 26512,
+   "settlements_without_population": 4,
+   "population_inside_state": 70865736.1,
+   "unallocated": 629.5,
+   "conservation_ok": true,
+   "status": "modelled"
+  },
+  "S20": {
+   "role": "Census 2011 district polygons (datameet)",
+   "polygons": 30,
+   "crs": "WGS84 lon/lat (EPSG:4326), as read from the shapefile",
+   "note": "30 polygons; Vijayanagar (LGD 738) has no 2011 polygon and stays inside Ballari."
+  },
+  "policy_pdfs": {
+   "S33": {
+    "sha256": "12a17ee94f0b5472b1167d04d2799116f2b18fe95602504523ec2bb6245691b6",
+    "matches_register_or_pin": true
+   },
+   "S34_guidelines": {
+    "sha256": "1834446668dd31000ce4f53ee6f5b97197bf434efe19aa2c472475d5546c5719",
+    "matches_register_or_pin": true
+   },
+   "S34_faq": {
+    "sha256": "a36372cacfd10992855f9c8964c1104f4f4a255a25d25985ed1492588af4ea8f",
+    "matches_register_or_pin": true
+   }
+  }
+ },
+ "missing_is_not_zero": "Blank source values stay blank; S28 zero-filled values are never read by the engine.",
+ "status": "observed",
+ "provenance": {
+  "config": "configs/prediction_engine.json",
+  "config_sha256": "3f5dbf5c1eddd80a81b8abeb6cd7001ba56a980e8492cbbdeb5d2e9fa8511a5f",
+  "inputs_sha256": {
+   "data/processed/S09_karnataka_district_indicators.csv": "ec4175a1eb76edd50f625ff56536749cde747da8cc62a5478790021b49b47b81",
+   "data/processed/S11_karnataka_charger_inventory.csv": "7638a54e33e79da6ec05d558d0e58db1e5c96f433a1fe3db5826ca110fb13130",
+   "outputs/gap_analysis/charging_inventory.json": "56c68d26ba7de714ab8c305ba430a3eac55d2348ab8cc0f8e6aa346cc2728e2b",
+   "data/interim/S16_bee_pcs_rows_all_states.csv": "91d13b52ff6aac6e325ed2e441c9f0c33050cfb48e7963bec4346c63fcb8ab9a",
+   "data/processed/S18_karnataka_bee_pcs_rows.csv": "1aa68d4b9b245f5ac719b518e2fcc4beadaa0dfa8120c1faaac9962759ef0cb7",
+   "data/processed/S19_karnataka_bee_pcs_sites.csv": "ae5cd1e594eba7eadb7cfa4c1005c18c86ec2a8c988fad7889da22f64c26720e",
+   "data/reference/district_boundaries/datameet maps master Districts-Census_2011.zip": "a5c3c7d308ae8d60232d3aa0904c3a4d5cec0774a71ba5f2158997af746e3d25",
+   "data/processed/S23_osm_ka_amenities.geojson": "c4c3047c1fe1e7b1ab7cc9f5913f2ec8eaa914d3fc89e3509364c32719231eea",
+   "data/processed/S23_osm_ka_fuel.geojson": "8f3c14bebc08029bb082c255f81ed2db9d5fa86d176bfd7064d84148cc927de9",
+   "data/processed/S23_osm_ka_parking.geojson": "f334618ea7e76639d4b855fee05d5550464ecc4484b18aa9e599e70bd3897248",
+   "data/processed/S23_osm_ka_power_points.geojson": "c5a34d2757e27c2a56a9b6fdc0ae7467feb99bd861048190f39ac810d23418e7",
+   "data/processed/S23_osm_ka_roads_major.geojson": "c5a6efbf1c09ad14a7f248a00d669917a9b933730e76456582725965455e75d9",
+   "data/processed/S23_osm_ka_settlements.geojson": "3120a019741d7ca9547e1e53df6c5b785d79c861b340e3ef32e07dc68401194b",
+   "data/raw/S24_idp_vahan_registrations_by_fuel_type_2026-10-25.csv": "e259f42fb5ff6a5f611a50b73f276856d1ff4970fcfb22fd99a12c1ccd7b199a",
+   "data/processed/S26_karnataka_ev_registrations_rto_month.csv": "0080b51d6f2e70afc00f2dc0d9918f38166de19e4f86bfdf25052cea4af3283c",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA45_2025.xlsx": "5c44533fade669455d4b79599d9ab2be2021bca529760d18ffc611301245bc5f",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA45_2026.xlsx": "505d0ad24144f714d91b5261c48ca0a7c0455f1ef49e01764dccc7e1f90d2f0d",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA46_2026.xlsx": "c00d369f9a85437892b8cfea0be32a92fbc38a7544415c5b6b7e01914defd93f",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA57_2021.xlsx": "e84fba4b3fa19a80e10c512f657d456715d6035a3cc53fbb10a3aa0b094ee0ab",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA57_2022.xlsx": "1309547c3a7c7e8769d9a2663d28aa718e2ed098478e09b63a15c500c02924d2",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA57_2023.xlsx": "13e3010c17bf6c7344cf557b3d9ffd37da2f0209127c0bc1ba07bd7629bdc933",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA57_2025.xlsx": "b44dfc7d1b78dc3a6dafa80104a0a93d6922b2c009978de5d3c5bb3f37dcaf0b",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA57_2026.xlsx": "4e426bedb1eca44c790b776132fe35e59d0b02d5377e5e3c171f7825ba0f404e",
+   "data/raw/S29_vahan_dashboard_ka_state_class_month_2026-10-26/KA_all_2025.xlsx": "dc90422e45a14fc603e7d7a58ab37f189535035a11df488d80eaa6d2d8b5d4e5",
+   "data/raw/S29_vahan_dashboard_ka_state_class_month_2026-10-26/KA_all_2026.xlsx": "11507fa3e979a817078fd942b269d2006a90f0eb8220520fc155191fcda38604",
+   "data/raw/S33_mop_evci_guidelines_2024-09-17.pdf": "12a17ee94f0b5472b1167d04d2799116f2b18fe95602504523ec2bb6245691b6",
+   "data/raw/S34_mhi_pm_edrive_ev_pcs_faq.pdf": "a36372cacfd10992855f9c8964c1104f4f4a255a25d25985ed1492588af4ea8f",
+   "data/raw/S34_mhi_pm_edrive_ev_pcs_operational_guidelines_2025-09-26.pdf": "1834446668dd31000ce4f53ee6f5b97197bf434efe19aa2c472475d5546c5719",
+   "data/processed/S35_ka_bev_rto_class_month.csv": "3b30331104d21fc69be98795edd7659d5efe7df6f640395a200e9ba12fb3d77e",
+   "data/processed/S37_karnataka_settlement_population_worldpop2025_100m.csv": "bc3220770acd96f7dd06ad71dd2c6dd3fa4d7cf2a001589d85b813518555dedb",
+   "data/processed/S37_summary_worldpop2025_100m.json": "0c0023263ad7983f858d85a0960d6876c95b2fc3fe23c92bdc7218ee75a7b5f7",
+   "data/processed/S46_ka_bev_pre2022_rto_class_year.csv": "91659734f6311806c3c1476c299ef8bf2a3ca872cf64bc93cef9799624175b24",
+   "data/processed/S46_ka_bev_pre2022_state_class_month.csv": "d0db07875d839d50b5118f1f49b70f3f2c04c202765301472a14bbe63336ba12",
+   "data/processed/S65_programme_milestones.csv": "4ed612adec4eec55982f0fae260f51ad2ca5da4a29e7f040d257a90d84a6b996",
+   "data/processed/S68_bescom_distribution_transformers.csv": "2dff1b743d8126af307eaa72e3c9c9b3c5644af1ae1c0927e5040161757d78ce",
+   "data/processed/S68_escom_sections.geojson": "3b4fbfcfe31d361084e597a29a06bfc781518fb8c9a503325cbff269c19a0cc3",
+   "data/processed/S68_kiadb_industrial_areas.geojson": "f7df24a1ccf6c68d0c7a977abde7a2b4d7efcd378f08efc32528f661ba05950f",
+   "data/processed/S68_kptcl_substations.csv": "4221eb3ac52d182f0ada9f85a66b2bda6400591be2e066ea2cb7db8cf642ba1c",
+   "data/processed/S68_summary.json": "d585f46b2fad07bbdc48e3a41e9d25e6a705d889439b9fbc2c40d6781166168d",
+   "data/processed/S68_ulb_towns.geojson": "b6b0a453dd7f0714218a877b204a7eac27f6771084804b91f2f07a60a279e09b",
+   "data/processed/S69_district_economy.csv": "5a14da32f1ad8e2c95ee94ae6b03edc89d189e97f19563b6ae4c9cda9cdb52c6",
+   "data/processed/S69_ghsl_nres_grid2km.csv": "2e0679801fea0d981ff5faa86a46936851b2aecdb3bc50fa1e219ddf1b3c64c5",
+   "data/processed/S69_point_context.csv": "4475fd1b834a4aae2328b78c59e9a3da7d91aab1585261b4121209e02a346789",
+   "data/processed/S69_kgis_public_candidates.csv": "30364fa4872a17f061e3624e17a84210a9d30e9aad3ee839bfee6e599e395741",
+   "data/processed/S69_summary.json": "5c5c146d0986f132cc7eedb96d488dc2cccc6320d5d2f58be005b069b48d7f01",
+   "data/processed/S69_ghsl_urban_cells.csv": "6830a6e4487b76239f43546dd8c05d22415bb8edbe0c4eca347e5d1f0b574581",
+   "data/processed/S71_osm_restricted_zones.geojson": "9029acb75b9725aeecc2aa294e345d3102cc50d29a390a00015151e717d6a4e5",
+   "configs/ka_rto_district_crosswalk.csv": "d3e7c2b25bb88ea17c229f3c80e44c5bb3b35e380bb23ce7f7820bf449f44837"
+  }
+ }
+}

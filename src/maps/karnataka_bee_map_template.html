@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karnataka EV Charging Infrastructure | BEE Listed Locations</title>
+<style>
+  :root{--ink:#182a35;--ink2:#49606e;--muted:#637987;--line:#d5e0e5;--paper:#fff;--canvas:#edf3f5;--land:#f7f7f1;--district:#aebbc0;--state:#34505c;--bee:#2f5d7c;--bee-soft:#dbe6ee;--focus:#152e3a;--warn:#fff5d8;--warn-line:#d69d25;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+  *{box-sizing:border-box}html,body{margin:0;height:100%;min-height:0}body{display:flex;flex-direction:column;background:var(--canvas)}
+  header{height:78px;flex:none;display:flex;align-items:center;gap:18px;padding:12px 22px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .brandmark{width:38px;height:38px;border-radius:10px;background:var(--bee-soft);color:var(--bee);display:grid;place-items:center;font-size:21px;font-weight:800}
+  header .heading{min-width:0}header h1{margin:0;font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.02em}header p{margin:3px 0 0;font-size:12px;color:var(--ink2)}
+  .header-note{margin-left:auto;max-width:360px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;color:var(--ink2);font-size:11px;line-height:1.35;background:#fbfcfc}
+  .app{flex:1;min-height:0;display:grid;grid-template-columns:296px minmax(360px,1fr) 350px;gap:12px;padding:12px}
+  aside,.map-shell{background:var(--paper);border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 7px rgba(24,42,53,.035);min-height:0}
+  #controls{overflow-y:auto;padding:15px 16px;font-size:12px;transition:width .18s ease,padding .18s ease}
+  #controls.collapsed{width:56px;padding:12px 9px;overflow:hidden}#controls.collapsed .control-content{display:none}#controls.collapsed .collapse-label{writing-mode:vertical-rl}
+  .control-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:14px}.control-head strong{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  button{font:inherit;color:inherit}.icon-button{border:1px solid var(--line);background:#fff;border-radius:7px;min-width:30px;min-height:30px;cursor:pointer}.icon-button:hover,.zoom button:hover{background:#edf3f7;border-color:#9db2be}
+  #controls h2,#info-panel h2{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:16px 0 8px}label.opt{display:flex;align-items:center;gap:8px;min-height:27px;padding:3px 0;cursor:pointer;line-height:1.35}label.opt .n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.sym{width:16px;height:16px;flex:none}
+  input[type=search]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;font-size:12px;outline:none}input[type=search]:focus,button:focus-visible{outline:3px solid #7fa7c2;outline-offset:2px}
+  .sub{color:var(--muted);font-size:10.5px;line-height:1.4;margin:10px 0 5px}.shown{margin-top:12px;padding:9px 10px;background:#f1f5f7;border:1px solid #e2e9ee;border-radius:7px;font-size:11px;line-height:1.55;font-variant-numeric:tabular-nums}
+  #results{margin:8px 0 0;padding:0;list-style:none;max-height:220px;overflow-y:auto}#results li{margin:0}#results button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1f3;background:none;padding:6px 2px;cursor:pointer;font-size:11px;line-height:1.35}#results button:hover{background:#f1f5f7}#results small{color:var(--muted)}
+  table.audit{border-collapse:collapse;width:100%;font-size:11px}table.audit td{padding:4px 2px;border-bottom:1px solid #edf1f3;vertical-align:top;line-height:1.35}table.audit td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap;padding-left:8px}table.audit tr.group td{padding-top:9px;color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;border-bottom:0}
+  ul.notes{margin:0;padding-left:15px;color:var(--ink2);font-size:10.5px;line-height:1.45}ul.notes li{margin:5px 0}code{overflow-wrap:anywhere;font-size:10px}
+  .map-shell{position:relative;overflow:hidden;min-width:0;background:#e9eff1}.map-toolbar{position:absolute;z-index:2;left:14px;right:14px;top:13px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;pointer-events:none}.map-toolbar span{pointer-events:auto;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:10px;color:var(--ink2);box-shadow:0 2px 6px #21384312}.map-toolbar strong{color:var(--ink)}
+  svg#map{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none}svg#map.dragging{cursor:grabbing}svg#map.over-point{cursor:pointer}.district{fill:var(--land);stroke:var(--district);stroke-width:.8;vector-effect:non-scaling-stroke}.district:hover{fill:#eef2ea}.district.active{fill:#dfe9e2}#state path{fill:none;stroke:var(--state);stroke-width:1.5;stroke-dasharray:6 3;vector-effect:non-scaling-stroke;pointer-events:none}
+  canvas#pts{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+  #tiles{position:absolute;inset:0;z-index:0;isolation:isolate;overflow:hidden;pointer-events:none;background:#e9eff1}#tiles .tz{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}#tiles img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;opacity:0;transition:opacity .18s ease}#tiles img.ok{opacity:1}#tiles img.failed{display:none}
+  canvas#bounds{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+  .attribution{position:absolute;z-index:3;right:0;bottom:0;padding:3px 7px;background:rgba(255,255,255,.88);border-top-left-radius:6px;font-size:10px;color:#333}.attribution a{color:#245a80}
+  #basemap-note{position:absolute;z-index:3;right:12px;bottom:28px;max-width:290px;padding:7px 10px;background:var(--warn);border:1px solid var(--warn-line);border-radius:7px;font-size:10.5px;line-height:1.4;color:#5b4512}#basemap-note[hidden]{display:none}
+  .zoom{position:absolute;z-index:3;left:14px;bottom:14px;display:flex;gap:5px}.zoom button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:7px;font-size:16px;cursor:pointer;box-shadow:0 2px 5px #243b4514}.zoom button.wide{font-size:10px;padding:0 9px;width:auto}
+  #tip{position:absolute;z-index:5;width:min(280px,calc(100% - 28px));pointer-events:none;background:#fff;border:1px solid #cbd6de;border-radius:9px;box-shadow:0 8px 24px #18303b24;padding:11px 12px;font-size:11px;display:none}#tip .tip-top{display:flex;align-items:center;gap:6px;margin-bottom:5px}#tip .tip-title{font-weight:700;font-size:12px;line-height:1.3}#tip .tip-grid{display:grid;grid-template-columns:72px 1fr;gap:3px 7px;color:var(--ink2)}#tip .tip-key{color:var(--muted)}
+  #info-panel{overflow-y:auto;padding:17px 18px;font-size:12px}#info-panel .panel-title{font-size:14px;margin:0 0 3px}#info-panel .panel-intro{color:var(--muted);font-size:11px;line-height:1.5;margin:0 0 14px}#details{min-height:40px}#details[hidden]{display:none}#details .close{float:right;border:1px solid var(--line);background:#fff;border-radius:6px;width:29px;height:29px;font-size:19px;line-height:1;cursor:pointer;color:var(--muted)}
+  .badge{display:inline-block;font-size:10px;font-weight:700;padding:4px 8px;border-radius:5px;color:#fff;letter-spacing:.02em}.badge.BEE{background:var(--bee)}.badge.District,.badge.Group{background:#52666d}#details h3{margin:10px 38px 2px 0;font-size:16px;line-height:1.3}#details h4{margin:16px 0 7px;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+  dl{display:grid;grid-template-columns:112px 1fr;gap:6px 9px;margin:0;line-height:1.4}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}.missing{color:var(--muted);font-style:italic}.caveat{color:var(--ink2);font-size:10.5px;line-height:1.5;margin:7px 0}.flag{background:var(--warn);border-left:3px solid var(--warn-line);padding:8px 9px;margin:9px 0;font-size:10.5px;line-height:1.45}button.link{border:0;background:none;padding:0;color:#245a80;text-decoration:underline;cursor:pointer;font:inherit}
+  details.row{border:1px solid var(--line);border-radius:7px;margin:8px 0;padding:0 10px}details.row>summary{cursor:pointer;padding:8px 0;font-size:11px;line-height:1.4}details.row[open]>summary{border-bottom:1px solid #edf1f3;margin-bottom:8px}details.row dl{padding-bottom:10px}
+  .empty-state{padding:13px 11px;border:1px dashed #bbc9d2;border-radius:8px;background:#fafcfc;color:var(--ink2);font-size:11px;line-height:1.55}.empty-state strong{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
+  ul.members{margin:0;padding-left:16px;font-size:11px;line-height:1.6}
+  @media(max-width:1120px){.app{grid-template-columns:250px minmax(300px,1fr) 290px;gap:8px;padding:8px}#controls{padding:12px}.header-note{max-width:250px}}
+  @media(max-width:820px){html,body{height:auto;min-height:100%}header{height:auto;min-height:72px;padding:10px 14px}.header-note{display:none}.app{display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(480px,62vh) auto;padding:8px}#controls{max-height:none;overflow:visible}#controls.collapsed{width:auto;height:44px;overflow:hidden}#controls.collapsed .control-head{margin:0}#controls.collapsed .collapse-label{writing-mode:initial}#info-panel{max-height:55vh}}
+  @media(max-width:520px){header h1{font-size:15px}.brandmark{width:32px;height:32px}.app{grid-template-rows:auto minmax(390px,56vh) auto}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brandmark" aria-hidden="true">⚡</div>
+  <div class="heading"><h1>Karnataka EV Charging Infrastructure</h1><p>BEE listed public charging locations · geographical inventory · Karnataka, India</p></div>
+  <div class="header-note">Every point is a coordinate printed in the Bureau of Energy Efficiency (BEE) list. A listing is not proof that a charger works; the list has no status field.</div>
+</header>
+<div class="app">
+  <aside id="controls">
+    <div class="control-head"><strong class="collapse-label">Map controls</strong><button class="icon-button" id="collapse-controls" type="button" aria-label="Collapse layer and filter panel" aria-expanded="true">‹</button></div>
+    <div class="control-content">
+    <h2>Layers</h2>
+    <label class="opt"><input type="checkbox" id="toggle-bee" checked>
+      <svg class="sym" viewBox="-8 -8 16 16"><circle r="5" fill="#2f5d7c" stroke="#fff" stroke-width="1.2"/></svg>
+      BEE listed locations <span class="n" id="n-bee"></span></label>
+    <label class="opt"><input type="checkbox" id="toggle-basemap" checked>
+      <svg class="sym" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#f2efe9" stroke="#c9c2b6"/><path d="M2 10L7 6L10 9L14 5" stroke="#e8a64f" stroke-width="1.6" fill="none"/></svg>
+      Street basemap (Stadia Maps online; built-in roads offline)</label>
+    <label class="opt"><input type="checkbox" id="toggle-districts" checked>
+      <svg class="sym" viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="10" fill="#f7f7f1" stroke="#aebbc0"/></svg>
+      Census 2011 districts <span class="n" id="n-districts"></span></label>
+    <label class="opt"><input type="checkbox" id="toggle-state" checked>
+      <svg class="sym" viewBox="0 0 16 16"><path d="M1 8H15" stroke="#34505c" stroke-width="1.6" stroke-dasharray="4 2"/></svg>
+      Karnataka boundary (OSM)</label>
+
+    <h2>Find a listing</h2>
+    <input type="search" id="search" placeholder="Operator, city, district, address or ID" aria-label="Search BEE listings" aria-controls="results">
+    <ul id="results" aria-label="Matching locations"></ul>
+    <div class="shown" id="shown" aria-live="polite"></div>
+
+    <h2>Inventory audit</h2>
+    <table class="audit" id="audit" aria-label="BEE Karnataka inventory audit"></table>
+    <p class="caveat" id="reconciliation"></p>
+
+    <h2>Legend</h2>
+    <label class="opt" style="cursor:default"><svg class="sym" viewBox="-8 -8 16 16"><circle r="4.6" fill="#2f5d7c" stroke="#fff" stroke-width="1.2"/></svg> One BEE coordinate (one or more listed rows)</label>
+    <label class="opt" style="cursor:default"><svg class="sym" viewBox="-8 -8 16 16"><circle r="7" fill="#dbe6ee" stroke="#2f5d7c" stroke-width="1.4"/></svg> Group of nearby coordinates · click to zoom</label>
+    <label class="opt" style="cursor:default"><svg class="sym" viewBox="-8 -8 16 16"><circle r="6.5" fill="none" stroke="#152e3a" stroke-width="2"/></svg> Selected location</label>
+    <p class="sub">One neutral style for every location. Colour does not mean status: BEE records none.</p>
+
+    <h2>Read before use</h2>
+    <ul class="notes">
+      <li>A BEE row is a charger entry, not a station. Several rows can share one coordinate; each coordinate is drawn once and lists all its rows.</li>
+      <li>Groups are a drawing aid only. Zoom in to reach every individual coordinate; no location is merged or removed.</li>
+      <li>Identical rows and coordinates within <span id="radius"></span> m of each other are flagged, never deleted.</li>
+      <li>Charger and connector ratings are shown as printed. The BEE list states no unit.</li>
+      <li>The BEE list has no station-name field. The address is shown as printed.</li>
+      <li>District boundaries are Census 2011 (30 districts). Vijayanagar is inside 2011 Ballari.</li>
+      <li>The map uses the Web Mercator projection of the basemap; it is for viewing, not for measurement.</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul class="notes">
+      <li>Charging locations: Bureau of Energy Efficiency (BEE), EV public charging station list (<code id="source-doc"></code>).</li>
+      <li>Basemap: Stadia Maps raster tiles, OSM Bright style (<code>tiles.stadiamaps.com</code>), loaded only for the visible area. &copy; Stadia Maps &copy; OpenMapTiles &copy; OpenStreetMap contributors (ODbL). Where those tiles cannot load (page opened from disk, a domain Stadia does not authorise, or no network) a built-in road map is drawn instead: OSM motorway, trunk and primary roads (simplified to about 150 m) with city and town names, &copy; OpenStreetMap contributors (ODbL). Background only; no OSM charging points are plotted.</li>
+      <li>State boundary: &copy; OpenStreetMap contributors, ODbL.</li>
+      <li>District boundaries: DataMeet, Census 2011 districts (licence not verified; internal use).</li>
+      <li id="build-inputs"></li>
+    </ul>
+    </div>
+  </aside>
+  <main class="map-shell">
+    <div id="tiles" aria-hidden="true"></div>
+    <svg id="map" role="img" aria-label="Map of Karnataka with BEE listed charging locations"></svg>
+    <canvas id="bounds" aria-hidden="true"></canvas>
+    <canvas id="pts" aria-hidden="true"></canvas>
+    <div class="map-toolbar"><span><strong>BEE listed locations</strong> · hover for a summary · select for full details</span><span id="map-counts"></span></div>
+    <div class="attribution" id="attribution">&copy; <a href="https://stadiamaps.com/attribution/" target="_blank" rel="noopener">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+    <div id="basemap-note" role="status" hidden>Basemap tiles could not load. BEE locations and boundaries are unaffected.</div>
+    <div class="zoom">
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="zoom-reset" class="wide" aria-label="Fit Karnataka">Fit</button>
+    </div>
+    <section id="tip" aria-hidden="true"></section>
+  </main>
+  <aside id="info-panel" aria-label="Selected location information"><h2>Location information</h2><p class="panel-title">Explore BEE listings</p><p class="panel-intro">Hover over a point for a summary. Select a point to pin every BEE row listed at that coordinate here. Select a group to zoom into it.</p><div class="empty-state"><strong>Geographical inventory only</strong>Points show where chargers are listed by BEE. They do not show whether a charger works, and no status is inferred.</div><section id="details" hidden aria-live="polite"></section></aside>
+</div>
+<pre id="selftest-result" hidden></pre>
+<pre id="basemap-status" hidden></pre>
+<!-- Optional local key configuration (gitignored); format in src/maps/basemap_config.example.js -->
+<script src="basemap_config.js"></script>
+<script type="application/json" id="map-data">__MAP_DATA_JSON__</script>
+<script>
+(function () {
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('map-data').textContent);
+  const $ = (id) => document.getElementById(id);
+  const svg = $('map'), tip = $('tip'), details = $('details'), canvas = $('pts'), ctx = canvas.getContext('2d');
+  const F = {}; DATA.meta.row_fields.forEach((k, i) => { F[k] = i; });
+  const LOCS = DATA.locations, ROWS = DATA.rows, A = DATA.meta.audit;
+  const fmt = (n) => Number(n).toLocaleString('en-IN');
+
+  // ---------------------------------------------------------------- projection (Web Mercator, as the basemap tiles)
+  let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+  const grow = (lon, lat) => { minLon = Math.min(minLon, lon); maxLon = Math.max(maxLon, lon); minLat = Math.min(minLat, lat); maxLat = Math.max(maxLat, lat); };
+  for (const d of DATA.districts) for (const r of d.rings) for (let i = 0; i < r.length; i += 2) grow(r[i], r[i + 1]);
+  for (const r of DATA.state_boundary) for (let i = 0; i < r.length; i += 2) grow(r[i], r[i + 1]);
+  for (const l of LOCS) grow(l.lon, l.lat);   // fit covers Karnataka and every plotted record
+  // World units = zoom-0 tile pixels x K (K = 140.625 makes one unit about 0.01 degree of longitude).
+  const K = 140.625;
+  const mx = (lon) => (lon + 180) / 360 * 256;
+  const my = (lat) => { const t = Math.sin(lat * Math.PI / 180); return (0.5 - Math.log((1 + t) / (1 - t)) / (4 * Math.PI)) * 256; };
+  const OX = mx(minLon), OY = my(maxLat);
+  const px = (lon) => (mx(lon) - OX) * K;
+  const py = (lat) => (my(lat) - OY) * K;
+  const W0 = px(maxLon), H0 = py(minLat);
+
+  // ---------------------------------------------------------------- boundary overlays (canvas)
+  // Projected once into Path2D objects. Each frame only transforms and strokes the visible ones,
+  // instead of the browser re-rasterising ~46,000 SVG vertices on every pan and zoom step.
+  const bcanvas = $('bounds'), bctx = bcanvas.getContext('2d');
+  const projectRing = (r) => { const out = new Float64Array(r.length); for (let i = 0; i < r.length; i += 2) { out[i] = px(r[i]); out[i + 1] = py(r[i + 1]); } return out; };
+  const bboxOf = (pr, b) => { b = b || [Infinity, Infinity, -Infinity, -Infinity]; for (let i = 0; i < pr.length; i += 2) { const x = pr[i], y = pr[i + 1]; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; } return b; };
+  const districtByCode = new Map(), DISTRICTS = [];
+  for (const d of DATA.districts) {
+    const rings = d.rings.map(projectRing), path = new Path2D(), bbox = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const r of rings) { path.moveTo(r[0], r[1]); for (let i = 2; i < r.length; i += 2) path.lineTo(r[i], r[i + 1]); path.closePath(); bboxOf(r, bbox); }
+    DISTRICTS.push({ d, rings, path, bbox }); districtByCode.set(d.code, d);
+  }
+  // The state outline is cut into short runs so only the part on screen is stroked at street level.
+  const STATE_RUNS = [];
+  for (const r of DATA.state_boundary) {
+    const pr = projectRing(r), n = pr.length / 2;
+    for (let i = 0; i < n - 1; i += 256) {
+      const end = Math.min(n, i + 257), seg = pr.subarray(i * 2, end * 2), path = new Path2D(), bbox = bboxOf(seg);
+      path.moveTo(seg[0], seg[1]); for (let j = 2; j < seg.length; j += 2) path.lineTo(seg[j], seg[j + 1]);
+      if (end === n) { path.lineTo(pr[0], pr[1]); bboxOf(pr.subarray(0, 2), bbox); }
+      STATE_RUNS.push({ path, bbox });
+    }
+  }
+  // Built-in road map (OSM major roads, cities, towns): stands in for the street tiles when they cannot load.
+  // Lines are grouped in half-degree cells so each frame strokes only the cells on screen.
+  const OB = DATA.offline_basemap, ROAD_CELLS = {};
+  for (const cls of ['primary', 'major']) {
+    const cells = new Map();
+    for (const line of OB.roads[cls]) {
+      const pr = projectRing(line), key = Math.floor(line[0] * 2) + ',' + Math.floor(line[1] * 2);
+      let c = cells.get(key);
+      if (!c) { c = { path: new Path2D(), bbox: [Infinity, Infinity, -Infinity, -Infinity] }; cells.set(key, c); }
+      c.path.moveTo(pr[0], pr[1]); for (let i = 2; i < pr.length; i += 2) c.path.lineTo(pr[i], pr[i + 1]); bboxOf(pr, c.bbox);
+    }
+    ROAD_CELLS[cls] = [...cells.values()];
+  }
+  const PLACES = OB.places.map(([name, lon, lat, type]) => ({ name, type, x: px(lon), y: py(lat) }));
+  const LABEL_FONT = getComputedStyle(document.body).fontFamily;
+  let offlineMap = false;
+  const layers = { districts: true, state: true };
+  let hoverCode = null, activeCode = null, noBasemap = false;
+  function districtAt(wx, wy) {
+    for (const g of DISTRICTS) {
+      const b = g.bbox; if (wx < b[0] || wx > b[2] || wy < b[1] || wy > b[3]) continue;
+      let inside = false;
+      for (const r of g.rings) for (let i = 0, n = r.length, j = n - 2; i < n; j = i, i += 2) {
+        const xi = r[i], yi = r[i + 1], xj = r[j], yj = r[j + 1];
+        if ((yi > wy) !== (yj > wy) && wx < (xj - xi) * (wy - yi) / (yj - yi) + xi) inside = !inside;
+      }
+      if (inside) return g.d;
+    }
+    return null;
+  }
+
+  const index = new Map();
+  for (const l of LOCS) {
+    l.x = px(l.lon); l.y = py(l.lat);
+    l.nrows = l.rows.length;
+    l.operators = [...new Set(l.rows.map((i) => ROWS[i][F.cpo_name]).filter(Boolean))];
+    l.cities = [...new Set(l.rows.map((i) => ROWS[i][F.city_village]).filter(Boolean))];
+    index.set(l.id, l);
+  }
+  let hayReady = false;   // search text is built on first search, not at load
+  function buildHay() {
+    for (const l of LOCS) l.hay = [l.id, l.s19_site_id, l.district_2011_name, l.district_lgd_name, ...l.rows.flatMap((i) => [ROWS[i][F.source_row_id], ROWS[i][F.cpo_name], ROWS[i][F.city_village], ROWS[i][F.district], ROWS[i][F.location]])].filter(Boolean).join(' ').toLowerCase();
+    hayReady = true;
+  }
+
+  // ---------------------------------------------------------------- view and motion
+  const view = { s: 1, tx: 0, ty: 0, fit: 1, w: 0, h: 0 };
+  // Scale = screen px per world unit. Absolute thresholds, so window resizes cannot change what 'individual points' means.
+  const R = 4.6, CELL = 38, UNCLUSTER_SCALE = 70 /* ~16 m per px; tile zoom ~13 */, MAX_SCALE = Math.pow(2, 18.5) / K /* street level; tile zoom ~18.5 */;
+  const REDUCED_MOTION = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ZOOM_TAU = 85, INERTIA_TAU = 325;   // ms time constants for eased zoom and drag momentum
+  let selected = null, drawn = [], frame = 0, lastT = 0, target = null, inertia = null, instant = false, DPR = 1;
+  let drag = null, dragMoved = false, RECT = null, lastCounts = '';
+  const state = { bee: true, q: '', basemap: true };
+  let visible = LOCS.slice(), visibleRows = LOCS.reduce((n, l) => n + l.nrows, 0), visVersion = 0;
+  const maxScale = () => Math.max(MAX_SCALE, view.fit);
+  const clampS = (s) => Math.min(maxScale(), Math.max(view.fit * 0.7, s));
+  // Tiles treat the view as moving until it has been still for SETTLE_MS, so a burst of wheel steps or a
+  // pause mid-drag never fetches the in-between zoom levels.
+  const SETTLE_MS = 180;
+  let lastMotion = 0, settleTimer = 0;
+  const moving = () => !!(target || inertia || (drag && dragMoved)) || (!instant && performance.now() - lastMotion < SETTLE_MS);
+  function noteMotion() {
+    lastMotion = performance.now();
+    clearTimeout(settleTimer); settleTimer = setTimeout(apply, SETTLE_MS + 20);   // one frame once still, to load the right level
+  }
+  const rect = () => RECT || (RECT = svg.getBoundingClientRect());
+
+  function sizeCanvas() {
+    DPR = window.devicePixelRatio || 1; view.w = svg.clientWidth; view.h = svg.clientHeight; RECT = null;
+    for (const c of [canvas, bcanvas]) { c.width = Math.round(view.w * DPR); c.height = Math.round(view.h * DPR); }
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function apply() { if (!frame) frame = requestAnimationFrame(tick); }
+  function tick(now) {
+    frame = 0;
+    const dt = lastT ? Math.min(64, now - lastT) : 16; lastT = now;
+    let more = false;
+    if (target) more = stepTarget(dt) || more;
+    if (inertia) more = stepInertia(dt) || more;
+    if (more || (drag && dragMoved)) noteMotion();
+    draw();
+    if (more) apply(); else { lastT = 0; if (settleTiles) { settleTiles = false; apply(); } }
+  }
+  // Eased zoom/pan: the world point (wx, wy) glides to screen anchor (ax, ay) while the scale glides to s.
+  function stepTarget(dt) {
+    const k = 1 - Math.exp(-dt / ZOOM_TAU), t = target;
+    const ls = Math.log(view.s), lt = Math.log(t.s), ns = Math.exp(ls + (lt - ls) * k);
+    const cwx = (t.ax - view.tx) / view.s, cwy = (t.ay - view.ty) / view.s;
+    const nwx = cwx + (t.wx - cwx) * k, nwy = cwy + (t.wy - cwy) * k;
+    if (Math.abs(lt - Math.log(ns)) < 2e-3 && Math.hypot((nwx - t.wx) * ns, (nwy - t.wy) * ns) < 0.5) {
+      view.s = t.s; view.tx = t.ax - t.wx * t.s; view.ty = t.ay - t.wy * t.s; target = null; settleTiles = true; return false;
+    }
+    view.s = ns; view.tx = t.ax - nwx * ns; view.ty = t.ay - nwy * ns; return true;
+  }
+  function stepInertia(dt) {
+    view.tx += inertia.vx * dt; view.ty += inertia.vy * dt;
+    const decay = Math.exp(-dt / INERTIA_TAU); inertia.vx *= decay; inertia.vy *= decay;
+    if (Math.hypot(inertia.vx, inertia.vy) < 0.02) { inertia = null; settleTiles = true; return false; }
+    return true;
+  }
+  let settleTiles = false;
+  function animateTo(s, ax, ay, wx, wy) {
+    s = clampS(s); inertia = null;
+    if (instant || REDUCED_MOTION) { target = null; view.s = s; view.tx = ax - wx * s; view.ty = ay - wy * s; settleTiles = true; return apply(); }
+    target = { s, ax, ay, wx, wy }; apply();
+  }
+  // Where the view will end up, so repeated wheel steps and button presses compound smoothly.
+  const finalView = () => target ? { s: target.s, tx: target.ax - target.wx * target.s, ty: target.ay - target.wy * target.s } : view;
+  function zoomAt(cx, cy, f) { noteMotion(); const v = finalView(); animateTo(v.s * f, cx, cy, (cx - v.tx) / v.s, (cy - v.ty) / v.s); }
+  function centerOn(x, y, minScale) { const v = finalView(); animateTo(minScale && v.s < minScale ? minScale : v.s, view.w / 2, view.h / 2, x, y); }
+  function zoomToMembers(members) {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const l of members) { x0 = Math.min(x0, l.x); x1 = Math.max(x1, l.x); y0 = Math.min(y0, l.y); y1 = Math.max(y1, l.y); }
+    const v = finalView();
+    const s = Math.max(v.s * 2.5, Math.min(view.w / Math.max(x1 - x0, 1e-9), view.h / Math.max(y1 - y0, 1e-9)) * 0.6);
+    animateTo(s, view.w / 2, view.h / 2, (x0 + x1) / 2, (y0 + y1) / 2);
+  }
+  function fit(animated) {
+    view.fit = Math.min(view.w / W0, view.h / H0) * 0.92;
+    const was = instant; if (animated !== true) instant = true;
+    animateTo(view.fit, view.w / 2, view.h / 2, W0 / 2, H0 / 2);
+    instant = was;
+  }
+  function resized() {
+    const ow = view.w, oh = view.h; sizeCanvas();
+    if (!ow || !oh) return fit();
+    const dx = (view.w - ow) / 2, dy = (view.h - oh) / 2;
+    view.tx += dx; view.ty += dy; if (target) { target.ax += dx; target.ay += dy; }
+    view.fit = Math.min(view.w / W0, view.h / H0) * 0.92; apply();
+  }
+
+  // ---------------------------------------------------------------- basemap tiles (Stadia Maps, OSM Bright)
+  // No key is needed from localhost/127.0.0.1; deployed sites use Stadia domain authentication. An optional
+  // key for other cases is read at runtime from basemap_config.js (gitignored), never written into this file.
+  // Tiles of one zoom level sit in one container that moves with a single transform per frame. While the
+  // view is moving, the current level is scaled instead of fetching every intermediate zoom level; once it
+  // settles, the right level loads (plus a one-tile prefetch ring) and replaces the old one when complete.
+  const BASEMAP_KEY = (window.EVINFRA_BASEMAP_CONFIG && window.EVINFRA_BASEMAP_CONFIG.stadiaApiKey) || '';
+  const TILE_URL = 'https://tiles.stadiamaps.com/tiles/osm_bright/{z}/{x}/{y}.png', TILE_MAX_Z = 20;
+  const tileSrc = (z, x, y) => TILE_URL.replace('{z}', z).replace('{x}', x).replace('{y}', y) + (BASEMAP_KEY ? '?api_key=' + encodeURIComponent(BASEMAP_KEY) : '');
+  const tileLayer = $('tiles'), levels = new Map(), shell = document.querySelector('.map-shell');
+  const tileStats = { requested: 0, loaded: 0, failed: 0, auth_failed: 0, zoom: null, skipped: '' };
+  const STADIA_CREDIT = [...$('attribution').childNodes];
+  const OSM_LINK = Object.assign(document.createElement('a'), { href: 'https://www.openstreetmap.org/copyright', target: '_blank', rel: 'noopener', textContent: 'OpenStreetMap' });
+  const OFFLINE_WHY = { file_without_key: 'are not authorised for a page opened from disk', origin_without_key: 'are not authorised for a page opened from disk', stadia_rejected_domain: 'were refused by Stadia for this address or key', '': 'could not load' };
+  let creditShown = 'stadia';
+  // Stadia answers 401/403 with a 512 x 512 PNG saying "Invalid Authentication", which the browser loads as an
+  // ordinary image; real tiles requested here are 256 x 256. Anything else counts as an authentication failure.
+  // A page opened as a file, or embedded in one (origin "null"), sends no Origin/Referer, so Stadia rejects every
+  // keyless tile: skip them and draw the built-in road map. A domain Stadia rejects is skipped after its first answer.
+  if (!BASEMAP_KEY && !/^https?:/.test(self.origin)) tileStats.skipped = location.protocol === 'file:' ? 'file_without_key' : 'origin_without_key';
+  const tileZoom = (s) => Math.max(0, Math.min(TILE_MAX_Z, Math.round(Math.log2(K * s))));
+  const allTiles = () => [...levels.values()].flatMap((L) => [...L.tiles.values()]);
+  let tileZ = null, current = null;
+  function basemapStatus() {
+    const none = !!tileStats.skipped || (tileStats.failed > 0 && tileStats.loaded === 0);
+    const partial = !none && tileStats.failed >= Math.max(3, tileStats.requested * 0.25);
+    // No tiles at all: the built-in road map stands in, and the credit line says why. Some tiles missing: a note.
+    $('basemap-note').hidden = !(state.basemap && partial);
+    $('basemap-note').textContent = 'Some basemap tiles did not load' + (tileStats.auth_failed ? ': Stadia Maps rejected the authentication for this address.' : ': offline or rate-limited.') + ' BEE locations and boundaries are unaffected.';
+    const offline = state.basemap && none, credit = offline ? 'offline:' + tileStats.skipped : 'stadia';
+    if (credit !== creditShown) {
+      creditShown = credit;
+      if (offline) $('attribution').replaceChildren('\u00a9 ', OSM_LINK, ' contributors \u00b7 built-in road map (Stadia street tiles ' + OFFLINE_WHY[tileStats.skipped] + ')');
+      else $('attribution').replaceChildren(...STADIA_CREDIT);
+    }
+    const nb = !state.basemap || none;
+    shell.classList.toggle('no-basemap', nb);
+    if (nb !== noBasemap || offline !== offlineMap) { noBasemap = nb; offlineMap = offline; apply(); }
+    $('basemap-status').textContent = JSON.stringify(tileStats);
+  }
+  function tileLevel(z, x, y) {
+    let L = levels.get(z);
+    if (!L) { const el = document.createElement('div'); el.className = 'tz'; tileLayer.appendChild(el); L = { z, el, ox: x, oy: y, tiles: new Map() }; levels.set(z, L); }
+    return L;
+  }
+  function updateTiles() {
+    tileLayer.style.display = state.basemap ? '' : 'none';
+    if (!state.basemap || tileStats.skipped) return basemapStatus();
+    const inMotion = moving(), z = inMotion && tileZ !== null ? tileZ : tileZoom(view.s), n = Math.pow(2, z);
+    const toTile = (sx, sy) => [((sx - view.tx) / view.s / K + OX) * n / 256, ((sy - view.ty) / view.s / K + OY) * n / 256];
+    const [x0, y0] = toTile(0, 0), [x1, y1] = toTile(view.w, view.h), pad = inMotion ? 0 : 1;
+    const tx0 = Math.max(0, Math.floor(x0) - pad), tx1 = Math.min(n - 1, Math.floor(x1) + pad);
+    const ty0 = Math.max(0, Math.floor(y0) - pad), ty1 = Math.min(n - 1, Math.floor(y1) + pad);
+    tileZ = z; tileStats.zoom = z;
+    const L = tileLevel(z, tx0, ty0), want = new Set();
+    if (!(inMotion && (tx1 - tx0 + 1) * (ty1 - ty0 + 1) > 48)) {
+      for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) {
+        const key = tx + '/' + ty; want.add(key);
+        if (L.tiles.has(key)) continue;
+        const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
+        img.style.left = (tx - L.ox) * 256 + 'px'; img.style.top = (ty - L.oy) * 256 + 'px';
+        img.onload = () => {
+          if (img.naturalWidth !== 256 || img.naturalHeight !== 256) {
+            tileStats.failed++; tileStats.auth_failed++; img.classList.add('failed');
+            if (!tileStats.skipped) {   // Stadia refused this domain: stop asking and use the built-in road map
+              tileStats.skipped = 'stadia_rejected_domain';
+              for (const M of levels.values()) M.el.remove();
+              levels.clear(); current = null;
+            }
+          }
+          else { tileStats.loaded++; img.classList.add('ok'); }
+          basemapStatus(); dropStale();
+        };
+        img.onerror = () => { tileStats.failed++; img.classList.add('failed'); basemapStatus(); dropStale(); };
+        img.dataset.z = z; img.dataset.x = tx; img.dataset.y = ty;
+        img.referrerPolicy = 'strict-origin-when-cross-origin';   // Stadia domain auth reads Origin/Referer
+        img.src = tileSrc(z, tx, ty);
+        tileStats.requested++; L.tiles.set(key, img); L.el.appendChild(img);
+      }
+    }
+    if (!inMotion) for (const [key, img] of L.tiles) {   // forget tiles well outside the view
+      const i = key.indexOf('/'), x = +key.slice(0, i), y = +key.slice(i + 1);
+      if (x < tx0 - 2 || x > tx1 + 2 || y < ty0 - 2 || y > ty1 + 2) { img.remove(); L.tiles.delete(key); }
+    }
+    for (const M of levels.values()) {
+      const mn = Math.pow(2, M.z), u = K * view.s / mn;
+      M.el.style.transform = 'translate(' + (M.ox * 256 * u - OX * K * view.s + view.tx) + 'px,' + (M.oy * 256 * u - OY * K * view.s + view.ty) + 'px) scale(' + u + ')';
+      M.el.style.zIndex = M.z === z ? 2 : 1;   // older levels stay underneath until the new one has loaded
+    }
+    current = { L, want };
+    dropStale();
+  }
+  function dropStale() {
+    if (!current || moving()) return;
+    for (const key of current.want) { const img = current.L.tiles.get(key); if (img && !img.complete) return; }
+    for (const [z, M] of levels) if (z !== current.L.z) { M.el.remove(); levels.delete(z); }
+  }
+
+  // ---------------------------------------------------------------- drawing
+  function drawBounds() {
+    bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.clearRect(0, 0, bcanvas.width, bcanvas.height);
+    if (!layers.districts && !layers.state && !offlineMap) return;
+    const s = view.s;
+    bctx.setTransform(s * DPR, 0, 0, s * DPR, view.tx * DPR, view.ty * DPR);
+    const x0 = -view.tx / s, y0 = -view.ty / s, x1 = (view.w - view.tx) / s, y1 = (view.h - view.ty) / s;
+    const onScreen = (b) => !(b[2] < x0 || b[0] > x1 || b[3] < y0 || b[1] > y1);
+    if (layers.districts) {
+      for (const g of DISTRICTS) {
+        if (!onScreen(g.bbox)) continue;
+        const code = g.d.code;
+        const fill = code === activeCode ? (noBasemap ? '#dfe9e2' : 'rgba(47,93,124,.13)')
+          : code === hoverCode ? (noBasemap ? '#eef2ea' : 'rgba(47,93,124,.07)') : noBasemap ? '#f7f7f1' : null;
+        if (fill) { bctx.fillStyle = fill; bctx.fill(g.path, 'evenodd'); }
+      }
+    }
+    if (offlineMap) {   // primary roads appear once zoomed in, so the whole-state view stays readable
+      bctx.lineCap = 'round'; bctx.lineJoin = 'round';
+      for (const [cls, w, colour] of [['primary', 1.1, '#e3c890'], ['major', 1.7, '#d39a4f']]) {
+        if (cls === 'primary' && s < view.fit * 1.4) continue;
+        bctx.lineWidth = w / s; bctx.strokeStyle = colour;
+        for (const c of ROAD_CELLS[cls]) if (onScreen(c.bbox)) bctx.stroke(c.path);
+      }
+    }
+    if (layers.districts) {
+      bctx.lineWidth = (noBasemap ? 0.8 : 1) / s; bctx.strokeStyle = noBasemap ? '#aebbc0' : 'rgba(92,116,128,.75)';
+      for (const g of DISTRICTS) if (onScreen(g.bbox)) bctx.stroke(g.path);
+    }
+    if (layers.state) {
+      bctx.lineWidth = 1.5 / s; bctx.strokeStyle = '#34505c'; bctx.setLineDash([6 / s, 3 / s]);
+      for (const r of STATE_RUNS) if (onScreen(r.bbox)) bctx.stroke(r.path);
+      bctx.setLineDash([]);
+    }
+    if (offlineMap) {   // city names always; town names once zoomed in
+      bctx.setTransform(DPR, 0, 0, DPR, 0, 0); bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+      bctx.lineWidth = 3; bctx.strokeStyle = 'rgba(255,255,255,.92)';
+      const towns = s >= view.fit * 2;
+      for (const pl of PLACES) {
+        if (pl.type === 'town' && !towns) continue;
+        const sx = pl.x * s + view.tx, sy = pl.y * s + view.ty;
+        if (sx < -60 || sy < -20 || sx > view.w + 60 || sy > view.h + 20) continue;
+        bctx.font = (pl.type === 'city' ? '650 12px ' : '500 10.5px ') + LABEL_FONT;
+        bctx.fillStyle = pl.type === 'city' ? '#3f4b52' : '#66737a';
+        bctx.strokeText(pl.name, sx, sy); bctx.fillText(pl.name, sx, sy);
+      }
+    }
+  }
+  // Group locations into world-anchored cells so groups stay stable while panning; cells are reused
+  // for every frame at the same zoom, so panning only re-projects them.
+  let cellCache = { key: '', cells: [] };
+  function computeItems(cull) {
+    const items = [], w = view.w, h = view.h, m = 30, s = view.s, tx = view.tx, ty = view.ty;
+    if (!state.bee) return items;
+    if (s >= UNCLUSTER_SCALE) {
+      for (const l of visible) {
+        const sx = l.x * s + tx, sy = l.y * s + ty;
+        if (cull && (sx < -m || sy < -m || sx > w + m || sy > h + m)) continue;
+        items.push({ kind: 'point', sx, sy, r: R, members: [l] });
+      }
+      return items;
+    }
+    const key = s + '|' + visVersion;
+    if (cellCache.key !== key) {
+      const cw = CELL / s, map = new Map();
+      for (const l of visible) {
+        const k = Math.floor(l.x / cw) * 65536 + Math.floor(l.y / cw);
+        let c = map.get(k); if (!c) { c = { members: [], wx: 0, wy: 0, r: R }; map.set(k, c); }
+        c.members.push(l); c.wx += l.x; c.wy += l.y;
+      }
+      const cells = [...map.values()];
+      for (const c of cells) { const n = c.members.length; c.wx /= n; c.wy /= n; if (n > 1) c.r = Math.min(24, 9 + 3.2 * Math.log10(n) * 1.6); }
+      cellCache = { key, cells };
+    }
+    for (const c of cellCache.cells) {
+      const sx = c.wx * s + tx, sy = c.wy * s + ty;
+      if (cull && (sx < -m || sy < -m || sx > w + m || sy > h + m)) continue;
+      items.push({ kind: c.members.length === 1 ? 'point' : 'group', sx, sy, r: c.r, members: c.members });
+    }
+    return items;
+  }
+  function draw() {
+    updateTiles();
+    drawBounds();
+    ctx.clearRect(0, 0, view.w, view.h);
+    drawn = computeItems(true);
+    ctx.lineWidth = 1.2; ctx.fillStyle = '#2f5d7c'; ctx.strokeStyle = '#fff';
+    ctx.beginPath();
+    for (const it of drawn) if (it.kind === 'point') { ctx.moveTo(it.sx + R, it.sy); ctx.arc(it.sx, it.sy, R, 0, Math.PI * 2); }
+    ctx.fill(); ctx.stroke();
+    ctx.font = '600 10px Inter, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const it of drawn) if (it.kind === 'group') {
+      ctx.beginPath(); ctx.arc(it.sx, it.sy, it.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(219,230,238,.93)'; ctx.fill(); ctx.strokeStyle = '#2f5d7c'; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.fillStyle = '#18384f'; ctx.fillText(fmt(it.members.length), it.sx, it.sy + 0.5);
+    }
+    if (selected && state.bee) {
+      const sx = selected.x * view.s + view.tx, sy = selected.y * view.s + view.ty;
+      ctx.beginPath(); ctx.arc(sx, sy, R * 2, 0, Math.PI * 2); ctx.lineWidth = 3.5; ctx.strokeStyle = '#fff'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(sx, sy, R * 2, 0, Math.PI * 2); ctx.lineWidth = 2.2; ctx.strokeStyle = '#152e3a'; ctx.stroke();
+    }
+    const counts = (state.bee ? fmt(visible.length) : 0) + ' of ' + fmt(LOCS.length) + ' locations · ' + (state.bee ? fmt(visibleRows) : 0) + ' BEE rows';
+    if (counts !== lastCounts) { $('map-counts').textContent = counts; lastCounts = counts; }
+  }
+
+  // ---------------------------------------------------------------- pointer handling (canvas has no DOM markers)
+  function hitTest(clientX, clientY) {
+    const b = rect(), x = clientX - b.left, y = clientY - b.top;
+    let best = null, bestD = Infinity;
+    for (const it of drawn) {
+      const d = Math.hypot(it.sx - x, it.sy - y);
+      if (d <= it.r + 3 && d < bestD) { best = it; bestD = d; }
+    }
+    if (!best) return null;
+    if (best.kind === 'point') {   // gather every point under the cursor (overlapping coordinates)
+      const all = drawn.filter((it) => it.kind === 'point' && Math.hypot(it.sx - x, it.sy - y) <= it.r + 1);
+      if (all.length > 1) return { kind: 'stack', sx: best.sx, sy: best.sy, members: all.flatMap((it) => it.members) };
+    }
+    return best;
+  }
+  function districtUnder(clientX, clientY) {
+    if (!layers.districts) return null;
+    const b = rect(); return districtAt((clientX - b.left - view.tx) / view.s, (clientY - b.top - view.ty) / view.s);
+  }
+  function setHover(code) { if (code !== hoverCode) { hoverCode = code; apply(); } }
+  svg.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const b = rect(), dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? view.h : 1);
+    zoomAt(e.clientX - b.left, e.clientY - b.top, Math.exp(-dy * 0.0015));
+  }, { passive: false });
+  svg.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    target = null; inertia = null; RECT = null;
+    drag = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty, samples: [[performance.now(), e.clientX, e.clientY]] }; dragMoved = false;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragMoved && Math.hypot(dx, dy) > 4) { dragMoved = true; svg.classList.add('dragging'); hideTip(); setHover(null); }
+    if (dragMoved) {
+      view.tx = drag.tx + dx; view.ty = drag.ty + dy;
+      const t = performance.now(); drag.samples.push([t, e.clientX, e.clientY]);
+      while (drag.samples.length > 2 && t - drag.samples[0][0] > 100) drag.samples.shift();
+      apply();
+    }
+  });
+  window.addEventListener('pointerup', () => {
+    if (drag && dragMoved && !REDUCED_MOTION) {   // carry the drag's momentum
+      const sm = drag.samples, a = sm[0], b = sm[sm.length - 1], dt = b[0] - a[0];
+      if (dt > 0 && performance.now() - b[0] < 80) {
+        const vx = (b[1] - a[1]) / dt, vy = (b[2] - a[2]) / dt;
+        if (Math.hypot(vx, vy) > 0.2) inertia = { vx, vy };
+      }
+    }
+    if (drag && dragMoved) settleTiles = true;
+    drag = null; svg.classList.remove('dragging'); setTimeout(() => { dragMoved = false; }, 0); apply();
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (drag && dragMoved) return;
+    const hit = hitTest(e.clientX, e.clientY);
+    svg.classList.toggle('over-point', !!hit);
+    if (hit) { setHover(null); return showPreview(hit, e.clientX, e.clientY); }
+    const d = districtUnder(e.clientX, e.clientY);
+    setHover(d ? d.code : null);
+    if (d) showPlainTip(e, d.name_2011 + (d.lgd_name && d.lgd_name !== d.name_2011 ? ' (now ' + d.lgd_name + ')' : ''));
+    else hideTip();
+  });
+  svg.addEventListener('pointerleave', () => { setHover(null); hideTip(); });
+  svg.addEventListener('click', (e) => {
+    if (dragMoved) return;
+    const hit = hitTest(e.clientX, e.clientY);
+    if (hit) return activate(hit);
+    const d = districtUnder(e.clientX, e.clientY);
+    if (d) showDistrict(d); else closeDetails();
+  });
+  function activate(hit) {
+    hideTip();
+    if (hit.kind === 'point') return select(hit.members[0]);
+    if (hit.kind === 'group' && finalView().s < maxScale() * 0.999) return zoomToMembers(hit.members);
+    showGroup(hit.members);   // overlapping points, or a group that cannot be split further
+  }
+  $('zoom-in').onclick = () => zoomAt(view.w / 2, view.h / 2, 1.8);
+  $('zoom-out').onclick = () => zoomAt(view.w / 2, view.h / 2, 1 / 1.8);
+  $('zoom-reset').onclick = () => fit(true);
+  if (window.ResizeObserver) new ResizeObserver(resized).observe(svg); else window.addEventListener('resize', resized);
+  window.addEventListener('scroll', () => { RECT = null; }, true);
+  window.addEventListener('resize', () => { RECT = null; });
+
+  // ---------------------------------------------------------------- hover card
+  function placeTip(clientX, clientY) {
+    tip.setAttribute('aria-hidden', 'false'); tip.style.display = 'block';
+    const shell = document.querySelector('.map-shell').getBoundingClientRect();
+    const left = clientX - shell.left, topY = clientY - shell.top, w = tip.offsetWidth, h = tip.offsetHeight, gap = 16;
+    let x = left + gap; if (x + w > shell.width - 8) x = left - w - gap; x = Math.max(8, Math.min(x, shell.width - w - 8));
+    let y = topY + gap; if (y + h > shell.height - 8) y = topY - h - gap; y = Math.max(8, Math.min(y, shell.height - h - 8));
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function showPlainTip(e, text) { tip.replaceChildren(document.createTextNode(text)); placeTip(e.clientX, e.clientY); }
+  function showPreview(hit, clientX, clientY) {
+    tip.replaceChildren();
+    const top = node('div', null, 'tip-top'), grid = node('div', null, 'tip-grid');
+    const add = (k, v) => grid.append(node('span', k, 'tip-key'), node('span', v));
+    if (hit.kind === 'point') {
+      const l = hit.members[0];
+      top.append(node('span', 'BEE', 'badge BEE'), node('div', l.id, 'tip-title'));
+      add('Operator', l.operators.length ? l.operators.slice(0, 3).join(', ') + (l.operators.length > 3 ? ' +' + (l.operators.length - 3) : '') : 'Not available');
+      add('City', l.cities.length ? l.cities.slice(0, 2).join(', ') : 'Not available');
+      add('District', districtText(l) || 'Not available');
+      add('BEE rows', String(l.nrows));
+    } else {
+      let rows = 0; for (const l of hit.members) rows += l.nrows;
+      top.append(node('span', 'Group', 'badge Group'), node('div', fmt(hit.members.length) + ' locations', 'tip-title'));
+      add('BEE rows', fmt(rows));
+      add('Action', hit.kind === 'group' && view.s < maxScale() * 0.999 ? 'Select to zoom in' : 'Select to list them');
+    }
+    tip.append(top, grid); placeTip(clientX, clientY);
+  }
+  function hideTip() { tip.style.display = 'none'; tip.setAttribute('aria-hidden', 'true'); }
+
+  // ---------------------------------------------------------------- search and layers
+  function applyFilters() {
+    if (state.q && !hayReady) buildHay();
+    visible = state.q ? LOCS.filter((l) => l.hay.includes(state.q)) : LOCS.slice();
+    let rows = 0; for (const l of visible) rows += l.nrows;
+    visibleRows = rows; visVersion++;
+    $('shown').textContent = state.bee
+      ? 'Showing ' + fmt(visible.length) + ' of ' + fmt(LOCS.length) + ' locations (' + fmt(rows) + ' of ' + fmt(A.coordinate_valid_rows_plotted) + ' BEE rows)'
+      : 'BEE layer hidden';
+    const list = $('results'); list.replaceChildren();
+    if (state.q) {
+      for (const l of visible.slice(0, 40)) {
+        const li = node('li'), b = node('button'); b.type = 'button'; b.dataset.id = l.id;
+        b.append(document.createTextNode((l.operators[0] || 'Operator not available') + ' · ' + (l.cities[0] || 'City not available')), node('br'), node('small', l.id + ' · ' + l.nrows + ' row' + (l.nrows === 1 ? '' : 's')));
+        b.onclick = () => { select(l); centerOn(l.x, l.y, UNCLUSTER_SCALE); };
+        li.appendChild(b); list.appendChild(li);
+      }
+      if (visible.length > 40) list.appendChild(node('li', '+ ' + fmt(visible.length - 40) + ' more on the map', 'sub'));
+    }
+    apply();
+  }
+  $('search').addEventListener('input', (e) => { state.q = e.target.value.trim().toLowerCase(); applyFilters(); });
+  $('toggle-bee').addEventListener('change', (e) => { state.bee = e.target.checked; applyFilters(); });
+  $('toggle-basemap').addEventListener('change', (e) => { state.basemap = e.target.checked; updateTiles(); apply(); });
+  $('toggle-districts').addEventListener('change', (e) => { layers.districts = e.target.checked; if (!layers.districts) hoverCode = null; apply(); });
+  $('toggle-state').addEventListener('change', (e) => { layers.state = e.target.checked; apply(); });
+  $('collapse-controls').addEventListener('click', () => {
+    const collapsed = $('controls').classList.toggle('collapsed');
+    $('collapse-controls').setAttribute('aria-expanded', String(!collapsed));
+    $('collapse-controls').setAttribute('aria-label', collapsed ? 'Expand layer and filter panel' : 'Collapse layer and filter panel');
+    $('collapse-controls').textContent = collapsed ? '›' : '‹';
+    setTimeout(resized, 200);
+  });
+
+  // ---------------------------------------------------------------- audit summary
+  const node = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  (function renderAudit() {
+    const t = $('audit');
+    const group = (label) => { const tr = node('tr', null, 'group'); const td = node('td', label); td.colSpan = 2; tr.appendChild(td); t.appendChild(tr); };
+    const row = (label, value, key) => { const tr = node('tr'); const v = node('td', fmt(value), 'num'); v.dataset.audit = key; tr.append(node('td', label), v); t.appendChild(tr); };
+    const X = A.rows_excluded_by_reason;
+    group('BEE rows (charger entries)');
+    row('Karnataka rows in the BEE list', A.karnataka_bee_rows, 'karnataka_bee_rows');
+    row('Coordinate-valid rows plotted', A.coordinate_valid_rows_plotted, 'coordinate_valid_rows_plotted');
+    row('Rows excluded (kept in audit file)', A.rows_excluded, 'rows_excluded');
+    row('· latitude equals longitude', X.latitude_equals_longitude, 'latitude_equals_longitude');
+    row('· outside the Karnataka boundary', A.rows_outside_karnataka_boundary, 'rows_outside_karnataka_boundary');
+    row('· missing, non-numeric or out of range', X.missing_coordinate + X.non_numeric_coordinate + X.out_of_range, 'missing_or_invalid');
+    group('Map locations (distinct coordinates)');
+    row('Plotted locations', A.plotted_map_locations, 'plotted_map_locations');
+    row('· matching S19 candidate sites', A.plotted_locations_with_s19_site_id, 'plotted_locations_with_s19_site_id');
+    row('· not in S19 (see note below)', A.plotted_locations_without_s19_site_id, 'plotted_locations_without_s19_site_id');
+    group('Duplicates (flagged, not removed)');
+    row('Groups of identical rows', A.duplicates.exact_duplicate_groups_among_plotted_rows, 'exact_duplicate_groups');
+    row('Rows in those groups', A.duplicates.rows_in_exact_duplicate_groups, 'rows_in_exact_duplicate_groups');
+    row('Locations with more than one row', A.duplicates.locations_with_more_than_one_row, 'locations_with_more_than_one_row');
+    group('Suspicious (flagged, still plotted)');
+    row('Locations with another within ' + DATA.meta.nearby_radius_m + ' m', A.suspicious.locations_with_nearby_location_within_25m, 'locations_with_nearby');
+    row('Rows whose stated district differs from the point', A.suspicious.rows_stated_district_differs_from_point, 'district_differs');
+    row('Locations inside only one Karnataka boundary', A.suspicious.locations_inside_only_one_karnataka_boundary, 'boundary_disagreement');
+    $('reconciliation').textContent = DATA.meta.reconciliation + ' A row is a charger entry, not a unique station, and nothing here indicates whether it works.';
+  })();
+
+  // ---------------------------------------------------------------- details panel
+  const FLAG_TEXT = {
+    boundary_disagreement_outside_s23: 'Inside a Census 2011 Karnataka district polygon but outside the OSM Karnataka boundary (the two boundary datasets differ here). Plotted for review.',
+    boundary_disagreement_outside_2011_districts: 'Inside the OSM Karnataka boundary but outside every Census 2011 district polygon (the two boundary datasets differ here). Plotted for review; no district assigned.',
+    shared_coordinates: 'Several BEE rows are printed with exactly these coordinates. They are listed below and not merged.',
+    exact_duplicate_rows: 'Some rows here are identical in every BEE field. They may be separate identical chargers or a repeated entry; all are kept.',
+    nearby_location_within_25m: 'Other BEE coordinates lie within 25 m and may be the same place. Not merged.',
+    stated_district_differs_from_point: 'The District printed in BEE differs from the district polygon containing the point for at least one row.',
+  };
+  function section(title, parent) { (parent || details).appendChild(node('h4', title)); const dl = node('dl'); (parent || details).appendChild(dl); return dl; }
+  function field(dl, label, value, key) {
+    dl.appendChild(node('dt', label));
+    const dd = node('dd'); if (key) dd.dataset.field = key;
+    if (value === '' || value == null) dd.appendChild(node('span', 'Not available', 'missing')); else dd.textContent = value;
+    dl.appendChild(dd);
+  }
+  function header(kind, id, title) {
+    for (const sel of ['h2', '.panel-title', '.panel-intro', '.empty-state']) $('info-panel').querySelector(sel).hidden = true;
+    details.replaceChildren();
+    const close = node('button', '×', 'close'); close.type = 'button'; close.setAttribute('aria-label', 'Close details'); close.onclick = closeDetails;
+    details.appendChild(close);
+    const b = node('span', kind === 'BEE' ? DATA.meta.source_label : kind, 'badge ' + kind); b.id = 'd-source'; details.appendChild(b);
+    const h = node('h3', title); h.id = 'd-title'; details.appendChild(h);
+    const idl = node('div', id, 'caveat'); idl.id = 'd-id'; details.appendChild(idl);
+    details.dataset.src = kind; details.dataset.id = id; details.hidden = false;
+    $('info-panel').scrollTop = 0;
+  }
+  const districtText = (l) => l.district_2011_name ? l.district_2011_name + (l.district_lgd_name && l.district_lgd_name !== l.district_2011_name ? ' (current LGD: ' + l.district_lgd_name + ')' : '') : '';
+  function showLocation(l) {
+    header('BEE', 'Map location ' + l.id, l.operators.length === 1 ? l.operators[0] : l.operators.length ? l.operators.length + ' operators listed' : 'Operator not available');
+    for (const f of l.flags) details.appendChild(node('div', FLAG_TEXT[f] || f, 'flag'));
+    let dl = section('Location');
+    field(dl, 'Latitude', l.latitude, 'latitude');
+    field(dl, 'Longitude', l.longitude, 'longitude');
+    field(dl, 'District (point)', districtText(l), 'district_point');
+    field(dl, 'S19 site ID', l.s19_site_id || '', 's19_site_id');
+    field(dl, 'BEE rows here', String(l.nrows), 'row_count');
+    if (l.nearby_within_25m.length) {
+      dl.appendChild(node('dt', 'Within 25 m'));
+      const dd = node('dd');
+      l.nearby_within_25m.slice(0, 12).forEach((id, i) => { if (i) dd.appendChild(document.createTextNode(', ')); const b = node('button', id, 'link'); b.type = 'button'; b.onclick = () => { const m = index.get(id); select(m); centerOn(m.x, m.y); }; dd.appendChild(b); });
+      if (l.nearby_within_25m.length > 12) dd.appendChild(document.createTextNode(' +' + (l.nearby_within_25m.length - 12) + ' more'));
+      dl.appendChild(dd);
+    }
+    details.appendChild(node('h4', 'BEE listing' + (l.nrows === 1 ? '' : 's (' + l.nrows + ' rows)')));
+    l.rows.forEach((i, k) => {
+      const r = ROWS[i];
+      const box = node('details', null, 'row'); box.dataset.row = r[F.source_row_id]; if (k < 3) box.open = true;
+      box.appendChild(node('summary', r[F.source_row_id] + ' · ' + (r[F.charger_type] || 'Charger type not available')));
+      const d2 = node('dl');
+      field(d2, 'Station name', '', 'station_name');
+      field(d2, 'Operator', r[F.cpo_name], 'operator');
+      field(d2, 'Govt. / Private', r[F.govt_private], 'govt_private');
+      field(d2, 'District', r[F.district], 'district');
+      field(d2, 'City', r[F.city_village], 'city');
+      field(d2, 'Address', r[F.location], 'address');
+      field(d2, 'Latitude', r[F.latitude], 'row_latitude');
+      field(d2, 'Longitude', r[F.longitude], 'row_longitude');
+      field(d2, 'Charger type', r[F.charger_type], 'charger_type');
+      field(d2, 'Power rating', r[F.charger_rating] ? r[F.charger_rating] + ' (charger rating as printed; unit not stated)' : '', 'power_rating');
+      field(d2, 'Connector rating', r[F.connector_rating] ? r[F.connector_rating] + ' (as printed; unit not stated)' : '', 'connector_rating');
+      field(d2, 'Connectors', r[F.no_of_connector], 'connectors');
+      field(d2, 'Source identifier', r[F.source_row_id] + ' (BEE list page ' + r[F.page] + ', row ' + r[F.row_on_page] + ')', 'source_row_id');
+      if (+r[F.exact_duplicate_group_size] > 1) field(d2, 'Identical rows', r[F.exact_duplicate_group_size] + ' rows share every BEE field', 'identical_rows');
+      box.appendChild(d2); details.appendChild(box);
+    });
+    const dl3 = section('Provenance');
+    field(dl3, 'Source', DATA.meta.source_label, 'source');
+    field(dl3, 'Document', DATA.meta.source_document, 'document');
+    field(dl3, 'Table', 'data/processed/S18_karnataka_bee_pcs_rows.csv', 'table');
+    details.appendChild(node('p', 'Listed in the BEE public charging station list. The list records where a charger was listed, not whether it works, and nothing here infers that. The BEE list has no station-name field.', 'caveat'));
+  }
+  function showGroup(members) {
+    clearSelection();
+    let rows = 0; for (const l of members) rows += l.nrows;
+    header('Group', fmt(members.length) + ' locations · ' + fmt(rows) + ' BEE rows', 'Locations at this point');
+    details.appendChild(node('p', 'These coordinates overlap on screen at the current zoom. Choose one to see its BEE rows.', 'caveat'));
+    const ul = node('ul', null, 'members');
+    for (const l of members.slice(0, 300)) {
+      const li = node('li'), b = node('button', l.id, 'link'); b.type = 'button'; b.dataset.id = l.id; b.onclick = () => select(l);
+      li.append(b, document.createTextNode(' · ' + (l.operators[0] || 'Operator not available') + ' · ' + l.nrows + ' row' + (l.nrows === 1 ? '' : 's'))); ul.appendChild(li);
+    }
+    details.appendChild(ul);
+    if (members.length > 300) details.appendChild(node('p', 'Zoom in to reach the remaining ' + fmt(members.length - 300) + ' locations.', 'caveat'));
+  }
+  function showDistrict(d) {
+    clearSelection();
+    header('District', 'Census 2011 code ' + d.code, d.name_2011);
+    activeCode = d.code; apply();
+    const dl = section('District');
+    field(dl, 'Census 2011 name', d.name_2011, 'name_2011');
+    field(dl, 'Current LGD name', d.lgd_name + ' (LGD ' + d.lgd_code + ')', 'lgd_name');
+    field(dl, 'BEE locations inside', String(d.bee_locations), 'bee_locations');
+    field(dl, 'BEE rows inside', String(d.bee_rows), 'bee_rows');
+    details.appendChild(node('p', 'Counts of BEE coordinates and rows inside the 2011 polygon. Rows are charger entries, not unique stations.', 'caveat'));
+    if (d.note) details.appendChild(node('div', d.note, 'flag'));
+  }
+  function clearSelection() { activeCode = null; selected = null; apply(); }
+  function select(l) {
+    clearSelection(); selected = l; apply();
+    showLocation(l);
+  }
+  function closeDetails() {
+    details.hidden = true; clearSelection(); hideTip();
+    for (const sel of ['h2', '.panel-title', '.panel-intro', '.empty-state']) $('info-panel').querySelector(sel).hidden = false;
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetails(); });
+
+  $('n-bee').textContent = fmt(LOCS.length); $('n-districts').textContent = DATA.districts.length;
+  $('radius').textContent = DATA.meta.nearby_radius_m; $('source-doc').textContent = DATA.meta.source_document;
+  $('build-inputs').textContent = 'Built by ' + DATA.meta.builder + ' from: ' + DATA.meta.inputs.map((i) => i.path).join('; ') + '.';
+  sizeCanvas();
+  fit();
+  applyFilters();
+  draw();
+
+  // ---------------------------------------------------------------- self-test (open with #selftest)
+  function selftest() {
+    instant = true;   // the self-test checks end states, so moves are applied without easing
+    const out = { checks: {}, interactions: {} }, c = out.checks;
+    c.district_paths = DISTRICTS.length;
+    c.district_paths_with_area = DISTRICTS.filter((g) => g.bbox[2] > g.bbox[0] && g.bbox[3] > g.bbox[1]).length;
+    c.locations = LOCS.length;
+    const rowIdx = LOCS.flatMap((l) => l.rows);
+    c.rows_on_map = rowIdx.length; c.rows_in_payload = ROWS.length; c.rows_unique = new Set(rowIdx).size;
+    const represented = (items) => items.reduce((n, it) => n + it.members.length, 0);
+    draw(); c.fit_represented = represented(drawn); c.fit_items = drawn.length; c.fit_groups = drawn.filter((i) => i.kind === 'group').length;
+    c.map_px = [Math.round(W0 * view.s), Math.round(H0 * view.s)];
+    // Every location must be reachable individually at the deepest zoom (uncull to count them all).
+    const saved = { ...view }; view.s = maxScale(); const deep = computeItems(false); Object.assign(view, saved); apply(); draw();
+    c.max_zoom_points = deep.filter((i) => i.kind === 'point').length; c.max_zoom_groups = deep.filter((i) => i.kind === 'group').length;
+    $('toggle-bee').click(); draw(); c.drawn_when_off = drawn.length; $('toggle-bee').click(); draw(); c.represented_restored = represented(drawn);
+    $('toggle-districts').click(); c.districts_hidden = !layers.districts; $('toggle-districts').click();
+    $('toggle-state').click(); c.state_hidden = !layers.state; $('toggle-state').click();
+    c.audit = {}; for (const td of document.querySelectorAll('[data-audit]')) c.audit[td.dataset.audit] = Number(td.textContent.replace(/,/g, ''));
+    // Open every location's panel and compare it with the payload.
+    const banned = /\b(operational|non-operational|active|inactive|online|offline|uptime|availability|functional)\b/i;
+    let mismatches = [], statusHits = [], missingLabel = 0, rowsChecked = 0, badge = new Set();
+    for (const l of LOCS) {
+      select(l);
+      const ids = [...details.querySelectorAll('details.row')].map((d) => d.dataset.row);
+      const want = l.rows.map((i) => ROWS[i][F.source_row_id]);
+      rowsChecked += ids.length;
+      if (ids.join('|') !== want.join('|') || details.querySelector('[data-field="latitude"]').textContent !== l.latitude || details.querySelector('[data-field="longitude"]').textContent !== l.longitude) mismatches.push(l.id);
+      const text = details.textContent.replace(/Not available/g, '');
+      if (banned.test(text)) statusHits.push(l.id);
+      if (details.querySelector('[data-field="station_name"]').textContent === 'Not available') missingLabel++;
+      badge.add($('d-source').textContent);
+    }
+    c.panels = { checked: LOCS.length, rows_checked: rowsChecked, mismatches: mismatches.slice(0, 20), mismatch_count: mismatches.length,
+      status_word_hits: statusHits.slice(0, 20), station_name_not_available: missingLabel, source_badges: [...badge] };
+    closeDetails();
+    const I = out.interactions, probe = LOCS[0], probeRow = ROWS[probe.rows[0]][F.source_row_id];
+    const search = $('search'); search.value = probeRow; search.dispatchEvent(new Event('input', { bubbles: true }));
+    I.search_matches = visible.length; I.search_finds_record = visible.includes(probe); I.search_result_buttons = $('results').querySelectorAll('button').length;
+    $('results').querySelector('button').click(); I.search_result_opens = !details.hidden && details.dataset.id === 'Map location ' + probe.id;
+    search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); I.search_cleared = visible.length === LOCS.length;
+    closeDetails(); fit(); draw();
+    const g = drawn.filter((i) => i.kind === 'group').sort((a, b) => b.members.length - a.members.length)[0];
+    const b = svg.getBoundingClientRect(), s0 = view.s;
+    svg.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: b.left + g.sx, clientY: b.top + g.sy }));
+    I.hover_group_card = tip.style.display !== 'none' && tip.textContent.includes('locations');
+    svg.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.left + g.sx, clientY: b.top + g.sy }));
+    I.group_click_zooms = view.s > s0;
+    draw();
+    const p = drawn.find((i) => i.kind === 'point') || null;
+    if (p) {
+      svg.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: b.left + p.sx, clientY: b.top + p.sy }));
+      I.hover_point_card = tip.style.display !== 'none' && tip.textContent.includes('Operator');
+      svg.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.left + p.sx, clientY: b.top + p.sy }));
+      I.point_click_opens = !details.hidden && details.dataset.src === 'BEE';
+    }
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); I.escape_closes = details.hidden;
+    fit(); draw();
+    const stack = [tileLayer, svg, canvas];
+    c.basemap = {
+      tile_url: TILE_URL, tiles_requested_at_fit: levels.has(tileZoom(view.s)) ? levels.get(tileZoom(view.s)).tiles.size : 0,
+      zoom_at_fit: tileZoom(view.s), zoom_at_max: tileZoom(maxScale()), zoom_at_uncluster: tileZoom(UNCLUSTER_SCALE),
+      order_tiles_svg_canvas: stack.every((e, i) => i === 0 || (stack[i - 1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      tiles_ignore_pointer: getComputedStyle(tileLayer).pointerEvents === 'none',
+      z_index_tiles_svg_canvas: stack.map((e) => getComputedStyle(e).zIndex),
+      canvas_ignores_pointer: getComputedStyle(canvas).pointerEvents === 'none',
+      attribution: $('attribution').textContent.replace(/\s+/g, ' ').trim(), attribution_links: [...$('attribution').querySelectorAll('a')].map((a) => a.href),
+      tile_srcs_valid: allTiles().every((img) => /^https:\/\/tiles\.stadiamaps\.com\/tiles\/osm_bright\/\d+\/\d+\/\d+\.png(\?api_key=[^&]+)?$/.test(img.src)),
+      key_configured: !!BASEMAP_KEY,
+      offline_road_cells: ROAD_CELLS.major.length + ROAD_CELLS.primary.length, offline_places: PLACES.length,
+      // Every BEE location vs the standard OSM slippy-tile formula, in tile pixels at zoom 18.
+      max_marker_offset_px_z18: (() => { const n = Math.pow(2, 18); let worst = 0; for (const l of LOCS) {
+        const r = l.lat * Math.PI / 180, fx = (l.lon + 180) / 360 * n, fy = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n;
+        worst = Math.max(worst, Math.abs((l.x / K + OX) * n / 256 - fx) * 256, Math.abs((l.y / K + OY) * n / 256 - fy) * 256); } return worst; })(),
+    };
+    $('toggle-basemap').click(); c.basemap.hidden_when_off = tileLayer.style.display === 'none'; draw(); c.basemap.represented_without_basemap = drawn.reduce((n, it) => n + it.members.length, 0); $('toggle-basemap').click();
+    out.rendered_ids = LOCS.map((l) => l.id);
+    $('selftest-result').textContent = JSON.stringify(out);
+    document.body.dataset.selftest = 'done';
+  }
+  if (location.hash === '#selftest') selftest();
+  // Deep link: #show=BEE:<location id> opens that location.
+  const deep = /^#show=BEE:(.+)$/.exec(location.hash);
+  if (deep) { const l = index.get(decodeURIComponent(deep[1])); if (l) { instant = true; select(l); centerOn(l.x, l.y, UNCLUSTER_SCALE); instant = false; } }
+})();
+</script>
+</body>
+</html>

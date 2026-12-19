@@ -1,0 +1,13 @@
+{
+ "_state": "M5+LS",
+ "two_wheeler": "M5+LS",
+ "two_wheeler_hire": "M5+LS",
+ "e_auto": "current",
+ "e_rickshaw": "current",
+ "three_wheeler_goods": "current",
+ "car_private": "M5+LS",
+ "car_cab": "current",
+ "bus": "current",
+ "goods": "M5+LS",
+ "other": "current"
+}

@@ -1,0 +1,636 @@
+{
+ "title": "LEV demand and capacity consistency (issue C)",
+ "built_by": "PYTHONPATH=src python -m evinfra.prediction.lev_consistency_study",
+ "assessed_at": "2026-09",
+ "definition": "demand = public charging energy of e-2W, hire e-2W and e-auto fleets (fleet x km/day x kWh/km x public share); nameplate N = listed LEV rated kW x 24 h x listing weight; operational O = N x availability x hours/24 x vehicle-power limit.",
+ "scenarios": {
+  "engine_baseline": {
+   "basis": "engine configuration",
+   "statewide": {
+    "demand_kwh_day": 301052.0,
+    "nameplate_kwh_day": 379228.0,
+    "operational_kwh_day": 74270.0,
+    "practical_kwh_day": 24461.0,
+    "demand_over_nameplate": 0.794,
+    "demand_over_operational": 4.053,
+    "demand_over_practical": 12.307,
+    "demand_by_segment_kwh_day": {
+     "two_wheeler": 259092.0,
+     "two_wheeler_hire": 30100.0,
+     "e_auto": 11861.0
+    }
+   },
+   "units_demand_over_nameplate_gt_1": 27,
+   "units_demand_over_operational_gt_1": 29,
+   "units_without_lev_capacity": 0,
+   "max_unit_demand_over_nameplate": 4.511
+  },
+  "public_share_survey_low": {
+   "basis": "surveyed: lower Wilson 95% bound of the main-location share (S38)",
+   "statewide": {
+    "demand_kwh_day": 240988.0,
+    "nameplate_kwh_day": 379228.0,
+    "operational_kwh_day": 73060.0,
+    "practical_kwh_day": 24063.0,
+    "demand_over_nameplate": 0.635,
+    "demand_over_operational": 3.299,
+    "demand_over_practical": 10.015,
+    "demand_by_segment_kwh_day": {
+     "two_wheeler": 218193.0,
+     "two_wheeler_hire": 18955.0,
+     "e_auto": 3840.0
+    }
+   },
+   "units_demand_over_nameplate_gt_1": 24,
+   "units_demand_over_operational_gt_1": 29,
+   "units_without_lev_capacity": 0,
+   "max_unit_demand_over_nameplate": 3.777
+  },
+  "km_per_day_survey_low": {
+   "basis": "surveyed: binned distribution at lower bin edges (S38)",
+   "statewide": {
+    "demand_kwh_day": 197187.0,
+    "nameplate_kwh_day": 379228.0,
+    "operational_kwh_day": 74808.0,
+    "practical_kwh_day": 24638.0,
+    "demand_over_nameplate": 0.52,
+    "demand_over_operational": 2.636,
+    "demand_over_practical": 8.003,
+    "demand_by_segment_kwh_day": {
+     "two_wheeler": 164265.0,
+     "two_wheeler_hire": 23147.0,
+     "e_auto": 9776.0
+    }
+   },
+   "units_demand_over_nameplate_gt_1": 19,
+   "units_demand_over_operational_gt_1": 29,
+   "units_without_lev_capacity": 0,
+   "max_unit_demand_over_nameplate": 2.868
+  },
+  "kwh_per_km_certified_low": {
+   "basis": "certified: maker-weighted minimum model (S39)",
+   "statewide": {
+    "demand_kwh_day": 246631.0,
+    "nameplate_kwh_day": 379228.0,
+    "operational_kwh_day": 74388.0,
+    "practical_kwh_day": 24500.0,
+    "demand_over_nameplate": 0.65,
+    "demand_over_operational": 3.315,
+    "demand_over_practical": 10.067,
+    "demand_by_segment_kwh_day": {
+     "two_wheeler": 209629.0,
+     "two_wheeler_hire": 26733.0,
+     "e_auto": 10269.0
+    }
+   },
+   "units_demand_over_nameplate_gt_1": 24,
+   "units_demand_over_operational_gt_1": 29,
+   "units_without_lev_capacity": 0,
+   "max_unit_demand_over_nameplate": 3.652
+  },
+  "vehicle_power_high": {
+   "basis": "survey bound: every public e-2W session at 3.3 kW (S38 Table 6)",
+   "statewide": {
+    "demand_kwh_day": 301052.0,
+    "nameplate_kwh_day": 379228.0,
+    "operational_kwh_day": 230907.0,
+    "practical_kwh_day": 76051.0,
+    "demand_over_nameplate": 0.794,
+    "demand_over_operational": 1.304,
+    "demand_over_practical": 3.959,
+    "demand_by_segment_kwh_day": {
+     "two_wheeler": 259092.0,
+     "two_wheeler_hire": 30100.0,
+     "e_auto": 11861.0
+    }
+   },
+   "units_demand_over_nameplate_gt_1": 27,
+   "units_demand_over_operational_gt_1": 27,
+   "units_without_lev_capacity": 0,
+   "max_unit_demand_over_nameplate": 4.511
+  },
+  "availability_high": {
+   "basis": "reported: OMC 2,039 / 2,400 operational (S49)",
+   "statewide": {
+    "demand_kwh_day": 301052.0,
+    "nameplate_kwh_day": 379228.0,
+    "operational_kwh_day": 77547.0,
+    "practical_kwh_day": 25541.0,
+    "demand_over_nameplate": 0.794,
+    "demand_over_operational": 3.882,
+    "demand_over_practical": 11.787,
+    "demand_by_segment_kwh_day": {
+     "two_wheeler": 259092.0,
+     "two_wheeler_hire": 30100.0,
+     "e_auto": 11861.0
+    }
+   },
+   "units_demand_over_nameplate_gt_1": 27,
+   "units_demand_over_operational_gt_1": 29,
+   "units_without_lev_capacity": 0,
+   "max_unit_demand_over_nameplate": 4.511
+  },
+  "hours_24": {
+   "basis": "assumption bound: every listed charger open 24 h",
+   "statewide": {
+    "demand_kwh_day": 301052.0,
+    "nameplate_kwh_day": 379228.0,
+    "operational_kwh_day": 99027.0,
+    "practical_kwh_day": 24461.0,
+    "demand_over_nameplate": 0.794,
+    "demand_over_operational": 3.04,
+    "demand_over_practical": 12.307,
+    "demand_by_segment_kwh_day": {
+     "two_wheeler": 259092.0,
+     "two_wheeler_hire": 30100.0,
+     "e_auto": 11861.0
+    }
+   },
+   "units_demand_over_nameplate_gt_1": 27,
+   "units_demand_over_operational_gt_1": 29,
+   "units_without_lev_capacity": 0,
+   "max_unit_demand_over_nameplate": 4.511
+  },
+  "service_standard_lenient": {
+   "basis": "assumption bound: P(wait) 0.5 in the busy hour",
+   "statewide": {
+    "demand_kwh_day": 301052.0,
+    "nameplate_kwh_day": 379228.0,
+    "operational_kwh_day": 74270.0,
+    "practical_kwh_day": 34819.0,
+    "demand_over_nameplate": 0.794,
+    "demand_over_operational": 4.053,
+    "demand_over_practical": 8.646,
+    "demand_by_segment_kwh_day": {
+     "two_wheeler": 259092.0,
+     "two_wheeler_hire": 30100.0,
+     "e_auto": 11861.0
+    }
+   },
+   "units_demand_over_nameplate_gt_1": 27,
+   "units_demand_over_operational_gt_1": 29,
+   "units_without_lev_capacity": 0,
+   "max_unit_demand_over_nameplate": 4.511
+  },
+  "fleet_since_2022_only": {
+   "basis": "retirement bound: every pre-2022 BEV retired (no deregistration data exist)",
+   "statewide": {
+    "demand_kwh_day": 281942.0,
+    "nameplate_kwh_day": 379228.0,
+    "operational_kwh_day": 74301.0,
+    "practical_kwh_day": 24472.0,
+    "demand_over_nameplate": 0.743,
+    "demand_over_operational": 3.795,
+    "demand_over_practical": 11.521,
+    "demand_by_segment_kwh_day": {
+     "two_wheeler": 244866.0,
+     "two_wheeler_hire": 25803.0,
+     "e_auto": 11274.0
+    }
+   },
+   "units_demand_over_nameplate_gt_1": 27,
+   "units_demand_over_operational_gt_1": 29,
+   "units_without_lev_capacity": 0,
+   "max_unit_demand_over_nameplate": 4.364
+  },
+  "all_evidence_bounds_together": {
+   "basis": "every bound above at once except retirement (each is the end of its own evidence range)",
+   "statewide": {
+    "demand_kwh_day": 127611.0,
+    "nameplate_kwh_day": 379228.0,
+    "operational_kwh_day": 321459.0,
+    "practical_kwh_day": 113028.0,
+    "demand_over_nameplate": 0.337,
+    "demand_over_operational": 0.397,
+    "demand_over_practical": 1.129,
+    "demand_by_segment_kwh_day": {
+     "two_wheeler": 111925.0,
+     "two_wheeler_hire": 12946.0,
+     "e_auto": 2740.0
+    }
+   },
+   "units_demand_over_nameplate_gt_1": 10,
+   "units_demand_over_operational_gt_1": 15,
+   "units_without_lev_capacity": 0,
+   "max_unit_demand_over_nameplate": 1.94
+  },
+  "public_share_metered_lower_bound": {
+   "basis": "public shares x 0.276: engine public demand (car + LEV, BESCOM units, FY24) = BESCOM LT EV-tariff metered energy; a lower bound (off-tariff charging is not metered)",
+   "statewide": {
+    "demand_kwh_day": 83094.0,
+    "nameplate_kwh_day": 379228.0,
+    "operational_kwh_day": 74270.0,
+    "practical_kwh_day": 24461.0,
+    "demand_over_nameplate": 0.219,
+    "demand_over_operational": 1.119,
+    "demand_over_practical": 3.397,
+    "demand_by_segment_kwh_day": {
+     "two_wheeler": 71513.0,
+     "two_wheeler_hire": 8308.0,
+     "e_auto": 3274.0
+    }
+   },
+   "units_demand_over_nameplate_gt_1": 2,
+   "units_demand_over_operational_gt_1": 27,
+   "units_without_lev_capacity": 0,
+   "max_unit_demand_over_nameplate": 1.245
+  }
+ },
+ "units_engine_baseline": [
+  {
+   "unit_key": "545",
+   "name": "Mysuru",
+   "demand_kwh_day": 16529.0,
+   "nameplate_kwh_day": 3664.0,
+   "operational_kwh_day": 690.0,
+   "demand_over_nameplate": 4.511,
+   "demand_over_operational": 23.939,
+   "implied_unlisted_supply_kwh_day_at_least": 12865.0
+  },
+  {
+   "unit_key": "536",
+   "name": "Dharwad",
+   "demand_kwh_day": 8886.0,
+   "nameplate_kwh_day": 2117.0,
+   "operational_kwh_day": 430.0,
+   "demand_over_nameplate": 4.198,
+   "demand_over_operational": 20.682,
+   "implied_unlisted_supply_kwh_day_at_least": 6769.0
+  },
+  {
+   "unit_key": "538",
+   "name": "Kalaburagi",
+   "demand_kwh_day": 4856.0,
+   "nameplate_kwh_day": 1347.0,
+   "operational_kwh_day": 334.0,
+   "demand_over_nameplate": 3.605,
+   "demand_over_operational": 14.537,
+   "implied_unlisted_supply_kwh_day_at_least": 3509.0
+  },
+  {
+   "unit_key": "544",
+   "name": "Mandya",
+   "demand_kwh_day": 6199.0,
+   "nameplate_kwh_day": 1732.0,
+   "operational_kwh_day": 332.0,
+   "demand_over_nameplate": 3.579,
+   "demand_over_operational": 18.666,
+   "implied_unlisted_supply_kwh_day_at_least": 4467.0
+  },
+  {
+   "unit_key": "548",
+   "name": "Tumakuru",
+   "demand_kwh_day": 10208.0,
+   "nameplate_kwh_day": 3143.0,
+   "operational_kwh_day": 606.0,
+   "demand_over_nameplate": 3.247,
+   "demand_over_operational": 16.844,
+   "implied_unlisted_supply_kwh_day_at_least": 7065.0
+  },
+  {
+   "unit_key": "547",
+   "name": "Shivamogga",
+   "demand_kwh_day": 5495.0,
+   "nameplate_kwh_day": 1796.0,
+   "operational_kwh_day": 352.0,
+   "demand_over_nameplate": 3.059,
+   "demand_over_operational": 15.609,
+   "implied_unlisted_supply_kwh_day_at_least": 3699.0
+  },
+  {
+   "unit_key": "539",
+   "name": "Hassan",
+   "demand_kwh_day": 6140.0,
+   "nameplate_kwh_day": 2117.0,
+   "operational_kwh_day": 417.0,
+   "demand_over_nameplate": 2.901,
+   "demand_over_operational": 14.726,
+   "implied_unlisted_supply_kwh_day_at_least": 4023.0
+  },
+  {
+   "unit_key": "531",
+   "name": "Chamarajanagara",
+   "demand_kwh_day": 1066.0,
+   "nameplate_kwh_day": 385.0,
+   "operational_kwh_day": 74.0,
+   "demand_over_nameplate": 2.769,
+   "demand_over_operational": 14.442,
+   "implied_unlisted_supply_kwh_day_at_least": 681.0
+  },
+  {
+   "unit_key": "535",
+   "name": "Davangere",
+   "demand_kwh_day": 4830.0,
+   "nameplate_kwh_day": 1796.0,
+   "operational_kwh_day": 348.0,
+   "demand_over_nameplate": 2.689,
+   "demand_over_operational": 13.879,
+   "implied_unlisted_supply_kwh_day_at_least": 3034.0
+  },
+  {
+   "unit_key": "537",
+   "name": "Gadag",
+   "demand_kwh_day": 1304.0,
+   "nameplate_kwh_day": 513.0,
+   "operational_kwh_day": 99.0,
+   "demand_over_nameplate": 2.54,
+   "demand_over_operational": 13.219,
+   "implied_unlisted_supply_kwh_day_at_least": 791.0
+  },
+  {
+   "unit_key": "533",
+   "name": "Chitradurga",
+   "demand_kwh_day": 2847.0,
+   "nameplate_kwh_day": 1219.0,
+   "operational_kwh_day": 239.0,
+   "demand_over_nameplate": 2.336,
+   "demand_over_operational": 11.916,
+   "implied_unlisted_supply_kwh_day_at_least": 1628.0
+  },
+  {
+   "unit_key": "542;630",
+   "name": "Kolar + Chikkaballapura",
+   "demand_kwh_day": 6929.0,
+   "nameplate_kwh_day": 3015.0,
+   "operational_kwh_day": 582.0,
+   "demand_over_nameplate": 2.298,
+   "demand_over_operational": 11.899,
+   "implied_unlisted_supply_kwh_day_at_least": 3914.0
+  },
+  {
+   "unit_key": "540",
+   "name": "Haveri",
+   "demand_kwh_day": 2025.0,
+   "nameplate_kwh_day": 962.0,
+   "operational_kwh_day": 185.0,
+   "demand_over_nameplate": 2.105,
+   "demand_over_operational": 10.936,
+   "implied_unlisted_supply_kwh_day_at_least": 1063.0
+  },
+  {
+   "unit_key": "528;738",
+   "name": "Ballari + Vijayanagar",
+   "demand_kwh_day": 4027.0,
+   "nameplate_kwh_day": 1925.0,
+   "operational_kwh_day": 385.0,
+   "demand_over_nameplate": 2.092,
+   "demand_over_operational": 10.47,
+   "implied_unlisted_supply_kwh_day_at_least": 2102.0
+  },
+  {
+   "unit_key": "527",
+   "name": "Belagavi",
+   "demand_kwh_day": 12114.0,
+   "nameplate_kwh_day": 5838.0,
+   "operational_kwh_day": 1118.0,
+   "demand_over_nameplate": 2.075,
+   "demand_over_operational": 10.839,
+   "implied_unlisted_supply_kwh_day_at_least": 6276.0
+  },
+  {
+   "unit_key": "530",
+   "name": "Vijayapura",
+   "demand_kwh_day": 4056.0,
+   "nameplate_kwh_day": 2053.0,
+   "operational_kwh_day": 457.0,
+   "demand_over_nameplate": 1.976,
+   "demand_over_operational": 8.868,
+   "implied_unlisted_supply_kwh_day_at_least": 2003.0
+  },
+  {
+   "unit_key": "546",
+   "name": "Raichur",
+   "demand_kwh_day": 2391.0,
+   "nameplate_kwh_day": 1219.0,
+   "operational_kwh_day": 236.0,
+   "demand_over_nameplate": 1.962,
+   "demand_over_operational": 10.133,
+   "implied_unlisted_supply_kwh_day_at_least": 1172.0
+  },
+  {
+   "unit_key": "550",
+   "name": "Uttara Kannada",
+   "demand_kwh_day": 3579.0,
+   "nameplate_kwh_day": 1925.0,
+   "operational_kwh_day": 377.0,
+   "demand_over_nameplate": 1.86,
+   "demand_over_operational": 9.495,
+   "implied_unlisted_supply_kwh_day_at_least": 1654.0
+  },
+  {
+   "unit_key": "534",
+   "name": "Dakshina Kannada",
+   "demand_kwh_day": 10077.0,
+   "nameplate_kwh_day": 6807.0,
+   "operational_kwh_day": 1554.0,
+   "demand_over_nameplate": 1.48,
+   "demand_over_operational": 6.484,
+   "implied_unlisted_supply_kwh_day_at_least": 3270.0
+  },
+  {
+   "unit_key": "524",
+   "name": "Bagalkote",
+   "demand_kwh_day": 2445.0,
+   "nameplate_kwh_day": 1668.0,
+   "operational_kwh_day": 319.0,
+   "demand_over_nameplate": 1.466,
+   "demand_over_operational": 7.666,
+   "implied_unlisted_supply_kwh_day_at_least": 777.0
+  },
+  {
+   "unit_key": "549",
+   "name": "Udupi",
+   "demand_kwh_day": 4216.0,
+   "nameplate_kwh_day": 2951.0,
+   "operational_kwh_day": 598.0,
+   "demand_over_nameplate": 1.429,
+   "demand_over_operational": 7.048,
+   "implied_unlisted_supply_kwh_day_at_least": 1265.0
+  },
+  {
+   "unit_key": "532",
+   "name": "Chikkamagaluru",
+   "demand_kwh_day": 2670.0,
+   "nameplate_kwh_day": 1989.0,
+   "operational_kwh_day": 391.0,
+   "demand_over_nameplate": 1.343,
+   "demand_over_operational": 6.836,
+   "implied_unlisted_supply_kwh_day_at_least": 681.0
+  },
+  {
+   "unit_key": "635",
+   "name": "Yadgir",
+   "demand_kwh_day": 600.0,
+   "nameplate_kwh_day": 449.0,
+   "operational_kwh_day": 88.0,
+   "demand_over_nameplate": 1.335,
+   "demand_over_operational": 6.83,
+   "implied_unlisted_supply_kwh_day_at_least": 151.0
+  },
+  {
+   "unit_key": "631",
+   "name": "Ramanagara",
+   "demand_kwh_day": 2972.0,
+   "nameplate_kwh_day": 2381.0,
+   "operational_kwh_day": 444.0,
+   "demand_over_nameplate": 1.248,
+   "demand_over_operational": 6.69,
+   "implied_unlisted_supply_kwh_day_at_least": 591.0
+  },
+  {
+   "unit_key": "529",
+   "name": "Bidar",
+   "demand_kwh_day": 1665.0,
+   "nameplate_kwh_day": 1411.0,
+   "operational_kwh_day": 333.0,
+   "demand_over_nameplate": 1.18,
+   "demand_over_operational": 4.994,
+   "implied_unlisted_supply_kwh_day_at_least": 254.0
+  },
+  {
+   "unit_key": "543",
+   "name": "Koppal",
+   "demand_kwh_day": 1120.0,
+   "nameplate_kwh_day": 962.0,
+   "operational_kwh_day": 184.0,
+   "demand_over_nameplate": 1.164,
+   "demand_over_operational": 6.075,
+   "implied_unlisted_supply_kwh_day_at_least": 158.0
+  },
+  {
+   "unit_key": "541",
+   "name": "Kodagu",
+   "demand_kwh_day": 720.0,
+   "nameplate_kwh_day": 706.0,
+   "operational_kwh_day": 162.0,
+   "demand_over_nameplate": 1.02,
+   "demand_over_operational": 4.436,
+   "implied_unlisted_supply_kwh_day_at_least": 14.0
+  },
+  {
+   "unit_key": "526",
+   "name": "Bengaluru Rural",
+   "demand_kwh_day": 4166.0,
+   "nameplate_kwh_day": 7706.0,
+   "operational_kwh_day": 1472.0,
+   "demand_over_nameplate": 0.541,
+   "demand_over_operational": 2.83,
+   "implied_unlisted_supply_kwh_day_at_least": 0.0
+  },
+  {
+   "unit_key": "525",
+   "name": "Bengaluru Urban",
+   "demand_kwh_day": 166919.0,
+   "nameplate_kwh_day": 315431.0,
+   "operational_kwh_day": 60962.0,
+   "demand_over_nameplate": 0.529,
+   "demand_over_operational": 2.738,
+   "implied_unlisted_supply_kwh_day_at_least": 0.0
+  }
+ ],
+ "bescom_fy24_metered_test": {
+  "scope": "BESCOM units 525, 526, 533, 535, 542;630, 548, 631; fleet at 2023-10 (FY24 midpoint), including pre-2022 stock",
+  "engine_public_demand_kwh_day": {
+   "lev": 62454.0,
+   "car": 27277.0,
+   "total": 89732.0
+  },
+  "metered_lt_ev_tariff_kwh_day_all_vehicles": 24767,
+  "metered_lt_plus_ht_kwh_day": 120521,
+  "engine_lev_demand_over_metered_lt": 2.522,
+  "engine_total_demand_over_metered_lt": 3.623,
+  "engine_total_demand_over_metered_lt_plus_ht": 0.745,
+  "reading": "Metered EV-tariff energy is a lower bound on public charging energy (public chargers may be billed on other tariffs; HT includes depots). Engine LEV demand alone exceeding all metered LT EV energy is consistent with the stated-main-location share overstating public energy, but cannot prove it."
+ },
+ "evidence_by_explanation": [
+  {
+   "explanation": "Public share = stated main location, not energy share",
+   "evidence": "S38: 84 of 200 personal e-2W owners name a public station as main location (0.42, Wilson 0.354-0.489). Main location is not the share of energy; owners who charge mostly at home but sometimes in public count as 0, and vice versa. The BESCOM test above puts engine demand at 2.52x all LT metered EV energy for LEV alone.",
+   "effect_alone": 3.299,
+   "status": "most likely contributor; magnitude untestable without metered or session data (A14/A15)"
+  },
+  {
+   "explanation": "Daily distance and consumption",
+   "evidence": "km/day: Bengaluru survey applied statewide; kWh/km: certified test cycle",
+   "effect_alone": {
+    "km_low": 2.636,
+    "kwh_low": 3.315
+   },
+   "status": "partly testable (survey bounds); no real-world consumption data"
+  },
+  {
+   "explanation": "Fleet includes retired vehicles",
+   "evidence": "registrations since 2003, no deregistration by fuel published",
+   "effect_alone": 3.795,
+   "status": "untestable (no deregistration data); bounded"
+  },
+  {
+   "explanation": "Charger inventory incomplete or mis-described",
+   "evidence": "5831 LEV rows; UJOY (an aggregator with area-only addresses) lists 3914 (67.1%). Every LEV row records one connector, so multi-socket pooling cannot be tested. Swap stations and host-property points are not in the BEE list.",
+   "effect_alone": null,
+   "status": "untestable: no complete register of LEV public points"
+  },
+  {
+   "explanation": "Vehicle charging power limit",
+   "evidence": "S38 Table 6: e-2W 0.78 kW slow / 3.3 kW fast; base mix 1.03 kW",
+   "effect_alone": 1.304,
+   "status": "survey-bounded"
+  },
+  {
+   "explanation": "Availability, hours and service standard",
+   "evidence": "availability 0.54-0.85 reported (S49, S50); hours unsourced",
+   "effect_alone": {
+    "availability_high": 3.882,
+    "hours_24": 3.04
+   },
+   "status": "partly reported, partly assumption"
+  },
+  {
+   "explanation": "Battery swapping and company charging",
+   "evidence": "S38: e-auto 56% company swapping, hire e-2W 38% company charging, already excluded from public share",
+   "effect_alone": null,
+   "status": "already applied for e-auto and hire; private e-2W swapping share not surveyed"
+  }
+ ],
+ "finding": "Statewide public LEV demand is 0.794x the 24-hour nameplate and 4.053x the operational capacity of listed LEV chargers at the base case. Moving every factor to the end of its own evidence range at once gives 0.397x operational (15 units still above 1). With public shares at the metered lower bound (x 0.276, BESCOM FY24), D/N is 0.219 and only 2 units exceed 24 h nameplate. The contradiction is explained within the evidence by the public-share interpretation plus local inventory gaps, but which demand bound is right cannot be tested; the engine therefore flags units whose demand exceeds 24 h nameplate as 'listed inventory cannot carry demand' instead of classifying shortages, and LEV requirements are not construction targets.",
+ "engine_treatment_round2": {
+  "rule": "region_states.thresholds.inventory_check: a unit whose public demand exceeds the 24-hour nameplate of every listed charger gets 'Unknown (listed inventory cannot carry demand)' instead of a shortage state, and leaves the pressure comparison",
+  "lev_units_flagged": 27,
+  "units": [
+   "524",
+   "527",
+   "528;738",
+   "529",
+   "530",
+   "531",
+   "532",
+   "533",
+   "534",
+   "535",
+   "536",
+   "537",
+   "538",
+   "539",
+   "540",
+   "541",
+   "542;630",
+   "543",
+   "544",
+   "545",
+   "546",
+   "547",
+   "548",
+   "549",
+   "550",
+   "631",
+   "635"
+  ],
+  "metered_lower_bound_scale": 0.276,
+  "reading": "Physical consistency is restored by not asserting what the listing cannot support: either unlisted charging exists (informal sockets, host-property and workplace points, swap stations: none registered) or the stated-main-location share overstates public energy. Between the two demand bounds the number of units with demand above 24 h nameplate runs from 2 (public shares at the metered lower bound) to 27 (stated main location): the public-share interpretation explains most of the contradiction and local inventory gaps the rest. Which bound is right cannot be tested without session or metered data."
+ },
+ "not_changed": "No demand or capacity value was changed: the evidence does not identify which factor is wrong, and lowering demand or raising capacity to remove the contradiction would be fitting. The engine now flags such units instead of classifying them as shortages.",
+ "engine_stamp": {
+  "config_sha256": "1135df6d18f749333d584a9edeb6dcfdfaecd7f236c393a1e5cf8ca04496d906",
+  "engine_code_sha256": "07f1b16c5f749a84340dcc9d292c2f122cad2df87b659a6373167b364cf2e7b9"
+ }
+}

@@ -1,0 +1,2398 @@
+{
+  "_about": "Shared configuration for the Karnataka prediction and decision engine (src/evinfra/prediction). Every numeric parameter states its basis: 'clause' (a clause in a policy PDF held in data/raw, cited by page), 'observed' (computed from a held dataset), 'cited_unverified' (a figure cited in the original design document whose source was not re-read for this build), 'assumption' (team choice; unsourced; shown with a low-base-high range) or 'planner_input' (an illustrative decision input, not a proposed or sanctioned amount). Changing a value reruns the affected stages; outputs embed this file's SHA-256.",
+  "schema_version": "2.0.0",
+  "state": {
+    "name": "Karnataka",
+    "lgd_state_code": "29",
+    "bbox": {
+      "lat_min": 11.4,
+      "lat_max": 18.6,
+      "lon_min": 73.9,
+      "lon_max": 78.7
+    },
+    "basis": "observed",
+    "note": "Loose bounding box used only for coordinate sanity checks; district assignment uses the Census 2011 polygons."
+  },
+  "inputs": {
+    "S35": "data/processed/S35_ka_bev_rto_class_month.csv",
+    "S26": "data/processed/S26_karnataka_ev_registrations_rto_month.csv",
+    "S18": "data/processed/S18_karnataka_bee_pcs_rows.csv",
+    "S19": "data/processed/S19_karnataka_bee_pcs_sites.csv",
+    "S11": "data/processed/S11_karnataka_charger_inventory.csv",
+    "S13_export": "outputs/gap_analysis/charging_inventory.json",
+    "S09": "data/processed/S09_karnataka_district_indicators.csv",
+    "S20": "data/reference/district_boundaries/datameet maps master Districts-Census_2011.zip",
+    "S20_fallback": "data/raw/district_boundaries/datameet maps master Districts-Census_2011.zip",
+    "S23_roads": "data/processed/S23_osm_ka_roads_major.geojson",
+    "S23_settlements": "data/processed/S23_osm_ka_settlements.geojson",
+    "S23_amenities": "data/processed/S23_osm_ka_amenities.geojson",
+    "S23_fuel": "data/processed/S23_osm_ka_fuel.geojson",
+    "S23_parking": "data/processed/S23_osm_ka_parking.geojson",
+    "S23_power_points": "data/processed/S23_osm_ka_power_points.geojson",
+    "S23_boundary": "data/processed/S23_karnataka_boundary_osm_admin.geojson",
+    "S37_settlement_population": "data/processed/S37_karnataka_settlement_population_worldpop2025_100m.csv",
+    "S37_population_grid": "data/processed/S37_karnataka_population_grid2km_worldpop2025_100m.csv",
+    "S37_summary": "data/processed/S37_summary_worldpop2025_100m.json",
+    "crosswalk": "configs/ka_rto_district_crosswalk.csv",
+    "S33": "data/raw/S33_mop_evci_guidelines_2024-09-17.pdf",
+    "S34_guidelines": "data/raw/S34_mhi_pm_edrive_ev_pcs_operational_guidelines_2025-09-26.pdf",
+    "S34_faq": "data/raw/S34_mhi_pm_edrive_ev_pcs_faq.pdf",
+    "S16": "data/interim/S16_bee_pcs_rows_all_states.csv",
+    "S24": "data/raw/S24_idp_vahan_registrations_by_fuel_type_2026-10-25.csv",
+    "S29_class_2025": "data/raw/S29_vahan_dashboard_ka_state_class_month_2026-10-26/KA_all_2025.xlsx",
+    "S29_class_2026": "data/raw/S29_vahan_dashboard_ka_state_class_month_2026-10-26/KA_all_2026.xlsx",
+    "S46_pre2022_state": "data/processed/S46_ka_bev_pre2022_state_class_month.csv",
+    "S46_pre2022_rto": "data/processed/S46_ka_bev_pre2022_rto_class_year.csv",
+    "S46_parameters": "data/processed/S46_demand_parameters.csv",
+    "S46_summary": "data/processed/S46_summary.json",
+    "S48_summary": "data/processed/S48_summary.json",
+    "S48_site_lifecycle": "data/processed/S48_site_lifecycle.csv",
+    "S65_programme_milestones": "data/processed/S65_programme_milestones.csv",
+    "S29_allfuel_office_dir": "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26",
+    "S68_kptcl_substations": "data/processed/S68_kptcl_substations.csv",
+    "S68_bescom_dt": "data/processed/S68_bescom_distribution_transformers.csv",
+    "S68_ulb_towns": "data/processed/S68_ulb_towns.geojson",
+    "S68_kiadb": "data/processed/S68_kiadb_industrial_areas.geojson",
+    "S68_escom_sections": "data/processed/S68_escom_sections.geojson",
+    "S68_summary": "data/processed/S68_summary.json",
+    "S69_public_candidates": "data/processed/S69_kgis_public_candidates.csv",
+    "S69_point_context": "data/processed/S69_point_context.csv",
+    "S69_urban_cells": "data/processed/S69_ghsl_urban_cells.csv",
+    "S69_nres_grid": "data/processed/S69_ghsl_nres_grid2km.csv",
+    "S69_district_economy": "data/processed/S69_district_economy.csv",
+    "S69_summary": "data/processed/S69_summary.json",
+    "S70_assembly": "data/processed/S70_ka_assembly_constituencies.geojson",
+    "S70_summary": "data/processed/S70_summary.json",
+    "S71_restricted_zones": "data/processed/S71_osm_restricted_zones.geojson",
+    "S72_commercial_premises": "data/processed/S72_osm_commercial_premises.geojson"
+  },
+  "pinned_sha256": {
+    "S33": "see configs/source_register.csv (checked at run time)",
+    "S34_guidelines": "see configs/source_register.csv (checked at run time)",
+    "S34_faq": "a36372cacfd10992855f9c8964c1104f4f4a255a25d25985ed1492588af4ea8f"
+  },
+  "supply": {
+    "charger_classes": {
+      "dc_car": [
+        "CCS-II",
+        "CCS",
+        "Combo (CCS-II+CHAdeMO)"
+      ],
+      "legacy_dc": [
+        "Bharat DC-001",
+        "CHAdeMo",
+        "CHAdeMO"
+      ],
+      "ac_car": [
+        "Type-II AC",
+        "Bharat AC-001",
+        "Bharat AC"
+      ],
+      "lev": [
+        "LEV AC Charge point",
+        "LEV AC Charge Point",
+        "LEV DC Charge Point (IS-17017-2-6)",
+        "LEV DC Charge Point (IS-17017-2-7)",
+        "LEV DC"
+      ],
+      "basis": "clause",
+      "source": "S33 Annexure I (page 14 of 36) and S34 section 4 Table 1: CCS-II (IS-17017-2-3) for e-4W DC; IS-17017-2-6/2-7 for light EVs. Design doc section 3.1: Bharat DC-001 (GB/T) and CHAdeMO do not count towards car capacity, so they form a separate legacy_dc class. Bharat AC-001 is a low-power AC standard usable by cars; it is grouped with Type 2 as ac_car."
+    },
+    "match_radius_m": {
+      "value": 100,
+      "sensitivity": [
+        25,
+        50,
+        100,
+        150
+      ],
+      "basis": "validated (desk-labelled sample)",
+      "source": "S48 matching validation: 1,359 BEE-OCM/OSM pairs within 500 m labelled from operator evidence plus 47 desk-read pairs; mutual-nearest matching at 100 m gives the highest F1 on OCM (precision 0.729, recall 0.765, F1 0.746; 25 m: 0.522; 50 m: 0.681; 150 m: 0.732). Precision stays 0.73-0.78 at every radius because co-located operators are merged; distance alone cannot separate them.",
+      "evidence": "data/processed/S48_match_validation.csv"
+    },
+    "match_rule": {
+      "value": "attribute_aware",
+      "options": [
+        "attribute_aware",
+        "distance_only"
+      ],
+      "same_operator_radius_m": 100,
+      "basis": "validated_choice",
+      "source": "outputs/supply/matching_validation_study.json (issue H): scored on 125 independently desk-labelled pairs (data/processed/S48_match_labels_assistant_2026-12-10.csv, stratified by distance, seed 20261210) and on the 47 owner desk labels; never on the automatic operator labels, which share the rule's evidence.",
+      "note": "attribute_aware = operator-agreeing pairs linked first as mutual nearest within same_operator_radius_m, then distance-only mutual nearest within match_radius_m, vetoed when the two records name different known operators (co-located CPOs). distance_only = previous rule. 300 m was declared before scoring; every labelled pair scored identically at 100/200/300/500 m (the gain is the veto), and the wider radii only add unlabelled merges (120 -> 131 links), so the conservative 100 m was kept: an unvalidated merge undercounts supply."
+    },
+    "grades": {
+      "A": "site seen in at least two independent sources (BEE + OCM/OSM, or OCM + OSM)",
+      "B": "BEE listing only",
+      "C": "OCM or OSM only",
+      "basis": "assumption",
+      "note": "Evidence-confidence grade, not a probability and not operating status. No source records operating status for BEE; OCM status is crowd-sourced."
+    },
+    "confidence": {
+      "_about": "Design doc section 3.1 evidence-confidence scores (heuristic, not probabilities): existence, public accessibility, record freshness, working status, location accuracy. Combined = product of the five. All values are assumptions with sources where stated.",
+      "existence": {
+        "sources_2plus": 1.0,
+        "bee_only": 0.9,
+        "ocm_only": 0.7,
+        "osm_only": 0.6,
+        "basis": "assumption",
+        "source": "unsourced; official BEE listing ranked above crowd sources; independent agreement raises existence"
+      },
+      "public": {
+        "public_listed": 0.9,
+        "membership_required": 0.7,
+        "restricted": 0.0,
+        "access_conflict": 0.5,
+        "basis": "assumption",
+        "source": "unsourced; Design doc: captive hubs never count as public"
+      },
+      "freshness": {
+        "half_life_years": 3.0,
+        "as_of": "2026-12-04",
+        "bee_record_date": "2025-10-26",
+        "basis": "assumption",
+        "source": "unsourced half-life; BEE list date from S15 ('data till 26th October 2025')"
+      },
+      "working": {
+        "unknown_prior": 0.7,
+        "ocm_operational": 0.8,
+        "ocm_temporarily_unavailable": 0.4,
+        "ocm_not_operational": 0.2,
+        "basis": "assumption",
+        "source": "Prior between the BESCOM app availability 166/310 = 0.54 (S50, verified 14 Jan 2025) and the OMC operational share 2,039/2,400 = 0.85 (S49, verified 1 Mar 2026). OCM statuses are crowd-sourced; 339 of 386 Karnataka records carry 2025 status dates, consistent with a bulk default. Note: working status is also represented by availability a, so the central scenario discounts operation twice (S48)."
+      },
+      "location": {
+        "valid": 1.0,
+        "district_disagree": 0.8,
+        "exact_duplicate_group": 0.9,
+        "basis": "assumption",
+        "source": "unsourced"
+      },
+      "independence_note": "OCM records may copy the BEE list (Design doc 3.1 'an aggregator that copies the BEE list counts as the BEE list'); OCM data provider for 382 of 386 records is 'Open Charge Map Contributors', so copying cannot be excluded. Grade A therefore means corroborated position, not proven independence.",
+      "evidence_rates": "data/processed/S48_summary.json confidence_evidence: corroboration, district agreement, coordinate validity and duplicate rates (evidence rates, not calibrated probabilities)."
+    }
+  },
+  "forecast": {
+    "series_start": "2022-01",
+    "origins": {
+      "first": "2024-09",
+      "last": "2025-09",
+      "basis": "assumption",
+      "source": "PREDICTION_ENGINE_SPEC section E1: 13 monthly origins, horizons 1-12."
+    },
+    "horizons": 12,
+    "test_a": {
+      "train_end": "2024-12",
+      "test_year": 2025,
+      "basis": "clause",
+      "source": "Design doc Table 10 test A: fit to Dec 2024, predict 2025; beat 'repeat last year' and a straight-line trend."
+    },
+    "ets_grid": {
+      "alpha": [
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        0.7
+      ],
+      "beta": [
+        0.01,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "phi": [
+        0.8,
+        0.9,
+        0.95,
+        0.98
+      ],
+      "gamma": [
+        0.05,
+        0.1,
+        0.2,
+        0.3
+      ],
+      "basis": "assumption"
+    },
+    "logistic_grid": {
+      "saturation_multiple": [
+        1.5,
+        2,
+        3,
+        5,
+        8,
+        12
+      ],
+      "basis": "assumption",
+      "note": "Market potential is not identifiable from 57 months of early adoption; the S-curve is a challenger only."
+    },
+    "interval_quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "interval": {
+      "method": {
+        "value": "online_meta",
+        "options": [
+          "online_meta",
+          "pooled_sqrt_h",
+          "empirical_by_horizon",
+          "pooled_level"
+        ],
+        "basis": "validated_choice",
+        "source": "Round 2 (reports/MODEL_REPAIR_REPORT_ROUND2_2026-12-10.md): online_meta chooses, at each origin and from resolved evaluations only, the candidate with the lowest mean log interval score. Selection period IS 2.860 vs 2.847 (pooled_sqrt_h, tie); final test F pairs: coverage 67.5% for both, interval score 1.000 -> 0.731, P90/P10 1.79 -> 1.60. Candidate list assembled after seeing component results (disclosed). pooled_sqrt_h = round-1 method; empirical_by_horizon = original method."
+      },
+      "calibration_history_start": {
+        "value": "2019-01",
+        "basis": "observed",
+        "source": "S46_ka_bev_pre2022_state_class_month.csv (S29 VAHAN dashboard, ELECTRIC(BOV) + PURE EV, same definition as S35; continuous at the seam: 4,885 in 2021-12, 4,939 in 2022-01). Used only to calibrate interval errors; point forecasts still fit on S35 from 2022-01.",
+        "note": "2019-01 = first full year of FAME-II (notified March 2019); fixed before any comparison."
+      },
+      "windows_months": {
+        "value": [
+          24
+        ],
+        "basis": "validated_choice",
+        "note": "Calibration window in months of target dates. 24 ranked first by mean log interval score on the selection period (3.181; online choice among 24/36/all 3.192; 36 months 3.209; all history 3.209); see forecast_method_study.json. A list of several windows makes the engine choose one online at each origin."
+      },
+      "coverage_target": {
+        "value": 0.8,
+        "basis": "clause",
+        "source": "Design doc Table 10 test F (80% of outcomes inside P10-P90)."
+      },
+      "p50": {
+        "value": "model_point",
+        "basis": "validated_choice",
+        "source": "Nested comparison (forecast_method_study.json p50_accuracy and reports/FORECAST_MODEL_REPAIR_REPORT.md): the median-bias adjustment of the previous engine made P50 less accurate than the model point in 10 of 11 series in both the selection and the final period (statewide final WAPE 14.2% raw vs 19.4% previous adjustment)."
+      },
+      "pooled_level": {
+        "tail_level": {
+          "value": 0.06,
+          "basis": "experimental",
+          "note": "P10/P90 bands are built from the 6th/94th percentiles of the pooled errors (not the 10th/90th)."
+        },
+        "horizon_exponent": {
+          "value": 0.25,
+          "basis": "experimental",
+          "note": "The band widens with h^0.25 (not sqrt(h)): for one target month the nested errors are nearly the same at every horizon."
+        },
+        "window_months": {
+          "value": 24,
+          "basis": "experimental"
+        },
+        "status": "experimental_option_not_default",
+        "source": "Interval study of 2026-12-10 (reports/FORECAST_INTERVAL_EXPERIMENT_2026-12-10.md). Chosen on DEV (11 series, targets <= 2024-06) and VAL (10 segments, targets 2024-07 to 2026-09). The 6% tail level had the lowest combined interval score among levels 4-10% and exponents 0/0.25/0.5. Statewide test F: coverage 78.6% (online_meta 67.5%); P90/P10 2.14 (1.60); log interval score 1.056 (0.731, worse). Test F had already been examined, so it is not an untouched holdout. All 26 pairs targeting 2026-03..09 are still missed: the March 2026 step-up is not solved."
+      },
+      "meta": {
+        "candidates": [
+          "w24",
+          "stud12",
+          "stud24",
+          "ew6",
+          "ew12",
+          "ew24",
+          "ew36"
+        ],
+        "default": "w24",
+        "min_resolved": 24,
+        "basis": "provisional_design_choice",
+        "note": "wN: pooled sqrt(h) errors over the last N months of targets; studN: errors divided by the model's 1-step volatility at their own origin (N-month window), pooled over all history and rescaled by today's volatility; ewN: all history, weights halving every N months."
+      }
+    },
+    "reconciliation": {
+      "value": "wls_structural",
+      "options": [
+        "wls_structural",
+        "none"
+      ],
+      "basis": "validated_choice",
+      "source": "outputs/forecast/forecast_method_study.json (issue E): WLS (MinT, structural variance = squared trailing-12 mean level) compared with bottom-up, top-down (trailing shares) and none on the selection period and the production backtest.",
+      "note": "Reconciles the monthly P50 paths so the ten segments sum to the statewide path; bands are then applied around the reconciled P50. none = independent forecasts (previous)."
+    },
+    "bulk_events": {
+      "value": "compound_poisson",
+      "options": [
+        "compound_poisson",
+        "none"
+      ],
+      "adi_threshold": 1.32,
+      "min_size": 30,
+      "ratio": 10,
+      "basis": "provisional_design_choice",
+      "source": "Syntetos-Boylan ADI > 1.32 marks intermittent series (standard classification, fixed a priori). Event = RTO-month with >= min_size registrations and >= ratio x (office trailing 12-month median + 1); contiguous months merge.",
+      "note": "Only intermittent series are decomposed (in the current data: 'other'; 371 ADAPTED VEHICLE registrations at KA11 in Mar-May 2026). none = previous treatment (the batch stays in the series and M0 repeats it yearly)."
+    },
+    "long_horizon_trend": {
+      "value": "linear_after_validated",
+      "options": ["linear_after_validated", "compounding"],
+      "basis": "method_correction",
+      "status": "provisional",
+      "validation": "independent validation pending: every month to 2026-09 was already examined; first 12-month archive scores from 2027-10, months 13 and later after that",
+      "source": "reports/LONG_HORIZON_FORECAST_CORRECTION_2026-12-13.md",
+      "note": "Affects only series whose selected model contains M3 (private car, e-auto). Months 1-12 are unchanged; later months add the yearly increment fitted for the 12th-month year instead of compounding it. No tuned parameter. compounding = previous method."
+    },
+    "scenario_end": "2030-12",
+    "plan_horizons": [
+      "2027-12",
+      "2030-12"
+    ],
+    "rto_share_window_months": 12
+  },
+  "segments": {
+    "two_wheeler": {
+      "classes": [
+        "M-CYCLE/SCOOTER",
+        "MOPED",
+        "MOTORISED CYCLE (CC > 25CC)",
+        "M-CYCLE/SCOOTER-WITH SIDE CAR",
+        "MOTOR CYCLE/SCOOTER-SIDECAR(T)",
+        "MOTOR CYCLE/SCOOTER-WITH TRAILER"
+      ],
+      "charger_family": "lev",
+      "public_planning": true,
+      "round1_segment": "Two-wheeler"
+    },
+    "two_wheeler_hire": {
+      "classes": [
+        "MOTOR CYCLE/SCOOTER-USED FOR HIRE"
+      ],
+      "charger_family": "lev",
+      "public_planning": true,
+      "round1_segment": "Two-wheeler (hire; bike taxi / delivery)"
+    },
+    "e_auto": {
+      "classes": [
+        "THREE WHEELER (PASSENGER)",
+        "THREE WHEELER (PERSONAL)"
+      ],
+      "charger_family": "lev",
+      "public_planning": true,
+      "round1_segment": "e-auto"
+    },
+    "e_rickshaw": {
+      "classes": [
+        "E-RICKSHAW(P)",
+        "E-RICKSHAW WITH CART (G)"
+      ],
+      "charger_family": "depot",
+      "public_planning": false,
+      "round1_segment": "e-rickshaw (depot; outside public planning)"
+    },
+    "three_wheeler_goods": {
+      "classes": [
+        "THREE WHEELER (GOODS)"
+      ],
+      "charger_family": "depot",
+      "public_planning": false,
+      "round1_segment": "goods (depot; outside public planning)"
+    },
+    "car_private": {
+      "classes": [
+        "MOTOR CAR"
+      ],
+      "charger_family": "car",
+      "public_planning": true,
+      "round1_segment": "Private car"
+    },
+    "car_cab": {
+      "classes": [
+        "MOTOR CAB",
+        "MAXI CAB"
+      ],
+      "charger_family": "car",
+      "public_planning": true,
+      "round1_segment": "App cab, taxi"
+    },
+    "bus": {
+      "classes": [
+        "BUS",
+        "EDUCATIONAL INSTITUTION BUS",
+        "PRIVATE SERVICE VEHICLE"
+      ],
+      "charger_family": "depot",
+      "public_planning": false,
+      "round1_segment": "bus (depot)"
+    },
+    "goods": {
+      "classes": [
+        "GOODS CARRIER",
+        "ARTICULATED VEHICLE"
+      ],
+      "charger_family": "depot",
+      "public_planning": false,
+      "round1_segment": "goods (depot)"
+    },
+    "other": {
+      "classes": [
+        "TRACTOR (COMMERCIAL)",
+        "AGRICULTURAL TRACTOR",
+        "FORK LIFT",
+        "ADAPTED VEHICLE"
+      ],
+      "charger_family": "depot",
+      "public_planning": false,
+      "round1_segment": "not in Design doc Table 3"
+    },
+    "basis": "clause",
+    "source": "Design doc Table 3 (segments built from VAHAN filters): app cab/taxi, e-auto, private car, company car, two-wheeler; e-rickshaw, bus and goods are depot-charged and outside public planning. S35 carries vehicle class only: transport/non-transport and owner type (company car vs individual) are not available, so 'company car' cannot be separated from 'private car' (blocked; see blocked_dimensions).",
+    "blocked_dimensions": {
+      "owner_type": "unavailable: the public VAHAN dashboard report axes are Vehicle Category, Vehicle Class, Norms, Fuel, Maker and State only (checked 2026-12-09); individual/firm/government ownership is not published in aggregate. Not inferred from vehicle class. Route: aggregate request to MoRTH/NIC or the Karnataka Transport Department.",
+      "transport_category": "available (observed): VAHAN Vehicle Category (transport T / non-transport NT) for battery-EV registrations statewide, 2022-01 to 2026-09 (S29 category batch); class-level mapping reconciles to the category totals within 0.3% (S46 summary). Office-level category is not held; the class list demand_evidence.transport_classes gives the transport share per RTO.",
+      "maker": "available statewide (observed): BEV maker x month per vehicle class 2022-2026 (S29 maker batch, S46_ka_bev_maker_mix.csv), used for energy per km. Office-level maker mix is not held, so 2W brand-network compatibility per unit cannot be computed.",
+      "government_institutional": "unavailable: no ownership field; class names identify buses (incl. educational institution buses) and goods/passenger transport but not the owner.",
+      "active_fleet": "Deregistrations by fuel are not published on the VAHAN dashboard; the registered stock (2003 onward) is used without retirement (energy.fleet_basis).",
+      "previous": "until 2026-12-09 owner type, transport category and maker were all listed as blocked"
+    },
+    "validation": "S46 checks the VAHAN class -> segment map against VAHAN vehicle categories (BEV, 2022-01..2026-09): TWO WHEELER(T) vs MOTOR CYCLE/SCOOTER-USED FOR HIRE, LIGHT MOTOR VEHICLE vs MOTOR CAR, LIGHT PASSENGER VEHICLE vs MOTOR CAB + MAXI CAB (data/processed/S46_summary.json)."
+  },
+  "energy": {
+    "_formula": "Design doc eq. (2): D = N x d x e x p (kWh/day). Capacity: energy.capacity_model (layered default: nameplate, operational, practical, estimated throughput, demand-implied utilisation); previous eq. (1) C = P x H x u x a (observed_utilisation). Requirement: n_min = (D - Q) / q_new (practical capacity), n_viable = (D / u_viable - N) / (24 x P_new).",
+    "fleet_proxy": {
+      "value": "registered BEV stock: VAHAN registrations 2003 onward (energy.fleet_basis)",
+      "basis": "observed",
+      "note": "Registered, not active: deregistrations and scrappage by fuel are not published, so retirement is a scenario (browser demand.retirement). The previous proxy (cumulative since 2022-01) stays selectable as energy.fleet_basis = since_2022."
+    },
+    "km_per_day": {
+      "two_wheeler": {
+        "low": 15.6931,
+        "base": 24.7525,
+        "high": 33.8119,
+        "basis": "surveyed",
+        "source": "S38 Figure 52, p. 50 (personal e-2W, Bengaluru 2023)",
+        "method": "mean of the binned distribution at bin lower edges / midpoints / upper edges; open bin bounded at 2x its lower edge",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "Bengaluru respondents; statewide use assumes the same daily distance outside Bengaluru"
+      },
+      "two_wheeler_hire": {
+        "low": 49.6,
+        "base": 64.5,
+        "high": 79.4,
+        "basis": "surveyed",
+        "source": "S38 Figure 72, p. 56 (commercial e-2W, Bengaluru 2023)",
+        "method": "mean of the binned distribution at bin lower edges / midpoints / upper edges; open bin bounded at 2x its lower edge",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "Bengaluru respondents; statewide use assumes the same daily distance outside Bengaluru"
+      },
+      "car_private": {
+        "low": 30.9406,
+        "base": 44.4059,
+        "high": 57.8713,
+        "basis": "surveyed",
+        "source": "S38 Figure 53, p. 50 (personal e-car, Bengaluru 2023)",
+        "method": "mean of the binned distribution at bin lower edges / midpoints / upper edges; open bin bounded at 2x its lower edge",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "Bengaluru respondents; statewide use assumes the same daily distance outside Bengaluru"
+      },
+      "car_cab": {
+        "low": 79.7,
+        "base": 95.0,
+        "high": 110.3,
+        "basis": "surveyed",
+        "source": "S38 Figure 74, p. 56 (commercial e-car, Bengaluru 2023)",
+        "method": "mean of the binned distribution at bin lower edges / midpoints / upper edges; open bin bounded at 2x its lower edge",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "Bengaluru respondents; statewide use assumes the same daily distance outside Bengaluru"
+      },
+      "e_auto": {
+        "low": 70.1,
+        "base": 85.05,
+        "high": 100.0,
+        "basis": "surveyed",
+        "source": "S38 Figure 73, p. 56 (commercial e-3W, Bengaluru 2023)",
+        "method": "mean of the binned distribution at bin lower edges / midpoints / upper edges; open bin bounded at 2x its lower edge",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "Bengaluru respondents; statewide use assumes the same daily distance outside Bengaluru"
+      }
+    },
+    "kwh_per_km": {
+      "two_wheeler": {
+        "low": 0.0267,
+        "base": 0.033,
+        "high": 0.045,
+        "basis": "certified",
+        "source": "S39 PM E-DRIVE certified kWh/100 km weighted by S29 Karnataka maker mix 2022-01..2026-09",
+        "method": "low = maker-weighted minimum certified model value, base = maker-weighted median model value (cars: OEM average), high = max(maker-weighted maximum, previous assumption high)",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "certified test-cycle values; matched 88% of the segment's registrations. High bound keeps the previous assumption because no real-world consumption data were acquired."
+      },
+      "two_wheeler_hire": {
+        "low": 0.027,
+        "base": 0.0304,
+        "high": 0.045,
+        "basis": "certified",
+        "source": "S39 PM E-DRIVE certified kWh/100 km weighted by S29 Karnataka maker mix 2022-01..2026-09",
+        "method": "low = maker-weighted minimum certified model value, base = maker-weighted median model value (cars: OEM average), high = max(maker-weighted maximum, previous assumption high)",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "certified test-cycle values; matched 50% of the segment's registrations. High bound keeps the previous assumption because no real-world consumption data were acquired."
+      },
+      "car_private": {
+        "low": 0.1045,
+        "base": 0.1045,
+        "high": 0.18,
+        "basis": "certified",
+        "source": "S40 ICCT GAR 2025 certified WLTP Wh/km weighted by S29 Karnataka maker mix 2022-01..2026-09",
+        "method": "low = maker-weighted minimum certified model value, base = maker-weighted median model value (cars: OEM average), high = max(maker-weighted maximum, previous assumption high)",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "certified test-cycle values; matched 99% of the segment's registrations. High bound keeps the previous assumption because no real-world consumption data were acquired."
+      },
+      "car_cab": {
+        "low": 0.1024,
+        "base": 0.1024,
+        "high": 0.18,
+        "basis": "certified",
+        "source": "S40 ICCT GAR 2025 certified WLTP Wh/km weighted by S29 Karnataka maker mix 2022-01..2026-09",
+        "method": "low = maker-weighted minimum certified model value, base = maker-weighted median model value (cars: OEM average), high = max(maker-weighted maximum, previous assumption high)",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "certified test-cycle values; matched 99% of the segment's registrations. High bound keeps the previous assumption because no real-world consumption data were acquired."
+      },
+      "e_auto": {
+        "low": 0.06,
+        "base": 0.0693,
+        "high": 0.1,
+        "basis": "certified",
+        "source": "S39 PM E-DRIVE certified kWh/100 km weighted by S29 Karnataka maker mix 2022-01..2026-09",
+        "method": "low = maker-weighted minimum certified model value, base = maker-weighted median model value (cars: OEM average), high = max(maker-weighted maximum, previous assumption high)",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "certified test-cycle values; matched 93% of the segment's registrations. High bound keeps the previous assumption because no real-world consumption data were acquired."
+      }
+    },
+    "public_share": {
+      "two_wheeler": {
+        "low": 0.3537,
+        "base": 0.42,
+        "high": 0.4893,
+        "basis": "surveyed",
+        "source": "S38 Figure 54, p. 50 (counts 88 home, 84 public, 28 workplace)",
+        "method": "share of respondents whose main charging location is a public station, used as the public energy share; low/high = Wilson 95% interval, n=200 (printed)",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "stated main location, not metered energy; company/employer hubs and swapping stations are not public charging"
+      },
+      "two_wheeler_hire": {
+        "low": 0.2519,
+        "base": 0.4,
+        "high": 0.569,
+        "basis": "surveyed",
+        "source": "S38 Figure 75, p. 56 (38% company charging, 40% public, 18% home, 4% company swapping)",
+        "method": "share of respondents whose main charging location is a public station, used as the public energy share; low/high = Wilson 95% interval, n=33 (approximation: Table 2 reports 100+ commercial respondents across e-2W, e-3W, e-car; split evenly)",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "stated main location, not metered energy; company/employer hubs and swapping stations are not public charging"
+      },
+      "car_private": {
+        "low": 0.3271,
+        "base": 0.4144,
+        "high": 0.5074,
+        "basis": "surveyed",
+        "source": "S38 Figure 55, p. 51 (counts 60 home, 46 public, 5 workplace)",
+        "method": "share of respondents whose main charging location is a public station, used as the public energy share; low/high = Wilson 95% interval, n=111 (printed)",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "stated main location, not metered energy; company/employer hubs and swapping stations are not public charging"
+      },
+      "car_cab": {
+        "low": 0.0309,
+        "base": 0.09,
+        "high": 0.2346,
+        "basis": "surveyed",
+        "source": "S38 Figure 77, p. 57 (68% company charging, 9% public, 9% home, 15% company swapping)",
+        "method": "share of respondents whose main charging location is a public station, used as the public energy share; low/high = Wilson 95% interval, n=33 (approximation (as above))",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "stated main location, not metered energy; company/employer hubs and swapping stations are not public charging"
+      },
+      "e_auto": {
+        "low": 0.0259,
+        "base": 0.08,
+        "high": 0.2217,
+        "basis": "surveyed",
+        "source": "S38 Figure 76, p. 57 (26% company charging, 8% public, 10% home, 56% company swapping)",
+        "method": "share of respondents whose main charging location is a public station, used as the public energy share; low/high = Wilson 95% interval, n=33 (approximation (as above))",
+        "evidence": "data/processed/S46_demand_parameters.csv",
+        "note": "stated main location, not metered energy; company/employer hubs and swapping stations are not public charging"
+      }
+    },
+    "charger_kw": {
+      "lev": {
+        "low": 3.3,
+        "base": 3.3,
+        "high": 12,
+        "basis": "clause",
+        "source": "S34 Table 1: light-EV chargers up to 12 kW; 3.3 is the modal BEE rating value for LEV rows (unit not stated by BEE, treated as kW only inside this assumption)"
+      },
+      "ac_car": {
+        "low": 3.3,
+        "base": 7.4,
+        "high": 22,
+        "basis": "clause",
+        "source": "S33 Annexure I: AC charge points up to 7 kW (Level 1) and 11/22 kW (Level 2)"
+      },
+      "dc_car": {
+        "low": 30,
+        "base": 60,
+        "high": 120,
+        "basis": "clause",
+        "source": "S34 Table 1: CCS-II 50-250 kW; S34 FAQ Q6 benchmark ratings 60/120 kW"
+      },
+      "rated_ranges": {
+        "basis": "clause",
+        "source": "S33 Annexure I (page 14 of 36); S34 Table 1 (connector standards by kW)",
+        "ranges_kw": {
+          "LEV AC": [
+            0,
+            7
+          ],
+          "LEV DC": [
+            0,
+            12
+          ],
+          "Bharat AC": [
+            3,
+            10
+          ],
+          "Type-II AC": [
+            3.3,
+            22
+          ],
+          "Bharat DC-001": [
+            10,
+            15
+          ],
+          "CCS": [
+            25,
+            250
+          ],
+          "Combo": [
+            25,
+            250
+          ],
+          "CHAdeMO": [
+            25,
+            62.5
+          ]
+        },
+        "match": "case-insensitive prefix or substring of the BEE charger_type; first match wins in this order"
+      }
+    },
+    "hours_per_day": {
+      "low": 12,
+      "base": 18,
+      "high": 24,
+      "basis": "assumption",
+      "source": "unsourced",
+      "note": "Sources investigated (S48): BEE list and the OCM export carry no hours; 1 of 67 OSM stations has opening_hours (24/7). No OCPI, OCPP or CPO hours data are public for Karnataka. Remains an assumption."
+    },
+    "utilisation": {
+      "low": 0.02,
+      "base": 0.05,
+      "high": 0.1,
+      "basis": "cited_unverified",
+      "source": "Design doc section 1 and Figure 4: public chargers run at about 1-5% utilisation [6]; 8-10% is needed for viability [7]",
+      "note": "Corroborated in range, not measured per charger: BESCOM's metered FY24 EV-category sales (LT-6(c) 9.04 MU, S47) equal 2.0% of the BEE-rated kW listed in BESCOM's 8 districts over 24 h (3.3% over 18 usable hours at availability 0.81); with HT (34.95 MU, includes depots) 9.7%. The BEE list postdates FY24 and chargers on host connections are unmetered here (S48)."
+    },
+    "availability": {
+      "low": 0.5355,
+      "base": 0.8137,
+      "high": 0.8496,
+      "basis": "reported",
+      "source": "S48 availability evidence (Karnataka): low = BESCOM EV Mithra app 166 of 310 stations available on 14 Jan 2025 (S50); high = OMC-reported 2,039 of 2,400 Karnataka stations operational on 1 Mar 2026 (S49 RS UQ 3910); base = pooled (166 + 2,039) / (310 + 2,400).",
+      "note": "Point-in-time share of stations reported operational (app or operator status), not time-weighted uptime or connector availability. Reporters found app-'functional' BESCOM stations closed (S50); IEEFA's 2024 Delhi sample found ~84% of chargers not functional (S51, other geography). No Karnataka uptime or OCPI status data are held.",
+      "evidence": "data/processed/S48_summary.json"
+    },
+    "compatibility": {
+      "_about": "c(i,s): share of a charger of class i usable by segment s (Design doc eq. 1). Base partitions classes by family so a charger is never counted for two families; within a family, capacity is allocated to segments in proportion to their demand, so allocations sum to the charger's energy (no double counting).",
+      "base": {
+        "lev": {
+          "two_wheeler": 1,
+          "two_wheeler_hire": 1,
+          "e_auto": 1
+        },
+        "ac_car": {
+          "car_private": 1,
+          "car_cab": 1
+        },
+        "dc_car": {
+          "car_private": 1,
+          "car_cab": 1
+        },
+        "car_untyped": {},
+        "legacy_dc": {},
+        "unknown": {}
+      },
+      "high": {
+        "lev": {
+          "two_wheeler": 1,
+          "two_wheeler_hire": 1,
+          "e_auto": 1
+        },
+        "ac_car": {
+          "car_private": 1,
+          "car_cab": 1,
+          "e_auto": 1
+        },
+        "dc_car": {
+          "car_private": 1,
+          "car_cab": 1
+        },
+        "car_untyped": {
+          "car_private": 1,
+          "car_cab": 1
+        },
+        "legacy_dc": {
+          "car_private": 1,
+          "car_cab": 1
+        },
+        "unknown": {}
+      },
+      "basis": "clause",
+      "source": "S33 Annexure I and S34 Table 1 (connector standards by vehicle category); Design doc section 3.1 excludes Bharat DC-001 (GB/T) and CHAdeMO from car capacity. The 'high' variant (Type 2 for e-autos, legacy DC and untyped OSM records counted) is a sensitivity only."
+    },
+    "capacity_scenarios": {
+      "low": {
+        "rule": "eligible chargers with combined evidence confidence >= min_confidence, availability at its low value",
+        "min_confidence": 0.5,
+        "availability": "low",
+        "compatibility": "base"
+      },
+      "central": {
+        "rule": "every eligible charger weighted by its combined evidence confidence, availability at base",
+        "availability": "base",
+        "compatibility": "base"
+      },
+      "high": {
+        "rule": "every eligible charger (weight 1), availability at its high value, high compatibility variant",
+        "availability": "high",
+        "compatibility": "high"
+      },
+      "eligible": "public (not restricted/captive) and compatible with the segment; commissioning and energisation are not recorded by any source, so no charger is excluded or confirmed on that basis",
+      "basis": "clause",
+      "source": "Design doc section 3.3 'Compatible capacity as a range'. min_confidence is an assumption."
+    },
+    "capacity_model": {
+      "value": "layered",
+      "options": [
+        "layered",
+        "observed_utilisation"
+      ],
+      "_about": "How listed chargers become capacity (reports/CAPACITY_MODEL_REPORT.md). layered (default) keeps five measures apart: nameplate N = w x P x 24; operational O = w x a x H x c x p (available guns, open hours, the power vehicles draw); practical Q = w x a x 24 x c x p x min(H/24, rho*(c)/k) (planning capacity under a busy-hour service standard); estimated current throughput T = N x u_obs; demand-implied utilisation D/N and occupancy D/O. Availability a is applied once; the listing weight w uses only existence and public access (working status is availability; freshness and location are not capacity). observed_utilisation = the previous formula C = P x H x u x a x combined confidence (comparison only).",
+      "levels": {
+        "service": "base",
+        "power": "base",
+        "note": "Capacity scenarios keep these at base; the statewide central_low / central_high / stress runs move both to high / low."
+      },
+      "listing_weight": {
+        "components": [
+          "existence",
+          "public"
+        ],
+        "low_min_weight": 0.8,
+        "basis": "assumption",
+        "note": "Central capacity weights each listing by existence x public (the evidence that it is a real public charger); low keeps listings with weight >= 0.8 (BEE or corroborated, public listed); high counts every public listing. Working status is represented by availability a only; freshness and location stay in the confidence score used to rank field verification, not in capacity."
+      },
+      "service_wait_probability": {
+        "low": 0.2,
+        "base": 0.3,
+        "high": 0.5,
+        "basis": "assumption",
+        "note": "Planning service standard: the busy-hour probability that an arriving vehicle waits for a gun (Erlang C, M/M/c, c = guns of the class at the site). low = strict standard = less practical capacity. No Indian service standard was found; no queue or session data are held."
+      },
+      "peak_factor": {
+        "car": 1.2428,
+        "lev": 1.6441,
+        "basis": "derived",
+        "source": "S38 Table 4 (CSTEP 2023 Bengaluru EV-owner survey, charging time preference by segment: 8 AM-4 PM, 4-10 PM, 10 PM-8 AM), mixed by the statewide base public demand of each family's segments: busiest band's hourly rate / all-day mean hourly rate.",
+        "note": "Survey time preference covers all charging (mostly home); band averages understate the true busiest hour. Derived by src/evinfra/prediction/capacity_model_study.py (tested equal)."
+      },
+      "vehicle_power_kw": {
+        "lev": {
+          "two_wheeler": {
+            "low": 0.78,
+            "base": 1.0327,
+            "high": 3.3
+          },
+          "two_wheeler_hire": {
+            "low": 0.78,
+            "base": 1.0327,
+            "high": 3.3
+          },
+          "e_auto": {
+            "low": 3.3,
+            "base": 3.3,
+            "high": 3.3
+          }
+        },
+        "ac_car": {
+          "car_private": {
+            "low": 3.3,
+            "base": 3.3,
+            "high": null
+          },
+          "car_cab": {
+            "low": 7.2,
+            "base": 7.2,
+            "high": null
+          },
+          "e_auto": {
+            "low": 3.3,
+            "base": 3.3,
+            "high": null
+          }
+        },
+        "dc_car": {
+          "car_private": {
+            "low": 25,
+            "base": 25,
+            "high": null
+          },
+          "car_cab": {
+            "low": 50,
+            "base": 50,
+            "high": null
+          }
+        },
+        "basis": "published_assumption",
+        "source": "S38 Table 6 'EV charger gun specifications in 2023' (CSTEP, 'based on market review'): input power from the grid, slow / fast: e-2W 0.78 / 3.3 kW (2 h / 1 h), e-3W 3.3 kW slow, e-4W personal 3.3 / 25 kW, e-4W commercial 7.2 / 50 kW. Cars use the slow value at AC and the fast value at DC.",
+        "note": "Power a vehicle draws, capped by the gun's rating (delivered = min(gun kW, vehicle kW)); mixed over the segments a gun serves in proportion to their demand, by occupied time. null = vehicle does not limit (gun rating; the previous model's implicit assumption, kept as the high bound). e-2W base = occupied-time mean of fast (3.3 kW, 1 h) and slow (0.78 kW, 2 h) sessions with fast_session_share_e2w of public sessions fast."
+      },
+      "fast_session_share_e2w": {
+        "value": 0.1823,
+        "basis": "derived",
+        "source": "S38: 57% of personal e-2W are fast-charge compatible; of these 53% fast-charge once a month, 33% 2-3, 8% 3-5, 6% >5 times (Fig. 60; midpoints 1, 2.5, 4, 6) = 1.16 fast sessions a month per e-2W; charging frequency 3.49 sessions a week (Fig. 56) = 15.2 a month; fast = 7.6% of sessions; public main location 0.42 (S46): all fast sessions taken as public = 0.181 of public sessions.",
+        "note": "Assumes public sessions are 42% of sessions and every fast session is public; the e-2W base power follows from it."
+      },
+      "observed_utilisation_24h": {
+        "low": 0.01,
+        "base": 0.0199,
+        "high": 0.05,
+        "basis": "measured (base); cited_unverified (range)",
+        "source": "base: BESCOM FY24 LT-6(c) metered EV-tariff energy 9.04 MU / (51,794 BEE-rated kW listed in BESCOM's 8 districts x 8,760 h) (S47, S48); range: Design doc section 1 cites 1-5% utilisation of public chargers [6].",
+        "note": "Diagnostic only: estimated current throughput T = nameplate x u_obs. Not a capacity limit. One ESCOM, one year, LT only, all charger types; the BEE list postdates FY24."
+      },
+      "viability_utilisation_24h": {
+        "low": 0.08,
+        "base": 0.09,
+        "high": 0.1,
+        "basis": "cited_unverified",
+        "source": "Design doc section 1: 8-10% utilisation is needed for viability [7]. The cited figure's basis is not stated; it is read as a share of 24-hour nameplate.",
+        "note": "Upper end of the build window: beyond n_viable additional chargers, network utilisation of nameplate falls below this value."
+      }
+    },
+    "requirement_aggregation": {
+      "value": "unit_sum",
+      "options": [
+        "unit_sum",
+        "statewide_net"
+      ],
+      "basis": "validated_choice",
+      "source": "Round 2: the statewide residual nets one unit's spare capacity against another's shortfall (e.g. surplus in Tumakuru against need in Bengaluru or Dakshina Kannada). At Dec 2027 base: statewide_net 138, unit_sum 412.",
+      "note": "unit_sum = sum of unit shortfalls (no cross-unit pooling; units are registering-office groups, so this assumes charging within the unit). statewide_net = previous (full pooling). The truth lies between; both are reported."
+    },
+    "previous_assumptions": {
+      "note": "Values used before the S46 evidence (2026-12-07); selectable as energy.parameter_set = assumption and in the browser as demand.paramSet.",
+      "km_per_day": {
+        "two_wheeler": {
+          "low": 20,
+          "base": 30,
+          "high": 40,
+          "basis": "assumption",
+          "source": "unsourced"
+        },
+        "two_wheeler_hire": {
+          "low": 60,
+          "base": 90,
+          "high": 120,
+          "basis": "assumption",
+          "source": "unsourced"
+        },
+        "car_private": {
+          "low": 25,
+          "base": 35,
+          "high": 50,
+          "basis": "assumption",
+          "source": "unsourced"
+        },
+        "car_cab": {
+          "low": 150,
+          "base": 200,
+          "high": 250,
+          "basis": "cited_unverified",
+          "source": "Design doc Table 3 citing ICCT [10]: about 200 km/day"
+        },
+        "e_auto": {
+          "low": 100,
+          "base": 130,
+          "high": 160,
+          "basis": "cited_unverified",
+          "source": "Design doc Table 3 citing CEEW [12]: 100-160 km/day"
+        }
+      },
+      "kwh_per_km": {
+        "two_wheeler": {
+          "low": 0.025,
+          "base": 0.035,
+          "high": 0.045,
+          "basis": "assumption",
+          "source": "unsourced"
+        },
+        "two_wheeler_hire": {
+          "low": 0.025,
+          "base": 0.035,
+          "high": 0.045,
+          "basis": "assumption",
+          "source": "unsourced"
+        },
+        "car_private": {
+          "low": 0.12,
+          "base": 0.15,
+          "high": 0.18,
+          "basis": "assumption",
+          "source": "unsourced"
+        },
+        "car_cab": {
+          "low": 0.12,
+          "base": 0.15,
+          "high": 0.18,
+          "basis": "assumption",
+          "source": "unsourced"
+        },
+        "e_auto": {
+          "low": 0.06,
+          "base": 0.08,
+          "high": 0.1,
+          "basis": "assumption",
+          "source": "unsourced"
+        }
+      },
+      "public_share": {
+        "two_wheeler": {
+          "low": 0.02,
+          "base": 0.05,
+          "high": 0.1,
+          "basis": "assumption",
+          "source": "unsourced; Design doc section 1: scooters charge at home where housing societies allow"
+        },
+        "two_wheeler_hire": {
+          "low": 0.2,
+          "base": 0.4,
+          "high": 0.6,
+          "basis": "assumption",
+          "source": "unsourced"
+        },
+        "car_private": {
+          "low": 0.05,
+          "base": 0.1,
+          "high": 0.2,
+          "basis": "assumption",
+          "source": "unsourced"
+        },
+        "car_cab": {
+          "low": 0.5,
+          "base": 0.7,
+          "high": 0.9,
+          "basis": "assumption",
+          "source": "unsourced; Design doc section 1: a cab needs public fast charging"
+        },
+        "e_auto": {
+          "low": 0.3,
+          "base": 0.5,
+          "high": 0.7,
+          "basis": "assumption",
+          "source": "unsourced"
+        }
+      },
+      "p_without_home": {
+        "value": 0.9,
+        "basis": "assumption",
+        "source": "unsourced"
+      }
+    },
+    "parameter_set": {
+      "value": "evidence",
+      "options": [
+        "evidence",
+        "assumption"
+      ],
+      "basis": "planner_input",
+      "note": "evidence = S46 values in energy.km_per_day / kwh_per_km / public_share and p_without_home; assumption = energy.previous_assumptions (the pre-S46 baseline, for comparison)."
+    },
+    "fleet_basis": {
+      "value": "registered_stock",
+      "options": [
+        "registered_stock",
+        "since_2022"
+      ],
+      "basis": "observed",
+      "source": "S29 VAHAN dashboard BEV (ELECTRIC(BOV) + PURE EV) registrations 2003-2021, statewide by class and month; offices 2012-2021 (data/processed/S46_ka_bev_pre2022_*)",
+      "note": "registered_stock = all BEV registrations on VAHAN (2003 onward) without retirement: registered, not active (deregistrations by fuel are not published; demand.retirement remains the survival scenario). since_2022 = the previous proxy."
+    },
+    "previous_supply_assumptions": {
+      "note": "Supply values used before S48 (2026-12-08); selectable as energy.supply_parameter_set = assumption and in the browser as supply.paramSet.",
+      "availability": {
+        "low": 0.55,
+        "base": 0.75,
+        "high": 0.95,
+        "basis": "assumption",
+        "source": "unsourced; Design doc cites BESCOM app 166 of 310 Bengaluru stations available in January 2025 [4] (0.54) as a low reference"
+      },
+      "charger_kw_basis": "class"
+    },
+    "supply_parameter_set": {
+      "value": "evidence",
+      "options": [
+        "evidence",
+        "assumption"
+      ],
+      "basis": "planner_input",
+      "note": "evidence = per-row BEE rated kW where within its connector standard (energy.charger_kw_basis = rated) and the Karnataka operating-share availability range; assumption = class kW and the previous availability (energy.previous_supply_assumptions)."
+    },
+    "charger_kw_basis": {
+      "value": "rated",
+      "options": [
+        "rated",
+        "class"
+      ],
+      "basis": "documented",
+      "source": "S48 rating validation: BEE charger_rating values equal OCM power (kW, as reported) within 10% at 73 of 80 DC-car and 12 of 19 AC-car linked site classes; standard-type values lie inside the connector standards' kW ranges (S33 Annexure I, S34 Table 1) for 100% of LEV AC, Bharat AC-001, Type-II AC and CCS rows.",
+      "rule": "A BEE row's charger_rating_value is used as kW when it lies inside energy.charger_kw.rated_ranges for its charger type; otherwise the class kW (energy.charger_kw.<class>.base) is used and the row is counted as a fallback. OCM- and OSM-only sites keep class kW.",
+      "note": "Charger-level (cabinet) rating; connector-level outputs and simultaneous-output limits of shared cabinets are not in any held source."
+    }
+  },
+  "region_states": {
+    "pressure_rule": "high if the unit's base-case public energy demand / deliverable listed capacity exceeds the median across units",
+    "trend_rule": "rising if forecast P50 registrations in the next 12 months x the unit's significant share-change factor exceed the last 12 observed months (trend_method)",
+    "trend_method": {
+      "value": "local_eb",
+      "options": [
+        "local_eb",
+        "local_significant",
+        "statewide_inherited"
+      ],
+      "z": 1.96,
+      "basis": "validated_choice",
+      "source": "Round 2: empirical-Bayes shrinkage of log share momentum toward 0 (tau2 by method of moments). Test B (13 origins, h=12 unit WAPE): none 0.2451, local_significant 0.2434, local_eb 0.2412; next-12 cumulative WAPE: none 0.1256, local_significant 0.1311, local_eb 0.1278. Momentum ranks persist weakly (Spearman 0.62 over 6 months, 0.06 over 12): a near-term signal.",
+      "note": "local_eb = round 2; local_significant = round 1 (|t| >= z); statewide_inherited = original. The class uses the 90% posterior interval of log momentum."
+    },
+    "capacity_rule": "short if base-case demand exceeds base-case deliverable capacity of listed compatible chargers",
+    "min_registrations_last_12m": 300,
+    "basis": "clause",
+    "source": "Design doc Table 4 (eight region states). Thresholds are assumptions.",
+    "lead_time_months": {
+      "basis_selected": "programme_evidence",
+      "options": [
+        "programme_evidence",
+        "previous_assumption"
+      ],
+      "programme_evidence": {
+        "low": 12,
+        "base": 24,
+        "high": 36,
+        "basis": "estimated",
+        "low_basis": "officially_reported plan: MHI expected the 7,432 FAME-II OMC stations sanctioned on 2023-03-28 to be completed by March 2024 (S64)",
+        "base_basis": "provisional_design_choice inside the evidence bounds (between the 12-month plan and the 35-month point at which 71% were operational); no completion-time distribution exists",
+        "high_basis": "observed aggregate: on 2026-03-01 (35 months after the OMC sanction) 6,645 of 9,332 FAME-II sanctioned stations (71.2%) were operational nationally (S49 RS UQ3911), so at least 28.8% took longer than 35 months",
+        "source": "S65_lead_time_evidence.csv (S64, S49, S34)",
+        "note": "Sanction-to-operation for scheme-funded public charging. Programme-level, national; no Karnataka project-level milestone record exists. PM E-DRIVE had installed 0 of 1,571 Karnataka chargers on 2026-07-22, about 10 months after its guidelines (S49, S34)."
+      },
+      "previous_assumption": {
+        "low": 6,
+        "base": 12,
+        "high": 18,
+        "basis": "assumption",
+        "source": "unsourced; Design doc eq. (4) decision date = shortage date - lead time (land, tender, grid connection)"
+      },
+      "stages": {
+        "rule": "critical path = sanction/approval -> tender and award -> site handover -> max(grid connection, civil and electrical installation) -> inspection and commissioning; grid connection and installation overlap and are not added",
+        "grid_connection_statutory_max": {
+          "lt_existing_network_metro_other_municipal_rural_clear_working_days": [
+            7,
+            15,
+            30
+          ],
+          "lt_extension_clear_working_days": 45,
+          "hv_11kv_extension_clear_working_days": 60,
+          "hv_33kv_extension_clear_working_days": 90,
+          "new_substation": "per approved DPR/estimate (KERC SoP 2022 reg. 3(5)(b)); draft ESR 2026: 24 months",
+          "basis": "officially_reported (statutory maximum, not observed performance)",
+          "source": "S62 KERC SoP Regulations 2022 reg. 3(4)-(5); S65_connection_deadlines.csv"
+        },
+        "other_stages": "unavailable: no tender, award, work-order, site-handover, energisation or commissioning date was found for any Karnataka public charging project",
+        "finding": "Statutory connection maxima (about 0.3-4 months) are far shorter than the observed programme delays (more than 35 months for 29% of FAME-II stations), so the evidence does not support deriving the total from stage sums; the total is set from programme evidence and the stages are documented for when project records exist."
+      }
+    },
+    "thresholds": {
+      "pressure_quantile": {
+        "value": 0.5,
+        "basis": "provisional_design_choice",
+        "note": "high pressure = demand/capacity (central) above this quantile of the comparison population (units with sufficient evidence, same family)",
+        "evidence": "Sensitivity tested in outputs/timing/timing_region_study.json; not an official standard."
+      },
+      "capacity_insufficient_ratio": {
+        "value": 1.0,
+        "basis": "clause",
+        "note": "Design doc Table 4: capacity short when estimated demand exceeds effective (central) capacity"
+      },
+      "rising_ratio": {
+        "value": 1.0,
+        "basis": "provisional_design_choice",
+        "note": "rising when next-12-month P50 registrations / last 12 observed months > this value",
+        "evidence": "Sensitivity tested in outputs/timing/timing_region_study.json; not an official standard."
+      },
+      "min_registrations_last_12m": {
+        "value": 300,
+        "basis": "provisional_design_choice",
+        "evidence": "Sensitivity tested in outputs/timing/timing_region_study.json; not an official standard."
+      },
+      "min_listed_chargers": {
+        "value": 1,
+        "basis": "provisional_design_choice",
+        "evidence": "Sensitivity tested in outputs/timing/timing_region_study.json; not an official standard."
+      },
+      "stability_margin": {
+        "pressure_relative": 0.1,
+        "trend_ratio": 0.05,
+        "basis": "provisional_design_choice",
+        "note": "A unit is marked borderline when its demand/capacity lies within this relative distance of the pressure cut, or its trend ratio within this distance of the rising threshold. Classification is unchanged; the flag reports instability (S66 timing_region_study: jackknife and threshold sweeps)."
+      },
+      "inventory_check": {
+        "value": 1,
+        "basis": "physical_bound",
+        "source": "Round 2 (issue C): demand above the 24-hour nameplate of every listed charger cannot be served by the listing; LEV demand exceeds it in 27 of 29 units (lev_consistency_study.json). 0 = previous behaviour (such units were classified as shortages).",
+        "note": "applies to both families; car demand exceeds nameplate in no unit at the base case"
+      }
+    }
+  },
+  "norms": {
+    "highway_spacing_km": {
+      "value": 20,
+      "sensitivity": [
+        15,
+        20,
+        25
+      ],
+      "basis": "clause",
+      "source": "S33 clause 11(1)(b), page 7 of 36: every 20 km on both sides of highways, expressways and major roads (advisory: 'may be adopted')"
+    },
+    "heavy_duty_spacing_km": {
+      "value": 100,
+      "basis": "clause",
+      "source": "S33 clause 11(1)(c), page 7; clause 12(7)(i), page 9: at least two chargers of at least 240 kW each"
+    },
+    "heavy_duty_min_rating_value": {
+      "value": 240,
+      "basis": "clause",
+      "note": "BEE rating values carry no unit; a site meets the screen only if it lists >= 2 DC rows with rating value >= 240. Reported as a screen, not as verified kW."
+    },
+    "urban_cell_km": {
+      "value": 1,
+      "basis": "clause",
+      "source": "S33 clause 11(1)(a), page 7: by FY 2030 at least one charging station within a 1 km x 1 km grid in urban areas notified by the state"
+    },
+    "urban_proxy_amenity_min": {
+      "value": 5,
+      "sensitivity": [
+        3,
+        5,
+        10
+      ],
+      "basis": "assumption",
+      "note": "No list of state-notified urban areas is held. A cell is an urban proxy if it contains an OSM place=city/town node, or holds at least this many S23 amenities and its centre lies within urban_anchor_radius_km of an OSM urban place node (city, town, suburb, quarter, neighbourhood). The anchor rule was added after amenity density alone flagged village clusters in heavily mapped districts (e.g. Yadgir: 1,777 amenities, mostly village schools and temples). Checked 2026-12-09: no notified urban local body list or boundaries could be acquired (DMA site did not respond; the LGD download needs a CAPTCHA), so the proxy is retained and is not a legal ULB notification."
+    },
+    "urban_basis": {
+      "value": "osm_proxy",
+      "options": [
+        "osm_proxy",
+        "kgis_ulb",
+        "ghsl_smod"
+      ],
+      "smod_min_class": 22,
+      "smod_min_class_basis": "assumption: GHSL Degree of Urbanisation classes 30 (urban centre), 23 (dense urban cluster) and 22 (semi-dense urban cluster) stand for cities and towns; 21 (suburban or peri-urban, 18,520 Karnataka cells) is left out as it is not a town for the S33 urban grid",
+      "basis": "evidence",
+      "source": "S68 K-GIS urban local body boundaries (319 towns with LGD codes: 18 city corporations incl. the 5 GBA corporations, 64 CMC, 120 TMC, 112 TP, 4 NAC, 1 untyped)",
+      "note": "Which 1 km cells count as urban for the S33 11(1)(a) grid: osm_proxy = OSM city/town node or amenity-density rule (previous); kgis_ulb = cell centre inside a K-GIS ULB boundary. The K-GIS polygons are the closest held proxy for state-notified urban areas but are not a gazette notification. ghsl_smod = cell centre in a GHSL SMOD 2020 urban class (S69: urban centre, dense or semi-dense urban cluster, suburban; Degree of Urbanisation built-up and population density, not jurisdiction)."
+    },
+    "corridor_buffer_km": {
+      "value": 1.0,
+      "basis": "assumption",
+      "note": "A site within this straight-line distance of a road sample counts as on the corridor for both directions (opposite-side placement is not visible in the data). Retained after S56: under 2 km straight line, routed access is a median 1.45x the straight line, so a 1 km buffer corresponds to roughly 1.5 km by road; no source sets a different access distance.",
+      "evidence": "S56"
+    },
+    "road_sample_km": {
+      "value": 1.0,
+      "basis": "assumption",
+      "note": "Retained: with S/2 = 10 km look-ups the 1 km sampling error is at most 0.5 km per gap end; corridor length is measured on the way geometry, not on the samples."
+    },
+    "road_ref_pattern": "^(NH|SH)\\s*-?\\s*[0-9]",
+    "oneway_centreline_factor": {
+      "value": 0.5,
+      "applies_to": "paired",
+      "pair_distance_m": 100,
+      "basis": "derived",
+      "previous_applies_to": "all one-way pieces",
+      "source": "S56 one-way pairing on the S23 NH/SH ways: 97.2% of one-way length (6935.9 km) has an opposite-direction one-way piece within 100 m (dual carriageway); 201.2 km are single one-way sections.",
+      "note": "Only a one-way piece with an opposite-direction partner within pair_distance_m carries half its length; a single one-way section carries its full length (halving it undercounted corridor km)."
+    },
+    "urban_anchor_places": {
+      "value": [
+        "city",
+        "town",
+        "suburb",
+        "quarter",
+        "neighbourhood"
+      ],
+      "basis": "assumption"
+    },
+    "urban_anchor_radius_km": {
+      "value": 3,
+      "sensitivity": [
+        2,
+        3,
+        5
+      ],
+      "basis": "assumption",
+      "note": "Guards the amenity-density proxy against OSM mapping-intensity bias."
+    },
+    "intercity_fast_km": {
+      "value": 50,
+      "basis": "secondary_report_unverified",
+      "source": "Reported only by secondary media (Mercom, Siasat) as a Karnataka Clean Mobility Policy 2025-30 provision; a vendor blog gives 60-70 km. Not in any official document held: absent from the MoP 2024 guidelines (S33: 20 km both sides, 100 km heavy-duty) and from the Invest Karnataka policy press release (S55). The policy text and government order were not found (S57). Treated as a non-statutory comparison, not a policy requirement."
+    },
+    "norm_2022_comparison": {
+      "highway_spacing_km": 25,
+      "urban_cell_km": 3,
+      "basis": "cited_unverified",
+      "source": "PREDICTION_ENGINE_SPEC and COMPETITIVE_ADVANTAGE_BLUEPRINT report 2022 MoP norms of 25 km highway spacing and a 3 km x 3 km urban grid. The 2022 guideline is not held; S33 (2024) is held and verified and is the primary norm."
+    }
+  },
+  "access": {
+    "thresholds_km": [
+      5,
+      10,
+      20
+    ],
+    "detour_factor": {
+      "value": 1.32,
+      "sensitivity": [
+        1.2,
+        1.32,
+        1.51
+      ],
+      "basis": "derived",
+      "previous_value": 1.3,
+      "previous_sensitivity": [
+        1.2,
+        1.3,
+        1.4
+      ],
+      "source": "S56 (data/processed/S56_summary.json): routed distance on the S21 OSM Karnataka network (car-routable ways, one-way and access restrictions) to the network-nearest listed site over straight-line distance to the straight-nearest site, 581 sampled settlements whose straight-line nearest site is 2-20 km away: median 1.32, P25 1.2, P75 1.51.",
+      "note": "The ratio falls with distance (median 1.45 under 2 km, 1.27 at 10-20 km). x1.3 classified 94.1% of sampled settlements the same way as routing at 10 km. The engine keeps one factor (straight line x factor) because scenarios change the site set; routed distances are cached for the sample only."
+    },
+    "place_weights": {
+      "city": 10,
+      "town": 5,
+      "suburb": 2,
+      "quarter": 1,
+      "neighbourhood": 1,
+      "village": 1,
+      "hamlet": 0.5,
+      "basis": "assumption",
+      "note": "Previous baseline (access.settlement_weighting = place_type): place-type weights standing in for population. Kept for comparison and as a fallback; not used when settlement_weighting is population."
+    },
+    "resilience_radius_km": 10,
+    "travel_time": {
+      "speeds_kmh": {
+        "motorway": 80,
+        "trunk": 60,
+        "primary": 45,
+        "secondary": 35,
+        "tertiary": 25,
+        "link": 30,
+        "off_network": 15
+      },
+      "thresholds_min": [
+        15,
+        30,
+        60
+      ],
+      "basis": "assumption",
+      "source": "unsourced free-flow speeds; no traffic data held. Network = S23 major roads (tertiary and above), undirected; minor roads are absent, so off-network legs use straight line x detour factor at off_network speed. Posted limits from OSM are compared in posted_limit_comparison (S56); no observed traffic speeds are held.",
+      "posted_limit_comparison": {
+        "osm_maxspeed_median_kmh": {
+          "motorway": 100.0,
+          "trunk": 80.0,
+          "primary": 60.0,
+          "secondary": 50.0,
+          "tertiary": 40.0
+        },
+        "osm_maxspeed_km_share": {
+          "motorway": 0.735,
+          "trunk": 0.1975,
+          "primary": 0.0611,
+          "secondary": 0.0406,
+          "tertiary": 0.0141
+        },
+        "source": "S56_road_class_attributes.csv (S21 OSM maxspeed tags)",
+        "note": "Posted limits, not observed speeds; tagged on 73% of motorway length but under 20% of trunk and 6% or less of other classes. The assumed free-flow speeds sit at 0.6-0.8 of the posted medians and are kept. No observed or congested speed source was acquired (commercial APIs need a key and licence; no open traffic-police dataset found)."
+      }
+    },
+    "population_weighting": {
+      "status": "implemented",
+      "reason": "S37: WorldPop R2025A 2025 constrained population (modelled estimate, CC BY 4.0) clipped to the S23 Karnataka boundary and allocated to the nearest in-state S23 settlement (src/evinfra/analysis/build_worldpop_population.py). Only 360 of 27,881 settlements carry an OSM population tag, so tags are used for validation only. Census 2011 population exists only at district level and is used to validate district totals."
+    },
+    "settlement_weighting": {
+      "value": "population",
+      "options": [
+        "population",
+        "population_raw",
+        "place_type"
+      ],
+      "basis": "estimate",
+      "note": "How settlements are weighted wherever the engine weights them: access shares, district roll-ups, critical-site ranking, planner settlement demand (equity: the weight itself; efficiency: each unit's VAHAN-based next-12-month demand spread over its settlements in proportion to the weight) and redundancy. 'population' (default) = S37 WorldPop 2025 allocation, each Census 2011 district scaled to its 2011 share of the state (WorldPop decides where people live within a district; the state total is WorldPop's); 'population_raw' = S37 WorldPop 2025 as published (its district totals diverge strongly from Census 2011, see S37 summary); 'place_type' = the previous place_weights baseline. Statewide and unit demand totals come from VAHAN registrations under either option.",
+      "census_status": "Checked 2026-12-09: Census 2021 was not conducted; Census 2027 houselisting ran in Karnataka in April-May 2026 and population enumeration is scheduled for February 2027 (reference date 1 March 2027). Census 2011 remains the latest official count. GHSL was not compared."
+    },
+    "resilience_critical_min_settlements": 1
+  },
+  "planner": {
+    "site_configuration": {
+      "evse": [
+        {
+          "type": "CCS-II 60 kW",
+          "count": 1
+        },
+        {
+          "type": "LEVDC/LECCS 12 kW",
+          "count": 2
+        }
+      ],
+      "transformer_kva": 100,
+      "bescom_configuration": 1,
+      "upstream_band": "up_to_100kW",
+      "basis": "official_specification",
+      "source": "S52 BESCOM PM E-DRIVE EoI Annexure C, Configuration 1 (City, 100 kVA): 1 x LEVDC 12 kW + 1 x LECCS 12 kW + 1 x CCS2 60 kW = 84 kW connected. All 12 BESCOM configurations: data/processed/S57_site_configurations_bescom.csv.",
+      "previous": {
+        "evse": [
+          {
+            "type": "CCS-II 60 kW",
+            "count": 1
+          },
+          {
+            "type": "LEVDC/LECCS 12 kW",
+            "count": 1
+          }
+        ],
+        "upstream_band": "up_to_100kW",
+        "basis": "assumption",
+        "note": "One car DC gun plus one light-EV gun (72 kW connected). PM E-DRIVE funds these connector types (S34 Table 1)."
+      },
+      "note": "One configuration is used for every new site; city configurations 1-5 (60-204 kW) and highway configurations 6-12 (240-840 kW, 500 kVA-1 MVA) are costed in the costing stage for comparison. Guns, not connectors or cabinets, are counted."
+    },
+    "candidate_sources": {
+      "value": "osm",
+      "options": [
+        "osm",
+        "osm_and_kgis_public"
+      ],
+      "exclude_within_m_of_osm_candidate": 100,
+      "basis": "evidence",
+      "source": "S69 K-GIS public premises (KSRTC assets, bus and truck terminals, S67 depots, KSRTC vacant land, railway and metro stations), deduplicated within 100 m per family",
+      "note": "osm = S23 premises only (previous baseline). osm_and_kgis_public adds K-GIS transport premises as candidates (modelled Category B; ownership, access and consent unverified). A K-GIS premise within exclude_within_m_of_osm_candidate of an OSM candidate is treated as the same premise and not added. The browser exposes them as the premise type 'K-GIS public premises'."
+    },
+    "premise_types": {
+      "_about": "Portion 8 parameter 64 (browser plan.kinds). One taxonomy for Python and the browser: a candidate's premise type is the first type whose kinds list its kind. value = the types the planner may use; the default is the four Design doc types, so default results are unchanged.",
+      "value": [
+        "fuel",
+        "parking",
+        "bus_station",
+        "government"
+      ],
+      "types": {
+        "fuel": {
+          "label": "Fuel stations",
+          "group": "public",
+          "kinds": [
+            "fuel"
+          ],
+          "pm_edrive_category": "B if a PSU OMC brand/operator tag, else C",
+          "note": "S23"
+        },
+        "parking": {
+          "label": "Public parking",
+          "group": "public",
+          "kinds": [
+            "parking"
+          ],
+          "pm_edrive_category": "B if a municipal operator tag, else C",
+          "note": "S23"
+        },
+        "bus_station": {
+          "label": "Bus stations (OSM)",
+          "group": "public",
+          "kinds": [
+            "bus_station"
+          ],
+          "pm_edrive_category": "B if STU-operated, else C",
+          "note": "S23"
+        },
+        "government": {
+          "label": "Government premises",
+          "group": "public",
+          "kinds": [
+            "townhall",
+            "public_building",
+            "courthouse",
+            "police",
+            "fire_station",
+            "post_office"
+          ],
+          "pm_edrive_category": "A (free public access required)",
+          "note": "S23; same list as category_rules.govt_amenities_category_a"
+        },
+        "kgis_bus": {
+          "label": "Bus terminals (K-GIS)",
+          "group": "public",
+          "kinds": [
+            "stu_bus_terminal"
+          ],
+          "pm_edrive_category": "B",
+          "note": "S69"
+        },
+        "rail_metro": {
+          "label": "Railway and metro stations (K-GIS)",
+          "group": "public",
+          "kinds": [
+            "railway_station",
+            "metro_station"
+          ],
+          "pm_edrive_category": "B",
+          "note": "S69"
+        },
+        "depot": {
+          "label": "Depots and truck terminals (K-GIS)",
+          "group": "public",
+          "kinds": [
+            "stu_depot",
+            "stu_vacant_land",
+            "truck_terminal"
+          ],
+          "pm_edrive_category": "B",
+          "note": "S69"
+        },
+        "mall": {
+          "label": "Shopping malls",
+          "group": "commercial",
+          "kinds": [
+            "mall"
+          ],
+          "pm_edrive_category": "C",
+          "note": "S72"
+        },
+        "retail_centre": {
+          "label": "Large retail and commercial complexes",
+          "group": "commercial",
+          "kinds": [
+            "retail_centre"
+          ],
+          "pm_edrive_category": "C",
+          "note": "S72"
+        },
+        "office_park": {
+          "label": "Office, IT and business parks",
+          "group": "commercial",
+          "kinds": [
+            "office_park"
+          ],
+          "pm_edrive_category": "C",
+          "note": "S72"
+        },
+        "hotel": {
+          "label": "Large hotels",
+          "group": "commercial",
+          "kinds": [
+            "hotel"
+          ],
+          "pm_edrive_category": "C",
+          "note": "S72"
+        },
+        "market": {
+          "label": "Markets",
+          "group": "commercial",
+          "kinds": [
+            "market"
+          ],
+          "pm_edrive_category": "C",
+          "note": "S72"
+        },
+        "wayside": {
+          "label": "Highway services and dhabas",
+          "group": "commercial",
+          "kinds": [
+            "wayside"
+          ],
+          "pm_edrive_category": "C",
+          "note": "S72"
+        }
+      },
+      "legacy_keys": {
+        "kgis_public": [
+          "kgis_bus",
+          "rail_metro",
+          "depot"
+        ]
+      },
+      "commercial_category": {
+        "value": "C",
+        "basis": "clause",
+        "source": "S52 BESCOM PM E-DRIVE EoI (21 Aug 2026) section 1: 'Category C covers locations such as city streets, shopping malls, market complexes and highway/expressways with public access'; 80% of upstream cost, no EVSE subsidy (S34 Table 2). Section 3.3.5: the CPO owns the land or secures it by rent or lease with the landowner; BESCOM is not a party (3.4.7).",
+        "note": "Land, lease or host payments are not costed: no source gives them. A private premise is never deployable until a host agreement and public access are recorded."
+      },
+      "hosting_statuses": {
+        "potential_host": "Potential host identified",
+        "operator_known": "Owner or operator information available",
+        "agreement_pending": "Hosting interest or agreement pending",
+        "agreement_confirmed": "Hosting agreement confirmed (officer record)",
+        "access_verified": "Land or site access verified",
+        "not_available": "Not currently available"
+      },
+      "basis": "evidence"
+    },
+    "locks": {
+      "locked": [],
+      "excluded": [],
+      "basis": "planner_input",
+      "note": "Portion 8 parameter 65 (browser plan.locks): candidate ids an officer locked into the plan (preselected before the greedy, their cost counted against the budget, unaffordable or ineligible ones reported) or excluded (never selected). Scenario only; the candidate registry is unchanged."
+    },
+    "eligibility": {
+      "_about": "Public-access eligibility of candidate premises (src/evinfra/prediction/eligibility.py). Excluded: prisons, defence land, police and security compounds, restricted campuses, premises whose access is recorded as private. Unconfirmed premises are left out of automatic selection until an officer records public access and permission.",
+      "policy": {
+        "value": "confirmed_only",
+        "options": ["confirmed_only", "allow_unconfirmed", "off"],
+        "basis": "owner_decision",
+        "note": "Owner instruction 2026-12-13. off = every premise eligible, the engine before that date (622-site baseline)."
+      },
+      "name_words": {
+        "prison": ["prison", "jail", "karagruha", "correctional"],
+        "defence": ["army", "air ?force", "naval", "navy", "military", "defen[cs]e", "regiment(?:al)?", "battalion", "crpf", "bsf", "cisf", "ncc", "sainik", "drdo", "cair", "ordnance"],
+        "police": ["police", "armed reserve", "ksrp", "home ?guards?", "sp office", "dysp"],
+        "campus": ["hal", "isro", "nal", "bel", "bhel", "infosys", "wipro", "mindtree", "tcs", "sez", "tech ?park", "university", "college", "school", "vidyalaya", "institute", "hostel", "lab", "laboratory", "engineering", "factory", "industries"],
+        "staff": ["staff", "faculty", "students?'?s?", "employees?", "residents?", "private", "apartments?", "doctors?"],
+        "public": ["public", "visitors?'?s?", "metro", "railway", "station", "bus", "temple", "zoo", "lake", "beach", "falls", "park and ride", "pay and park", "palace", "garden", "hospital", "airport", "bbmp"],
+        "municipal": ["municipal", "bbmp", "corporation", "nagara", "palike", "government", "public", "bmrcl", "indian railways", "panchayat", "ksrtc", "bmtc"],
+        "courier": ["courier", "couriers", "dtdc", "blue ?dart", "delhivery", "dhl", "fedex", "express", "enterprises", "professional"],
+        "private_body": ["dairy", "diary", "co-? ?operative", "society", "pacs", "bank", "(?<!town )hall", "mantapa", "bhavana?", "arcade", "cinema", "talkies", "ashram", "nilaya", "church", "temple", "trust", "convention", "movement", "sangha", "association", "asosication"]
+      },
+      "basis": "assumption",
+      "source": "Word lists from the candidate names in S23 (2026-10-23 extract); access and landuse tags from OSM. Names are weak evidence and only ever make a premise less eligible.",
+      "overrides": []
+    },
+    "candidate_rules": {
+      "fuel": "all S23 fuel stations inside Karnataka",
+      "parking": "S23 parking with access not private/customers/no",
+      "amenities": [
+        "bus_station",
+        "townhall",
+        "public_building",
+        "courthouse",
+        "police",
+        "fire_station",
+        "post_office"
+      ],
+      "exclude_within_m_of_existing_site": 100,
+      "basis": "assumption",
+      "source": "Design doc section 3.5: candidates are fuel stations, government premises, bus stations and municipal parking, each tagged with its PM E-DRIVE category",
+      "evidence_check": "2026-12-09: BMTC publishes a 50-depot directory (S61, locality only, no coordinates or ownership); no KSRTC, NWKRTC or KKRTC depot or bus-station register with location or ownership was found, nor land records. Candidate premises and categories stay OSM-tag based and unverified."
+    },
+    "category_rules": {
+      "psu_omc_brands": [
+        "bharat petroleum",
+        "bharath petroleum",
+        "bpcl",
+        "hindustan petroleum",
+        "hp",
+        "hpcl",
+        "indian oil",
+        "indianoil",
+        "iocl",
+        "indian oil corporation"
+      ],
+      "stu_operators": [
+        "ksrtc",
+        "bmtc",
+        "nwkrtc",
+        "kkrtc",
+        "karnataka state road transport",
+        "bangalore metropolitan transport",
+        "bengaluru metropolitan transport"
+      ],
+      "municipal_operator_tokens": [
+        "municipal",
+        "bbmp",
+        "corporation",
+        "city corporation",
+        "nagara",
+        "palike",
+        "government",
+        "public"
+      ],
+      "govt_amenities_category_a": [
+        "townhall",
+        "public_building",
+        "courthouse",
+        "police",
+        "fire_station",
+        "post_office"
+      ],
+      "basis": "clause",
+      "source": "S34 section 6 Table 2 (pages 5-6) and FAQ Q1: A = government premises with free public access; B = PSU OMC outlets, STU bus stations, municipal parking lots and other government/PSU-controlled locations; C = all other locations. Category is modelled from OSM tags; the nodal agency decides the real category (FAQ Q2)."
+    },
+    "category_a_share_cap": {
+      "value": 0.2,
+      "basis": "clause",
+      "source": "S34 FAQ Q1(a): subsidy requested under Category A should preferably not exceed 20% of the total requested subsidy"
+    },
+    "coverage": {
+      "settlement_radius_km": 10,
+      "settlement_objective": {
+        "value": "access_gain",
+        "options": [
+          "access_gain",
+          "binary_radius"
+        ],
+        "basis": "validated_choice",
+        "source": "reports/PLANNER_REPAIR_REPORT.md (issue B): on ten development holdout seeds (101-110, disjoint from the pre-registered seeds 1-5) the pooled planner/random recall ratio rose from 1.29 (binary_radius) to 1.50 (access_gain); population, activity and road priors compared, population kept.",
+        "note": "Efficiency mode. access_gain = demand-weighted road-equivalent km of access gained by each settlement, capped at settlement_radius_km (p-median style); binary_radius = previous rule (a settlement counts only when it crosses settlement_radius_km). Equity mode is unchanged (binary)."
+      },
+      "equity_priority": {
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "basis": "planner_input",
+        "note": "Efficiency mode with access_gain only. Share of the settlement weight moved from demand-weighted access gained to reaching under-served settlements (beyond settlement_radius_km). 0 = access gain only (engine default, unchanged); 0.5 = balanced; 1 = under-served coverage only. Browser control plan.equity. Holdout ratios at 0/25/50/75/100% in outputs/planner/planner_method_study.json (equity_sweep); 1.35 is a provisional benchmark shown beside them, never optimised for."
+      },
+      "urban_cell_self": true,
+      "corridor_half_spacing": true,
+      "basis": "assumption"
+    },
+    "family_weights": {
+      "corridor": 1.0,
+      "urban": 1.0,
+      "settlement": 1.0,
+      "basis": "provisional_unapproved",
+      "note": "Equal weights are a provisional planner choice pending a stakeholder decision. No official source gives numerical weights: S33 and S34 set coverage norms and eligibility (constraints), not priorities between corridor, urban and settlement gaps; the Karnataka policy text was not acquired. Varied in the sensitivity grid; stability reported by Jaccard similarity."
+    },
+    "budgets_inr_lakh": {
+      "value": 5000,
+      "curve": [
+        250,
+        500,
+        1000,
+        2000,
+        3000,
+        5000,
+        7500,
+        10000
+      ],
+      "basis": "planner_input",
+      "note": "Illustrative public budgets (INR lakh). Not a proposed, requested or sanctioned amount. No sanctioned Karnataka budget for public charging was found (see evidence).",
+      "evidence": {
+        "karnataka_budget_2026_27_para_325": {
+          "stage": "announced",
+          "stations": 1250,
+          "estimated_cost_inr_lakh": 77700,
+          "text": "1,250 Electric vehicle charging stations will be established in public places with assistance from ESCOMs under the PM-E drive scheme at an estimated cost of Rs. 777 crores.",
+          "source": "S58 Karnataka Budget Speech 2026-27 (English), paragraph 325",
+          "why_not_used": "an announced estimate for a PM E-DRIVE (central) programme, not a state allocation, sanction or release; no demand-for-grants head was traced"
+        },
+        "pm_edrive_karnataka": "S49: 1,571 chargers allocated, 0 installed (MHI answers 2026); central funds are not assumed available to this planner"
+      }
+    },
+    "modes": [
+      "efficiency",
+      "equity"
+    ],
+    "random_baseline_draws": 100,
+    "random_seed": 20261204
+  },
+  "costing": {
+    "evse_benchmark_inr_lakh_incl_gst": {
+      "LEVDC/LECCS 12 kW": 1.6,
+      "CCS-II 60 kW": 3.4,
+      "CCS-II 120 kW": 5.0,
+      "CCS-II 240 kW": 8.0,
+      "CCS-II 360 kW": 12.5,
+      "basis": "clause",
+      "source": "S34 FAQ Q6(a) (page 2): BEE revised benchmark costs, October 2025, values including GST. Supersedes the August 2022 EVSE table (S34 guidelines Table 4: CCS-II 50 kW 7.25 lakh)."
+    },
+    "upstream_placeholder_inr_lakh": {
+      "up_to_50kW": 6.04,
+      "up_to_100kW": 14.8,
+      "up_to_150kW": 19.0,
+      "above_150kW": 24.0,
+      "basis": "clause",
+      "source": "S34 guidelines section 7 Table 3 (page 6), BEE benchmark August 2022. S34 FAQ Q6(b) says upstream subsidy is now based on the DISCOM demand note, so these values are placeholders for a demand note, not the subsidy basis.",
+      "note": "Kept for comparison (costing.upstream_basis = bee_2022_placeholder)."
+    },
+    "gst_rate_on_evse": {
+      "value": 0.05,
+      "low": 0.05,
+      "high": 0.18,
+      "basis": "cited",
+      "source": "GST Council, 'GST rate on all Electric Vehicles reduced from 12% to 5% and of charger or charging stations for EVs from 18% to 5%' (https://gstcouncil.gov.in/node/5246, uploaded 27 Jul 2019; read 4 Dec 2026). Secondary sources report the 5% rate continued after the September 2025 GST revision. 18% (the pre-2019 rate, and the rate on charging services) is kept as a sensitivity. S34 FAQ Q6(c): GST is not eligible for subsidy, so the subsidy base is the benchmark excluding GST."
+    },
+    "subsidy_shares": {
+      "A": {
+        "upstream": 1.0,
+        "evse": 1.0
+      },
+      "B": {
+        "upstream": 0.8,
+        "evse": 0.7
+      },
+      "C": {
+        "upstream": 0.8,
+        "evse": 0.0
+      },
+      "D": {
+        "upstream": 0.8,
+        "evse": 0.0
+      },
+      "basis": "clause",
+      "source": "S34 guidelines section 6 Table 2 (pages 5-6)"
+    },
+    "subsidy_rule": {
+      "value": "share x min(benchmark, actual); refundable deposits and GST excluded",
+      "basis": "clause",
+      "source": "S34 guidelines section 6 (page 5); FAQ Q6(c)"
+    },
+    "other_public_funding_inr_lakh": {
+      "value": 0,
+      "basis": "planner_input"
+    },
+    "upstream_basis": {
+      "value": "escom_sr_2025_26",
+      "options": [
+        "escom_sr_2025_26",
+        "bee_2022_placeholder"
+      ],
+      "note": "escom_sr_2025_26: deposit-contribution estimate from the ESCOMs Common SR 2025-26 (the basis of a demand note, S34 FAQ Q6b, S52 note i). bee_2022_placeholder: the previous S34 Table 3 band values."
+    },
+    "upstream_escom_sr_2025_26": {
+      "transformer_inr_lakh": {
+        "100": 3.07504,
+        "250": 5.61005,
+        "500": 27.85834,
+        "1000": 42.59406
+      },
+      "line_11kv_overhead_inr_lakh_per_km": 4.29156,
+      "line_11kv_ug_inr_lakh_per_km": 13.84658,
+      "deposit_multiplier": 1.58309,
+      "deposit_multiplier_government": 1.49954,
+      "max_kw_per_kva": 0.84,
+      "extension_km": {
+        "value": 0.5,
+        "sensitivity": [
+          0,
+          0.5,
+          1,
+          2
+        ],
+        "basis": "assumption",
+        "note": "11 kV line extension from the existing network to the site; site-specific and not known for any candidate"
+      },
+      "basis": "official_rate",
+      "source": "S60 ESCOMs Common Schedule of Rates 2025-26 Vol. 6 (w.e.f. 01.03.2026): CDS-26 100 kVA DTC, CDS-27 250 kVA DTC, CDS-38 compact substation 500/1000 kVA (material only), CDS-1 11 kV overhead line per km, CDS-19 11 kV UG cable per km; Abstract D (deposit contribution): +10% overheads, +10% contractor's profit, 18% GST, +10% establishment (5% for government works) with GST. Transformer size: smallest of 100/250/500/1000 kVA with connected kW <= max_kw_per_kva x kVA (S52 Annexure C ratios).",
+      "note": "Price year 2025-26. Statutory charges, tender premium and land are excluded; 500 kVA and 1 MVA compact substations exclude installation and plinth (lower bound). Not a demand note."
+    }
+  },
+  "backtest": {
+    "block_km": 5,
+    "hide_fraction": 0.2,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "recall_radius_km": {
+      "urban": 1.0,
+      "other": 5.0
+    },
+    "bootstrap_draws": 1000,
+    "preregistration_file": "configs/prediction_backtest_preregistration.json"
+  },
+  "stability": {
+    "spearman_publish_threshold": 0.8,
+    "basis": "assumption",
+    "source": "PREDICTION_ENGINE_SPEC E2: publish ranks only if the median Spearman rho across the parameter grid is at least 0.8; otherwise tertile bands"
+  },
+  "demand_evidence": {
+    "policy_breaks": [
+      {
+        "date": "2023-06",
+        "event": "FAME-II e-2W demand incentive cut (Rs 15,000 to 10,000 per kWh; cap 40% to 15% of ex-factory price) for e-2W registered on or after 1 Jun 2023",
+        "instrument": "S.O. 2235(E)",
+        "notification_date": "2023-05-19",
+        "gazette_publication_date": "2023-05-21",
+        "effective_date": "2023-06-01",
+        "categories": [
+          "two_wheeler",
+          "two_wheeler_hire"
+        ],
+        "basis": "officially_reported",
+        "source": "S63 eGazette S.O. 2235(E)",
+        "break_test": "S66 test: pull-forward spike in May 2023 (all BEV, 96th percentile of months); no level shift in e-2W afterwards (10th percentile). A transient deadline effect, not a structural break in the statewide series."
+      },
+      {
+        "date": "2024-04",
+        "event": "FAME-II period ends 31 Mar 2024 and EMPS 2024 begins 1 Apr 2024 (e-2W, e-3W)",
+        "instrument": "S.O. 2526(E) (FAME-II validity to 31-03-2024); S.O. 1334(E) (EMPS 2024)",
+        "notification_date": "2021-06-25; 2024-03-13",
+        "gazette_publication_date": "2021-06-25; 2024-03-13",
+        "effective_date": "2024-04-01",
+        "categories": [
+          "two_wheeler",
+          "two_wheeler_hire",
+          "e_auto",
+          "e_rickshaw",
+          "three_wheeler_goods",
+          "car_cab",
+          "bus"
+        ],
+        "basis": "officially_reported",
+        "source": "S63 eGazette S.O. 2526(E), S.O. 1334(E)",
+        "break_test": "S66 test: genuine break: all-BEV level shift in the lowest 4% of months and a March 2024 pre-deadline spike (e-2W and e-3W ratios ranked highest of all months)."
+      },
+      {
+        "date": "2024-10",
+        "event": "EMPS 2024 ends 30 Sep 2024 (extended by S.O. 3009(E)); PM E-DRIVE scheme notified (Gazette S.O. 4259(E), 29 Sep 2024)",
+        "instrument": "S.O. 3009(E); S.O. 4259(E)",
+        "notification_date": "2024-07-26; 2024-09-29",
+        "gazette_publication_date": "2024-07-26; 2024-09-29",
+        "effective_date": "2024-10-01",
+        "categories": [
+          "two_wheeler",
+          "two_wheeler_hire",
+          "e_auto",
+          "e_rickshaw",
+          "three_wheeler_goods",
+          "bus",
+          "goods"
+        ],
+        "basis": "officially_reported",
+        "source": "S63 eGazette S.O. 3009(E); S34 operational guidelines, page 1 / section 1",
+        "break_test": "S66 test: no detectable break in all-BEV, e-2W, e-auto or private cars; level shifts in hire e-2W and e-rickshaw only (small series). Kept as a dated policy event, not a statewide structural break."
+      }
+    ],
+    "spike_ratio": {
+      "value": 3.0,
+      "basis": "provisional_design_choice",
+      "note": "candidate when an RTO-month exceeds this multiple of the RTO's trailing 12-month median (with >= spike_min_registrations). Under spike_rule = absolute (previous) every such candidate is 'possible bulk'."
+    },
+    "head_office_share_outlier_iqr": {
+      "value": 3.0,
+      "basis": "provisional_design_choice",
+      "note": "RTO EV share of all registrations above Q3 + k*IQR across RTOs is flagged as a possible head-office/fleet registration anomaly"
+    },
+    "spatial_priors": [
+      "settlement_weight",
+      "population",
+      "population_raw",
+      "place_type",
+      "activity",
+      "road"
+    ],
+    "spatial_prior_radius_km": 3.0,
+    "demand_levels": {
+      "realised": "energy delivered at chargers: no operator data held (blocked)",
+      "attempted": "failed starts, queues, abandoned visits: no operator data held (blocked)",
+      "latent": "labelled estimate = modelled public energy demand D (stage 4); never added to observed figures"
+    },
+    "policy_breaks_previous": {
+      "note": "Previous entries (one dated, three undated): 2024-10 PM E-DRIVE (S34); FAME-II end, EMPS 2024 and the two-wheeler subsidy cut named in Design doc section 3.4 without dates. All three are now dated from the original gazettes; EMPS 2024 start and FAME-II end share 2024-04.",
+      "replaced": "2026-12-09"
+    },
+    "spike_rule": {
+      "value": "relative_to_state",
+      "options": [
+        "relative_to_state",
+        "absolute"
+      ],
+      "basis": "provisional_design_choice",
+      "note": "relative_to_state: 'possible bulk' only when the RTO's ratio to its own trailing median is >= spike_relative_ratio x the statewide ratio for the same month. Test (S66 timing_region_study): of the 19 RTO-months the previous absolute rule flagged, 12 fall in months when statewide registrations also surged and 10 in the month before a gazetted incentive change (May 2023: 7, Mar 2024: 2, Sep 2024: 1); 7 remain possible bulk."
+    },
+    "spike_relative_ratio": {
+      "value": 3.0,
+      "basis": "provisional_design_choice",
+      "note": "kept equal to spike_ratio so the two rules differ only in the reference (own history vs statewide market)"
+    },
+    "spike_min_registrations": {
+      "value": 50,
+      "basis": "provisional_design_choice",
+      "note": "previously hard-coded in forecast.py"
+    },
+    "transport_classes": {
+      "value": [
+        "MOTOR CYCLE/SCOOTER-USED FOR HIRE",
+        "MOTOR CYCLE/SCOOTER-SIDECAR(T)",
+        "THREE WHEELER (PASSENGER)",
+        "THREE WHEELER (GOODS)",
+        "E-RICKSHAW(P)",
+        "E-RICKSHAW WITH CART (G)",
+        "MOTOR CAB",
+        "MAXI CAB",
+        "BUS",
+        "EDUCATIONAL INSTITUTION BUS",
+        "PRIVATE SERVICE VEHICLE",
+        "GOODS CARRIER",
+        "ARTICULATED VEHICLE",
+        "TRACTOR (COMMERCIAL)"
+      ],
+      "basis": "observed",
+      "note": "VAHAN vehicle classes that are transport (hire, passenger-service or goods) classes by name. Ownership (private, company, government, dealer) is not in any VAHAN dashboard view and is not inferred from class."
+    }
+  },
+  "scenario_variables": [
+    {
+      "id": "ev_adoption_growth",
+      "engine_parameter": "adoption_multiplier",
+      "unit": "multiplier on forecast registrations after the last observed month",
+      "low": 0.8,
+      "base": 1.0,
+      "high": 1.2,
+      "basis": "assumption",
+      "source": "Design doc Table 10 test D (shift registrations +-20%)",
+      "effect": "creates"
+    },
+    {
+      "id": "vehicle_daily_distance",
+      "engine_parameter": "km_per_day",
+      "unit": "km/day per segment",
+      "low": null,
+      "base": null,
+      "high": null,
+      "basis": "see energy.km_per_day",
+      "source": "segment-specific ranges",
+      "effect": "creates"
+    },
+    {
+      "id": "energy_per_km",
+      "engine_parameter": "kwh_per_km",
+      "unit": "kWh/km per segment",
+      "low": null,
+      "base": null,
+      "high": null,
+      "basis": "see energy.kwh_per_km",
+      "source": "segment-specific ranges",
+      "effect": "creates"
+    },
+    {
+      "id": "public_charging_share",
+      "engine_parameter": "public_share",
+      "unit": "share of charging energy taken publicly",
+      "low": null,
+      "base": null,
+      "high": null,
+      "basis": "see energy.public_share",
+      "source": "segment-specific ranges",
+      "effect": "converts"
+    },
+    {
+      "id": "home_charging_blocked",
+      "engine_parameter": "home_blocked_delta",
+      "unit": "change in share of private-car and two-wheeler owners without home charging",
+      "low": -0.1,
+      "base": 0.0,
+      "high": 0.2,
+      "basis": "assumption",
+      "source": "unsourced; Design doc Table 8 cites housing-society refusals [20]",
+      "effect": "converts",
+      "p_without_home": {
+        "value": 0.7975,
+        "low": 0.75,
+        "high": 0.902,
+        "basis": "surveyed",
+        "source": "S38 Figures 54-55 (personal owners whose main location is not home: public vs workplace)",
+        "method": "pooled public / (public + workplace) over personal e-2W and e-car respondents; low/high = the two segments",
+        "note": "share of personal owners not mainly charging at home: e-2W 0.56, e-car 0.46",
+        "evidence": "data/processed/S46_demand_parameters.csv"
+      },
+      "applies_to": [
+        "car_private",
+        "two_wheeler"
+      ]
+    },
+    {
+      "id": "charger_utilisation",
+      "engine_parameter": "utilisation",
+      "unit": "share of operating hours in use",
+      "low": null,
+      "base": null,
+      "high": null,
+      "basis": "see energy.utilisation",
+      "source": "Design doc [6][7] (cited)",
+      "effect": "limits"
+    },
+    {
+      "id": "charger_availability",
+      "engine_parameter": "availability",
+      "unit": "share of time a listed charger works",
+      "low": null,
+      "base": null,
+      "high": null,
+      "basis": "see energy.availability",
+      "source": "unsourced",
+      "effect": "limits"
+    },
+    {
+      "id": "connector_compatibility",
+      "engine_parameter": "compatibility_variant",
+      "unit": "base or high compatibility matrix",
+      "low": "base",
+      "base": "base",
+      "high": "high",
+      "basis": "clause",
+      "source": "S33 Annexure I; S34 Table 1",
+      "effect": "limits"
+    },
+    {
+      "id": "policy_and_subsidy",
+      "engine_parameter": "adoption_multiplier",
+      "unit": "shares the adoption parameter: not a separate uplift",
+      "low": null,
+      "base": null,
+      "high": null,
+      "basis": "see ev_adoption_growth",
+      "source": "S34 (PM E-DRIVE dates)",
+      "effect": "creates"
+    },
+    {
+      "id": "charger_openings_closures",
+      "engine_parameter": "supply_stress",
+      "unit": "drop 20% / duplicate 10% of listed sites",
+      "low": null,
+      "base": null,
+      "high": null,
+      "basis": "assumption",
+      "source": "Design doc Table 10 test D",
+      "effect": "limits"
+    },
+    {
+      "id": "grid_lead_time",
+      "engine_parameter": "lead_time_months",
+      "unit": "months from decision to energised site",
+      "low": 12,
+      "base": 24,
+      "high": 36,
+      "basis": "estimated",
+      "source": "S65 programme evidence (FAME-II plan 12 months; 71% operational at 35 months); previous 6/12/18 kept in region_states.lead_time_months.previous_assumption; statutory connection maxima in decision.connection_deadlines_days",
+      "effect": "limits"
+    }
+  ],
+  "demand_drivers": [
+    {
+      "driver": "policy_and_subsidies",
+      "effect": "creates",
+      "status": "modelled",
+      "engine_parameter": "adoption_multiplier",
+      "note": "Represented only through the adoption multiplier (+-20%); PM E-DRIVE notification (Oct 2024) is a dated break in the growth series"
+    },
+    {
+      "driver": "fleet_procurement",
+      "effect": "creates",
+      "status": "flagged_not_modelled",
+      "engine_parameter": null,
+      "note": "No procurement pipeline data; bulk-registration spikes in VAHAN are flagged (demand_evidence.spike_ratio)"
+    },
+    {
+      "driver": "commercial_development",
+      "effect": "creates",
+      "status": "not_modelled",
+      "engine_parameter": null,
+      "note": "No project data; rule recorded: a project contributes only from the under-construction stage"
+    },
+    {
+      "driver": "residential_development",
+      "effect": "creates",
+      "status": "not_modelled",
+      "engine_parameter": null,
+      "note": "No project data; rule recorded: under-construction stage onward"
+    },
+    {
+      "driver": "industrial_development",
+      "effect": "creates",
+      "status": "not_modelled",
+      "engine_parameter": null,
+      "note": "No project data; rule recorded: under-construction stage onward"
+    },
+    {
+      "driver": "employment_density",
+      "effect": "creates",
+      "status": "not_modelled",
+      "engine_parameter": null,
+      "note": "No employment data held"
+    },
+    {
+      "driver": "tourism",
+      "effect": "creates",
+      "status": "not_modelled",
+      "engine_parameter": null,
+      "note": "No tourism data held"
+    },
+    {
+      "driver": "vehicle_technology",
+      "effect": "creates",
+      "status": "modelled",
+      "engine_parameter": "kwh_per_km",
+      "note": "Enters only through the kWh/km range"
+    },
+    {
+      "driver": "traffic_diversions",
+      "effect": "moves",
+      "status": "not_modelled",
+      "engine_parameter": null,
+      "note": "No traffic data (FASTag counts planned in Design doc)"
+    },
+    {
+      "driver": "highway_corridor_openings",
+      "effect": "moves",
+      "status": "partially_modelled",
+      "engine_parameter": "road_network_snapshot",
+      "note": "New corridors enter when the OSM extract is refreshed; no demand uplift applied"
+    },
+    {
+      "driver": "transport_hubs",
+      "effect": "moves",
+      "status": "modelled",
+      "engine_parameter": "candidate_set",
+      "note": "Bus stations are candidate premises; no demand uplift applied"
+    },
+    {
+      "driver": "charger_openings_closures",
+      "effect": "moves",
+      "status": "modelled",
+      "engine_parameter": "supply_stress",
+      "note": "Supply snapshot + stress test D (drop 20%, duplicate 10%)"
+    },
+    {
+      "driver": "festivals_events",
+      "effect": "moves",
+      "status": "not_modelled",
+      "engine_parameter": null,
+      "note": "Temporary peaks belong to the operational engine (Design doc 3.4); no event data"
+    },
+    {
+      "driver": "home_charging_access",
+      "effect": "converts",
+      "status": "modelled",
+      "engine_parameter": "home_blocked_delta",
+      "note": "Scenario on the public charging share of private cars and two-wheelers"
+    },
+    {
+      "driver": "fuel_electricity_prices",
+      "effect": "converts",
+      "status": "not_modelled",
+      "engine_parameter": null,
+      "note": "No price-elasticity evidence held"
+    },
+    {
+      "driver": "grid_capacity_lead_times",
+      "effect": "limits",
+      "status": "modelled",
+      "engine_parameter": "lead_time_months",
+      "note": "Decision date = shortage date - lead time; nearest OSM substation shown per proposal (capacity unknown)"
+    }
+  ],
+  "decision": {
+    "gap_severity": {
+      "access_share_beyond_10km": {
+        "high": 0.5,
+        "medium": 0.25
+      },
+      "capacity_ratio": {
+        "high": 3.0,
+        "medium": 1.0
+      },
+      "resilience_single_site_towns": {
+        "high": 3,
+        "medium": 1
+      },
+      "policy_corridor_compliance": {
+        "high": 0.3,
+        "medium": 0.6
+      },
+      "basis": "assumption"
+    },
+    "field_verification_cost_inr_lakh_per_site": {
+      "value": 0.1,
+      "low": 0.05,
+      "high": 0.25,
+      "basis": "assumption",
+      "source": "unsourced",
+      "evidence_check": "2026-12-09: no tender, work order or quotation for site verification or feasibility surveys was found; unsourced value retained."
+    },
+    "verification_budget_share": {
+      "value": 0.02,
+      "basis": "planner_input",
+      "note": "Discretionary planner share; no source."
+    },
+    "redundancy_budget_share": {
+      "value": 0.2,
+      "basis": "planner_input",
+      "note": "Design choice, kept configurable. The resilience radius is resilience_radius_km / detour factor, so the S56 factor (1.32) narrows the straight-line search slightly; no source sets redundancy spacing."
+    },
+    "redundancy_search_km": {
+      "value": 10,
+      "basis": "assumption",
+      "note": "Design choice, kept configurable. The resilience radius is resilience_radius_km / detour factor, so the S56 factor (1.32) narrows the straight-line search slightly; no source sets redundancy spacing."
+    },
+    "redundancy_min_separation_km": {
+      "value": 1.0,
+      "basis": "assumption",
+      "note": "Design choice, kept configurable. The resilience radius is resilience_radius_km / detour factor, so the S56 factor (1.32) narrows the straight-line search slightly; no source sets redundancy spacing."
+    },
+    "grid_risk_bands_km": {
+      "low": 2,
+      "medium": 10,
+      "basis": "assumption",
+      "note": "distance to nearest OSM substation; capacity unknown",
+      "evidence": "S59 KPTCL Annual Report 2024-25: 1,437 KPTCL substations on 31-03-2025 (400 kV 9, 220 kV 137, 110 kV 543, 66 kV 748). S23 OSM has 1864 power=substation features but only 768 voltage-tagged at 66 kV or above; 66 kV tagged coverage is 25%. No feeder, DT or substation loading or headroom is published, so the distance bands remain a preliminary screen."
+    },
+    "grid_basis": {
+      "value": "osm",
+      "options": [
+        "kptcl_existing",
+        "kptcl_with_proposed",
+        "osm"
+      ],
+      "basis": "evidence",
+      "source": "S68 (K-GIS KPTCL layers, retrieved 2026-12-10): 1,158 existing stations classed 66/110/220/400/765 kV and 419 proposed (66/110/220/400 kV, no dates)",
+      "note": "Which substations the grid-risk distance bands and the browser distance filter use. kptcl_existing = utility-published voltage-classed stations (66 kV coverage about 79% of the 748 in S59); kptcl_with_proposed adds proposed stations (no sanction year or status); osm = previous S23 power=substation proxy (1,864 features, 25% voltage-tagged at 66 kV). All are distance only: no MVA, loading or headroom is published."
+    },
+    "land_screen": {
+      "value": "off",
+      "options": [
+        "off",
+        "public_premise_or_govt_land"
+      ],
+      "govt_land_pct_min": 50,
+      "public_kinds": [
+        "townhall",
+        "public_building",
+        "courthouse",
+        "police",
+        "fire_station",
+        "post_office",
+        "bus_station",
+        "stu_bus_terminal",
+        "stu_depot",
+        "stu_vacant_land",
+        "truck_terminal",
+        "railway_station",
+        "metro_station"
+      ],
+      "basis": "assumption",
+      "source": "S69: K-GIS public transport premises and the K-GIS Govt Land Extent layer (752,102 survey parcels with the government-owned share; 64,674 without geometry)",
+      "note": "When on, a candidate stays eligible only if it is a public premise (OSM government amenity or bus station, municipal-tagged parking, or a K-GIS public transport premise) or stands on a survey parcel whose recorded government share is at least govt_land_pct_min. Ownership is not legal availability, free access or consent (register E2 stays blocked): passing is a lead for the revenue and department checks. govt_land_pct_min is an assumption."
+    },
+    "dt_screen": {
+      "rating_min": 100,
+      "radius_m": 250,
+      "search_km": 2,
+      "basis": "assumption",
+      "source": "S68 BESCOM distribution transformers (119,734, K-GIS BESCOM_V1, CAPACITY unit not stated); rating_min = the 100 kVA transformer of S52 Annexure C Configuration 1 (planner.site_configuration)",
+      "note": "BESCOM area only. A candidate passes the screen when a BESCOM DT rated at least rating_min (unit not stated; probably kVA) lies within radius_m. radius_m is an assumed LT service distance, not a sourced standard. Nameplate only: DT loading and spare capacity are unknown, so passing is a lead for the ESCOM feasibility check, never a connection guarantee."
+    },
+    "test_c_sample": {
+      "size": 180,
+      "strata": 3,
+      "seed": 20261204,
+      "basis": "clause",
+      "source": "Design doc Table 10 test C: 150-200 Karnataka records checked by hand, stratified by score"
+    },
+    "connection_deadlines_days": {
+      "applicable_in_karnataka": {
+        "instrument": "KERC (Rights of Consumers Relating to Supply of Electricity, SoP and allied matters) Regulations 2022, notified 07.10.2022",
+        "status": "in force; no amendment listed in the KERC regulations index read 2026-12-09",
+        "day_type": "clear working days from receipt of the application",
+        "existing_network": {
+          "metro": 7,
+          "other_municipal": 15,
+          "rural": 30,
+          "clause": "reg. 3(4)"
+        },
+        "extension_of_mains": {
+          "lt": 45,
+          "hv_11kv": 60,
+          "hv_33kv": 90,
+          "eht": 180,
+          "clause": "reg. 3(5)(a)"
+        },
+        "new_substation": {
+          "days": null,
+          "rule": "within the period in the approved DPR/estimate",
+          "clause": "reg. 3(5)(b)"
+        },
+        "self_executed_extension": {
+          "days": 7,
+          "from": "intimation of readiness",
+          "clause": "reg. 3(5)(c)"
+        },
+        "basis": "officially_reported",
+        "source": "S62 KERC SoP Regulations 2022"
+      },
+      "central_maximum": {
+        "instrument": "Electricity (Rights of Consumers) Amendment Rules 2024, G.S.R. 125(E), 22-02-2024 (rule 4(11), 4(15))",
+        "status": "in force; sets the maximum the State Commission may specify",
+        "day_type": "days after an application complete in all respects",
+        "existing_network": {
+          "metro": 3,
+          "other_municipal": 7,
+          "rural": 15,
+          "hilly_rural": 30
+        },
+        "extension_or_new_substation": 90,
+        "ev_connection": "rule 4(15): a separate EV charging connection on request, on the rule 4(11) timelines",
+        "hilly_rural_applies_to_karnataka": false,
+        "basis": "officially_reported",
+        "source": "S62 eGazette G.S.R. 125(E); hilly-terrain States listed in the MoP draft 2026 amendment exclude Karnataka"
+      },
+      "drafts_not_in_force": {
+        "kerc_draft_esr_2026": {
+          "existing_network_working_days": {
+            "metro": 3,
+            "other_municipal": 7,
+            "rural": 15
+          },
+          "service_line_extension_days": 90,
+          "substation_months": 24
+        },
+        "mop_draft_amendment_2026": {
+          "metro_and_municipal_corporation": 3,
+          "other_municipal": 7,
+          "rural": 15,
+          "in_force_from_if_notified": "2027-04-01"
+        }
+      },
+      "conflict": "KERC SoP 2022 (7/15/30 clear working days) exceeds the central maximum (3/7/15 days) in force since 2024-02-22; no notified KERC amendment was found. Both are shown; neither is observed performance.",
+      "previous": {
+        "metro": 3,
+        "other_municipal": 7,
+        "rural": 15,
+        "hilly_rural": 30,
+        "network_extension": 90,
+        "basis": "cited_unverified",
+        "source": "Design doc section 3.5 citing Electricity (Rights of Consumers) Amendment Rules 2024 [15]"
+      },
+      "milestone": "release of supply after a complete application; land, tender, installation and commissioning are outside these deadlines",
+      "source": "S65_connection_deadlines.csv"
+    },
+    "proposal_conditions": [
+      "named maintenance owner and annual maintenance budget",
+      "live status sharing through the Unified Bharat E-Charge hub or OCPI",
+      "uptime clause reported monthly",
+      "published access hours; 24-hour access where the site serves a corridor or night-time gap"
+    ],
+    "demo": {
+      "unit": "525",
+      "corridor": "NH275",
+      "note": "Design doc Table 12: Bengaluru urban and the Bengaluru-Mysuru corridor (NH275 in OSM)"
+    }
+  }
+}

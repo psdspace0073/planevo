@@ -1,0 +1,177 @@
+{
+ "title": "Duplicate matching validation on independent desk labels (issue H)",
+ "built_by": "PYTHONPATH=src python -m evinfra.prediction.matching_study",
+ "engine_rule": "attribute_aware",
+ "labels": {
+  "assistant_sample": {
+   "file": "data/processed/S48_match_labels_assistant_2026-12-10.csv",
+   "pairs": 125,
+   "by_label": {
+    "different": 40,
+    "same": 26,
+    "unclear": 59
+   },
+   "design": "25 random pairs per distance band (0-25, 25-50, 50-100, 100-200, 200-500 m) from the S48 candidate pairs, seed 20261210, owner-labelled pairs excluded",
+   "labeller": "assistant desk review of names, operators and addresses; auto labels and matcher decisions hidden; not owner-reviewed or field-verified"
+  },
+  "owner_desk_labels": {
+   "pairs": 47,
+   "design": "purposive (chosen by the owner), not a random sample"
+  },
+  "automatic_labels": "not used: they apply the same operator rule as attribute_aware"
+ },
+ "variants": {
+  "distance_only_100m": {
+   "links_total": 142,
+   "assistant_labels_weighted": {
+    "precision": 0.6568,
+    "recall": 0.8832,
+    "f1": 0.7533,
+    "ci95_stratified_bootstrap": {
+     "precision": [
+      0.484,
+      0.8102
+     ],
+     "recall": [
+      0.7583,
+      1.0
+     ],
+     "f1": [
+      0.6143,
+      0.8699
+     ]
+    }
+   },
+   "owner_desk_labels_unweighted": {
+    "precision": 0.5625,
+    "recall": 0.8182,
+    "f1": 0.6667
+   }
+  },
+  "attribute_aware_same_300m": {
+   "links_total": 127,
+   "assistant_labels_weighted": {
+    "precision": 0.9599,
+    "recall": 0.9217,
+    "f1": 0.9404,
+    "ci95_stratified_bootstrap": {
+     "precision": [
+      0.8743,
+      1.0
+     ],
+     "recall": [
+      0.8016,
+      1.0
+     ],
+     "f1": [
+      0.8609,
+      1.0
+     ]
+    }
+   },
+   "owner_desk_labels_unweighted": {
+    "precision": 0.9474,
+    "recall": 0.8182,
+    "f1": 0.878
+   }
+  },
+  "attribute_aware_same_100m": {
+   "links_total": 120,
+   "assistant_labels_weighted": {
+    "precision": 0.9599,
+    "recall": 0.9217,
+    "f1": 0.9404,
+    "ci95_stratified_bootstrap": {
+     "precision": [
+      0.8743,
+      1.0
+     ],
+     "recall": [
+      0.8016,
+      1.0
+     ],
+     "f1": [
+      0.8609,
+      1.0
+     ]
+    }
+   },
+   "owner_desk_labels_unweighted": {
+    "precision": 0.9474,
+    "recall": 0.8182,
+    "f1": 0.878
+   }
+  },
+  "attribute_aware_same_200m": {
+   "links_total": 123,
+   "assistant_labels_weighted": {
+    "precision": 0.9599,
+    "recall": 0.9217,
+    "f1": 0.9404,
+    "ci95_stratified_bootstrap": {
+     "precision": [
+      0.8743,
+      1.0
+     ],
+     "recall": [
+      0.8016,
+      1.0
+     ],
+     "f1": [
+      0.8609,
+      1.0
+     ]
+    }
+   },
+   "owner_desk_labels_unweighted": {
+    "precision": 0.9474,
+    "recall": 0.8182,
+    "f1": 0.878
+   }
+  },
+  "attribute_aware_same_500m": {
+   "links_total": 131,
+   "assistant_labels_weighted": {
+    "precision": 0.9599,
+    "recall": 0.9217,
+    "f1": 0.9404,
+    "ci95_stratified_bootstrap": {
+     "precision": [
+      0.8743,
+      1.0
+     ],
+     "recall": [
+      0.8016,
+      1.0
+     ],
+     "f1": [
+      0.8609,
+      1.0
+     ]
+    }
+   },
+   "owner_desk_labels_unweighted": {
+    "precision": 0.9474,
+    "recall": 0.8182,
+    "f1": 0.878
+   }
+  }
+ },
+ "definition": "pair-level: a labelled pair counts as linked when the engine merges that OCM/OSM record into that BEE site. Precision = linked pairs labelled same / linked pairs labelled same or different; recall = linked same / all same. Unclear pairs are excluded.",
+ "previous_reported_baseline": {
+  "precision": 0.729,
+  "recall": 0.765,
+  "f1": 0.746,
+  "basis": "S48_summary.json: OCM at 100 m on 348 decisive labels, 301 of them automatic (record-level recall)",
+  "comparable": false
+ },
+ "limitations": [
+  "The assistant labels are a desk judgement by the same assistant that designed the rule (blind to rule outputs, not to the rule); the owner should review them before they are treated as validated.",
+  "26 same and 40 different decisive pairs: confidence intervals are wide.",
+  "No field verification: 'same' means the records describe one installation by their text, not that it was visited."
+ ],
+ "engine_stamp": {
+  "config_sha256": "1135df6d18f749333d584a9edeb6dcfdfaecd7f236c393a1e5cf8ca04496d906",
+  "engine_code_sha256": "07f1b16c5f749a84340dcc9d292c2f122cad2df87b659a6373167b364cf2e7b9"
+ }
+}

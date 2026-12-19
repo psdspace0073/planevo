@@ -1,0 +1,1181 @@
+{
+ "title": "Supply evidence (S48) vs previous supply assumptions",
+ "method": "    PYTHONPATH=src python -m evinfra.prediction.supply_evidence_comparison            # writes outputs/supply/...     PYTHONPATH=src python -m evinfra.prediction.supply_evidence_comparison --check     PYTHONPATH=src python -m evinfra.prediction.supply_evidence_comparison --force",
+ "runs": {
+  "previous": {
+   "supply_parameter_set": "assumption",
+   "charger_kw_basis": "class"
+  },
+  "rated_kw_only": {
+   "supply_parameter_set": "assumption",
+   "charger_kw_basis": "rated"
+  },
+  "availability_only": {
+   "supply_parameter_set": "evidence",
+   "charger_kw_basis": "class"
+  },
+  "evidence": {
+   "supply_parameter_set": "evidence",
+   "charger_kw_basis": "rated"
+  }
+ },
+ "demand_unchanged": true,
+ "capacity_kwh_day": {
+  "previous": {
+   "low": {
+    "car": 124664.8,
+    "lev": 19903.3
+   },
+   "central": {
+    "car": 220317.3,
+    "lev": 22545.8
+   },
+   "high": {
+    "car": 393080.0,
+    "lev": 38480.3
+   }
+  },
+  "rated_kw_only": {
+   "low": {
+    "car": 123637.2,
+    "lev": 19903.3
+   },
+   "central": {
+    "car": 219137.5,
+    "lev": 22545.8
+   },
+   "high": {
+    "car": 384805.2,
+    "lev": 38426.0
+   }
+  },
+  "availability_only": {
+   "low": {
+    "car": 121378.2,
+    "lev": 19378.5
+   },
+   "central": {
+    "car": 239029.6,
+    "lev": 24460.7
+   },
+   "high": {
+    "car": 351537.6,
+    "lev": 34413.6
+   }
+  },
+  "evidence": {
+   "low": {
+    "car": 120377.7,
+    "lev": 19378.5
+   },
+   "central": {
+    "car": 237749.5,
+    "lev": 24460.7
+   },
+   "high": {
+    "car": 344137.4,
+    "lev": 34365.0
+   }
+  }
+ },
+ "statewide": {
+  "previous": {
+   "2026-09": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "additional_chargers": 80472
+    }
+   },
+   "2027-12": {
+    "car": {
+     "demand_kwh_day": 249288.3,
+     "additional_chargers": 281
+    },
+    "lev": {
+     "demand_kwh_day": 440358.5,
+     "additional_chargers": 119145
+    }
+   },
+   "2030-12": {
+    "car": {
+     "demand_kwh_day": 653351.4,
+     "additional_chargers": 3999
+    },
+    "lev": {
+     "demand_kwh_day": 856834.0,
+     "additional_chargers": 234641
+    }
+   }
+  },
+  "rated_kw_only": {
+   "2026-09": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "additional_chargers": 80472
+    }
+   },
+   "2027-12": {
+    "car": {
+     "demand_kwh_day": 249288.3,
+     "additional_chargers": 289
+    },
+    "lev": {
+     "demand_kwh_day": 440358.5,
+     "additional_chargers": 119145
+    }
+   },
+   "2030-12": {
+    "car": {
+     "demand_kwh_day": 653351.4,
+     "additional_chargers": 4003
+    },
+    "lev": {
+     "demand_kwh_day": 856834.0,
+     "additional_chargers": 234641
+    }
+   }
+  },
+  "availability_only": {
+   "2026-09": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "additional_chargers": 73666
+    }
+   },
+   "2027-12": {
+    "car": {
+     "demand_kwh_day": 249288.3,
+     "additional_chargers": 105
+    },
+    "lev": {
+     "demand_kwh_day": 440358.5,
+     "additional_chargers": 109312
+    }
+   },
+   "2030-12": {
+    "car": {
+     "demand_kwh_day": 653351.4,
+     "additional_chargers": 3532
+    },
+    "lev": {
+     "demand_kwh_day": 856834.0,
+     "additional_chargers": 215766
+    }
+   }
+  },
+  "evidence": {
+   "2026-09": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "additional_chargers": 73666
+    }
+   },
+   "2027-12": {
+    "car": {
+     "demand_kwh_day": 249288.3,
+     "additional_chargers": 113
+    },
+    "lev": {
+     "demand_kwh_day": 440358.5,
+     "additional_chargers": 109312
+    }
+   },
+   "2030-12": {
+    "car": {
+     "demand_kwh_day": 653351.4,
+     "additional_chargers": 3536
+    },
+    "lev": {
+     "demand_kwh_day": 856834.0,
+     "additional_chargers": 215766
+    }
+   }
+  }
+ },
+ "requirement_car_family_base": {
+  "previous": {
+   "norm_sites_corridor_plus_urban": 1942,
+   "requirement_2027_12": 1942,
+   "requirement_2030_12": 4026,
+   "binding_2027_12": "norm"
+  },
+  "rated_kw_only": {
+   "norm_sites_corridor_plus_urban": 1942,
+   "requirement_2027_12": 1942,
+   "requirement_2030_12": 4029,
+   "binding_2027_12": "norm"
+  },
+  "availability_only": {
+   "norm_sites_corridor_plus_urban": 1942,
+   "requirement_2027_12": 1942,
+   "requirement_2030_12": 3570,
+   "binding_2027_12": "norm"
+  },
+  "evidence": {
+   "norm_sites_corridor_plus_urban": 1942,
+   "requirement_2027_12": 1942,
+   "requirement_2030_12": 3572,
+   "binding_2027_12": "norm"
+  }
+ },
+ "units": {
+  "rows": [
+   {
+    "unit_key": "524",
+    "name": "Bagalkote",
+    "capacity_central_previous": {
+     "car": 1876.5,
+     "lev": 71.5
+    },
+    "capacity_central_evidence": {
+     "car": 2035.6,
+     "lev": 77.6
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "525",
+    "name": "Bengaluru Urban",
+    "capacity_central_previous": {
+     "car": 131562.1,
+     "lev": 19292.0
+    },
+    "capacity_central_evidence": {
+     "car": 141885.4,
+     "lev": 20930.5
+    },
+    "capacity_gap_previous": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Emerging shortage"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Emerging shortage"
+    }
+   },
+   {
+    "unit_key": "526",
+    "name": "Bengaluru Rural",
+    "capacity_central_previous": {
+     "car": 6385.1,
+     "lev": 339.5
+    },
+    "capacity_central_evidence": {
+     "car": 6914.9,
+     "lev": 368.3
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Critical shortage"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Critical shortage"
+    }
+   },
+   {
+    "unit_key": "527",
+    "name": "Belagavi",
+    "capacity_central_previous": {
+     "car": 7324.3,
+     "lev": 256.9
+    },
+    "capacity_central_evidence": {
+     "car": 7945.0,
+     "lev": 278.7
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "528;738",
+    "name": "Ballari + Vijayanagar",
+    "capacity_central_previous": {
+     "car": 2210.5,
+     "lev": 89.5
+    },
+    "capacity_central_evidence": {
+     "car": 2385.3,
+     "lev": 97.1
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "529",
+    "name": "Bidar",
+    "capacity_central_previous": {
+     "car": 2619.4,
+     "lev": 74.8
+    },
+    "capacity_central_evidence": {
+     "car": 2834.2,
+     "lev": 81.1
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "530",
+    "name": "Vijayapura",
+    "capacity_central_previous": {
+     "car": 2318.2,
+     "lev": 102.6
+    },
+    "capacity_central_evidence": {
+     "car": 2508.9,
+     "lev": 111.3
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "531",
+    "name": "Chamarajanagara",
+    "capacity_central_previous": {
+     "car": 1144.6,
+     "lev": 16.5
+    },
+    "capacity_central_evidence": {
+     "car": 1241.3,
+     "lev": 18.0
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "532",
+    "name": "Chikkamagaluru",
+    "capacity_central_previous": {
+     "car": 1236.9,
+     "lev": 87.6
+    },
+    "capacity_central_evidence": {
+     "car": 1338.5,
+     "lev": 95.0
+    },
+    "capacity_gap_previous": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "533",
+    "name": "Chitradurga",
+    "capacity_central_previous": {
+     "car": 5058.9,
+     "lev": 53.6
+    },
+    "capacity_central_evidence": {
+     "car": 5479.7,
+     "lev": 58.1
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "534",
+    "name": "Dakshina Kannada",
+    "capacity_central_previous": {
+     "car": 6362.9,
+     "lev": 491.2
+    },
+    "capacity_central_evidence": {
+     "car": 6884.2,
+     "lev": 532.9
+    },
+    "capacity_gap_previous": {
+     "car": "verify first (short in CENTRAL and LOW only)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "verify first (short in CENTRAL and LOW only)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Existing shortage",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Existing shortage",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "535",
+    "name": "Davangere",
+    "capacity_central_previous": {
+     "car": 2727.9,
+     "lev": 81.2
+    },
+    "capacity_central_evidence": {
+     "car": 2947.1,
+     "lev": 88.1
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "536",
+    "name": "Dharwad",
+    "capacity_central_previous": {
+     "car": 5301.0,
+     "lev": 99.7
+    },
+    "capacity_central_evidence": {
+     "car": 5732.5,
+     "lev": 108.1
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Busy, served",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Busy, served",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "537",
+    "name": "Gadag",
+    "capacity_central_previous": {
+     "car": 562.8,
+     "lev": 22.1
+    },
+    "capacity_central_evidence": {
+     "car": 607.1,
+     "lev": 24.0
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Low priority",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Low priority",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "538",
+    "name": "Kalaburagi",
+    "capacity_central_previous": {
+     "car": 1445.0,
+     "lev": 74.9
+    },
+    "capacity_central_evidence": {
+     "car": 1560.8,
+     "lev": 81.3
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "539",
+    "name": "Hassan",
+    "capacity_central_previous": {
+     "car": 4019.4,
+     "lev": 96.7
+    },
+    "capacity_central_evidence": {
+     "car": 4360.3,
+     "lev": 104.9
+    },
+    "capacity_gap_previous": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "540",
+    "name": "Haveri",
+    "capacity_central_previous": {
+     "car": 1987.2,
+     "lev": 41.5
+    },
+    "capacity_central_evidence": {
+     "car": 2153.7,
+     "lev": 45.1
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "541",
+    "name": "Kodagu",
+    "capacity_central_previous": {
+     "car": 3470.9,
+     "lev": 36.4
+    },
+    "capacity_central_evidence": {
+     "car": 3761.8,
+     "lev": 39.5
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "542;630",
+    "name": "Kolar + Chikkaballapura",
+    "capacity_central_previous": {
+     "car": 4088.5,
+     "lev": 133.7
+    },
+    "capacity_central_evidence": {
+     "car": 4434.9,
+     "lev": 145.1
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "543",
+    "name": "Koppal",
+    "capacity_central_previous": {
+     "car": 1054.9,
+     "lev": 41.4
+    },
+    "capacity_central_evidence": {
+     "car": 1137.0,
+     "lev": 44.9
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Low priority",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Low priority",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "544",
+    "name": "Mandya",
+    "capacity_central_previous": {
+     "car": 3432.8,
+     "lev": 77.6
+    },
+    "capacity_central_evidence": {
+     "car": 3722.1,
+     "lev": 84.2
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "545",
+    "name": "Mysuru",
+    "capacity_central_previous": {
+     "car": 6358.9,
+     "lev": 168.2
+    },
+    "capacity_central_evidence": {
+     "car": 6898.1,
+     "lev": 182.4
+    },
+    "capacity_gap_previous": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "546",
+    "name": "Raichur",
+    "capacity_central_previous": {
+     "car": 748.1,
+     "lev": 52.9
+    },
+    "capacity_central_evidence": {
+     "car": 801.2,
+     "lev": 57.4
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "547",
+    "name": "Shivamogga",
+    "capacity_central_previous": {
+     "car": 1142.0,
+     "lev": 82.1
+    },
+    "capacity_central_evidence": {
+     "car": 1236.3,
+     "lev": 89.1
+    },
+    "capacity_gap_previous": {
+     "car": "short in all scenarios (short even with HIGH capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "short in all scenarios (short even with HIGH capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Critical shortage",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Critical shortage",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "548",
+    "name": "Tumakuru",
+    "capacity_central_previous": {
+     "car": 5528.7,
+     "lev": 139.0
+    },
+    "capacity_central_evidence": {
+     "car": 5995.3,
+     "lev": 150.8
+    },
+    "capacity_gap_previous": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "549",
+    "name": "Udupi",
+    "capacity_central_previous": {
+     "car": 2130.6,
+     "lev": 144.0
+    },
+    "capacity_central_evidence": {
+     "car": 2304.1,
+     "lev": 156.3
+    },
+    "capacity_gap_previous": {
+     "car": "verify first (short in CENTRAL and LOW only)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "short in all scenarios (short even with HIGH capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Critical shortage",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Critical shortage",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "550",
+    "name": "Uttara Kannada",
+    "capacity_central_previous": {
+     "car": 2823.8,
+     "lev": 84.5
+    },
+    "capacity_central_evidence": {
+     "car": 3062.0,
+     "lev": 91.7
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "631",
+    "name": "Ramanagara",
+    "capacity_central_previous": {
+     "car": 4058.5,
+     "lev": 105.9
+    },
+    "capacity_central_evidence": {
+     "car": 4403.2,
+     "lev": 114.9
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   },
+   {
+    "unit_key": "635",
+    "name": "Yadgir",
+    "capacity_central_previous": {
+     "car": 301.7,
+     "lev": 19.7
+    },
+    "capacity_central_evidence": {
+     "car": 323.6,
+     "lev": 21.4
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    }
+   }
+  ],
+  "capacity_gap_changes": {
+   "car": 2,
+   "lev": 0
+  },
+  "region_state_changes": {
+   "car": 0,
+   "lev": 0
+  },
+  "capacity_gap_counts": {
+   "previous": {
+    "car": {
+     "sufficient in all scenarios": 21,
+     "at risk (short only in LOW capacity)": 5,
+     "verify first (short in CENTRAL and LOW only)": 2,
+     "short in all scenarios (short even with HIGH capacity)": 1
+    },
+    "lev": {
+     "short in all scenarios (short even with HIGH capacity)": 29
+    }
+   },
+   "evidence": {
+    "car": {
+     "sufficient in all scenarios": 20,
+     "at risk (short only in LOW capacity)": 6,
+     "verify first (short in CENTRAL and LOW only)": 1,
+     "short in all scenarios (short even with HIGH capacity)": 2
+    },
+    "lev": {
+     "short in all scenarios (short even with HIGH capacity)": 29
+    }
+   }
+  },
+  "region_state_counts": {
+   "previous": {
+    "car": {
+     "Growth zone": 13,
+     "Imminent risk": 10,
+     "Existing shortage": 1,
+     "Busy, served": 1,
+     "Low priority": 2,
+     "Critical shortage": 2
+    },
+    "lev": {
+     "Unknown (listed inventory cannot carry demand)": 27,
+     "Emerging shortage": 1,
+     "Critical shortage": 1
+    }
+   },
+   "evidence": {
+    "car": {
+     "Growth zone": 13,
+     "Imminent risk": 10,
+     "Existing shortage": 1,
+     "Busy, served": 1,
+     "Low priority": 2,
+     "Critical shortage": 2
+    },
+    "lev": {
+     "Unknown (listed inventory cannot carry demand)": 27,
+     "Emerging shortage": 1,
+     "Critical shortage": 1
+    }
+   }
+  }
+ },
+ "planner": {
+  "efficiency": {
+   "jaccard_vs_previous": {
+    "previous": 1.0,
+    "rated_kw_only": 1.0,
+    "availability_only": 1.0,
+    "evidence": 1.0
+   }
+  },
+  "equity": {
+   "jaccard_vs_previous": {
+    "previous": 1.0,
+    "rated_kw_only": 1.0,
+    "availability_only": 1.0,
+    "evidence": 1.0
+   }
+  }
+ },
+ "lev_anomaly": {
+  "observed_month": "2026-09",
+  "lev_public_demand_kwh_day_evidence": 303080.3,
+  "listed_lev_capacity_kwh_day_central": 24460.7,
+  "implied_utilisation_of_usable_hours": 0.62,
+  "tests": [
+   {
+    "explanation": "power ratings",
+    "measure": "LEV demand / LEV nameplate over 24 h, at BEE ratings and at the 12 kW standard maximum for every LEV row",
+    "at_bee_ratings": 0.596,
+    "at_12kw_every_row": 0.18,
+    "verdict": "does not explain: even at the standard maximum, demand needs 18% of 24-hour LEV nameplate, against 2.0% measured for all listed chargers (BESCOM LT, FY24)"
+   },
+   {
+    "explanation": "listing coverage",
+    "measure": "listed Karnataka stations by source",
+    "bee_charger_rows": 8246,
+    "bhel_registered_stations_2026_03": 6805,
+    "omc_installed_2026_03": 2400,
+    "lev_rows_from_one_aggregator_ujoy": 3914,
+    "verdict": "not testable for LEV: no register of LEV chargers or swap stations outside BEE was acquired; BEE already lists 5,831 LEV rows, two-thirds from one aggregator with area-only addresses"
+   },
+   {
+    "explanation": "battery swapping and depots",
+    "measure": "LT-6(c) includes battery swapping; no count of swap stations or their energy was acquired",
+    "verdict": "not testable; hire 2W (32,898 BEVs) swap at operator stations (S38: 4% company swapping for commercial e-2W, 56% for e-3W), which the engine does not count as public"
+   },
+   {
+    "explanation": "private / OEM and host-connection charging",
+    "measure": "BESCOM FY24 metered EV-tariff energy vs the engine's FY24 public demand in BESCOM's units",
+    "bescom_lt_kwh_day": 24767,
+    "bescom_lt_plus_ht_kwh_day": 120521,
+    "verdict": "metered EV-tariff energy is a lower bound on public charging (chargers on host connections are billed under the host's tariff) and HT includes depots; see the BESCOM-area comparison in reports/SUPPLY_EVIDENCE_REPORT.md"
+   },
+   {
+    "explanation": "demand assumptions",
+    "measure": "public share of personal e-2W energy (stated main location 0.42)",
+    "verdict": "most likely contributor: the engine's capacity is listed kW x hours x an assumed 5% utilisation, so any public demand above 5% of nameplate reads as shortage; measured utilisation of listed chargers is low (BESCOM LT, FY24). Demand cannot be reconciled with low utilisation unless most stated-public 2W charging is not on listed chargers or is overstated."
+   }
+  ]
+ },
+ "rated_kw_rows": null,
+ "engine_stamp": {
+  "config_sha256": "1135df6d18f749333d584a9edeb6dcfdfaecd7f236c393a1e5cf8ca04496d906",
+  "engine_code_sha256": "07f1b16c5f749a84340dcc9d292c2f122cad2df87b659a6373167b364cf2e7b9"
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Pre-registered design and pass rule for the cluster-blocked spatial holdout backtest (engine stage 7)",
+  "registered_on": "2026-12-04",
+  "registered_before_first_run": true,
+  "question": "If 20% of the listed charging locations were hidden, would the planner propose sites near the hidden car-capable sites more often than simple alternatives?",
+  "design": {
+    "supply_pool": "public sites of the unified supply layer (stage 1, restricted-access sites excluded)",
+    "blocks": "5 km x 5 km cells of the engine's equirectangular grid (geo.grid_cell with cell_km = 5)",
+    "eligible_blocks": "blocks containing at least one car-capable public site",
+    "seeds": [1, 2, 3, 4, 5],
+    "hide_fraction": 0.2,
+    "hidden_sites": "every public site (all classes) inside a hidden block, so no 25 m neighbour of a hidden site stays visible",
+    "evaluated_sites": "hidden car-capable public sites",
+    "rebuild": "corridor, urban and settlement demand units, candidate exclusion (100 m) and nearest-site attributes are rebuilt from visible sites only",
+    "planner_primary": "efficiency mode",
+    "planner_secondary": "equity mode (reported, not part of the pass rule)",
+    "budget": "count budget K = number of evaluated hidden sites in the seed; unit cost per candidate; no category cap",
+    "baselines": ["random (100 draws per seed)", "amenity density", "farthest from listed car charger", "proportional to registrations", "nearest substation"],
+    "metric": "recall@r = share of evaluated hidden sites with at least one selected candidate within r km; r = 1 km when the hidden site lies in an urban-proxy cell (k = 5, anchor radius 3 km), otherwise 5 km"
+  },
+  "pass_rule": {
+    "primary": "Pooled over the five seeds, planner (efficiency) recall >= 1.5 x mean random recall, AND the lower bound of the seed-stratified bootstrap 95% confidence interval (1,000 resamples of hidden sites) of that ratio is above 1.",
+    "secondary": "Planner (efficiency) recall exceeds the amenity-density baseline's recall in at least 4 of the 5 seeds.",
+    "verdict": "PASS only if both the primary and secondary conditions hold; otherwise FAIL. The result is published either way and the rule is not changed after the run."
+  },
+  "caveat": "This tests resemblance to where operators have listed chargers, not optimality, need or financial viability."
+}

@@ -1,0 +1,7 @@
+# Engine outputs are verified byte for byte (outputs/prediction/checksums_sha256.txt and
+# `python -m evinfra.prediction.pipeline --check`), so keep LF line endings on every platform.
+outputs/prediction/** text eol=lf
+outputs/dynamic/** text eol=lf
+# Never convert line endings inside binary files (later lines override the rule above).
+*.png binary
+*.pdf binary

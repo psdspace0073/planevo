@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "geography": "Karnataka; no Telangana records are exported",
+  "record_count_note": "Counts are source rows, documents, or coordinate groups as labelled; they are not unique physical station counts.",
+  "sources": [
+    {
+      "source_id": "S01",
+      "source_name": "VAHAN Karnataka statewide annual EV registration export",
+      "filenames": [
+        "data/raw/S01_vahan_karnataka_ev_registrations_2022-2026.csv.csv"
+      ],
+      "geographic_coverage": "Karnataka statewide",
+      "time_coverage": "Calendar years 2022–2026; 2026 partial, cutoff not recorded",
+      "record_count": 6,
+      "record_unit": "CSV data rows (includes total row)",
+      "source_type": "Source export; exact export filters not recorded",
+      "retrieval_date": null,
+      "licence_or_reuse": "Not recorded; confirm before redistribution.",
+      "limitations": [
+        "No RTO, month, vehicle-class, or district dimensions.",
+        "2026 is partial and the cutoff is not recorded.",
+        "Retrieval URL, filters, and licence are not recorded."
+      ],
+      "availability_status": "partial",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S24",
+      "source_name": "VAHAN registrations by fuel type (India Data Portal copy)",
+      "filenames": [
+        "data/raw/S24_idp_vahan_registrations_by_fuel_type_2026-10-25.csv",
+        "data/raw/S24_idp_vahan_registrations_by_fuel_type_2026-10-25.csv.manifest.json"
+      ],
+      "geographic_coverage": "India source file; this catalogue reports the Karnataka subset only (state code 29)",
+      "time_coverage": "2022-01-31–2026-09-30 (57 month ends)",
+      "record_count": 36198,
+      "record_unit": "Karnataka source rows; national file has 563,642 rows",
+      "source_type": "Observed source data (RTO × fuel × month)",
+      "retrieval_date": "2026-10-25",
+      "licence_or_reuse": "ODC-BY; retain attribution and source lineage.",
+      "limitations": [
+        "33 Karnataka RTO-months are absent from the source; absence is not zero.",
+        "No vehicle-class field, so it cannot provide EV × class results.",
+        "Registrations are monthly flows, not active fleet stock."
+      ],
+      "availability_status": "available",
+      "used_for_demand": true
+    },
+    {
+      "source_id": "S26",
+      "source_name": "Karnataka EV registrations by RTO and month (recreated derived table)",
+      "filenames": [
+        "data/processed/S26_karnataka_ev_registrations_rto_month.csv",
+        "data/processed/S26_summary.json",
+        "src/evinfra/analysis/recreate_s26_vahan_rto_month.py"
+      ],
+      "geographic_coverage": "Karnataka; 67 RTO codes, no district assignment",
+      "time_coverage": "2022-01–2026-09 (57 months; 2026 partial through September)",
+      "record_count": 3819,
+      "record_unit": "RTO-month derived rows",
+      "source_type": "Derived from S24; recreated from official source, not original builder",
+      "retrieval_date": null,
+      "licence_or_reuse": "Derived from S24 (ODC-BY); retain attribution and method note.",
+      "limitations": [
+        "BEV definition is published Electric(BOV) + Pure EV; hybrids remain separate.",
+        "33 RTO-months have no source rows; further cells with unpublished fuel labels stay blank.",
+        "A blank fuel label is not zero. The exported sum includes only published values and is marked as such.",
+        "RTOs are not districts; no district or neighbourhood demand is inferred.",
+        "Monthly registrations are flows, not active fleet stock."
+      ],
+      "availability_status": "available",
+      "used_for_demand": true
+    },
+    {
+      "source_id": "S28",
+      "source_name": "Historical annual RTO and monthly statewide VAHAN aggregates",
+      "filenames": [
+        "data/processed/S28_ka_ev_annual_rto.csv",
+        "data/processed/S28_ka_ev_monthly_state.csv",
+        "data/processed/S28_summary.json",
+        "src/evinfra/analysis/recreate_s28_vahan_aggregates.py"
+      ],
+      "geographic_coverage": "Karnataka statewide and RTO; no supported district results",
+      "time_coverage": "2022-01–2026-09; 2026 partial",
+      "record_count": 392,
+      "record_unit": "57 monthly rows + 335 annual RTO rows",
+      "source_type": "Derived historical aggregate (recreation code exists)",
+      "retrieval_date": null,
+      "licence_or_reuse": "Derived from VAHAN inputs; follow S24/S27 terms.",
+      "limitations": [
+        "Historical aggregation counts blank S26 cells as zero to match recovered bytes; those zeros are not observed zero registrations.",
+        "Excluded from all demand figures and charts in this export.",
+        "No RTO-to-district crosswalk is present; summary marks all 67 unresolved."
+      ],
+      "availability_status": "partial",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S27",
+      "source_name": "VAHAN registrations by vehicle class (India Data Portal copy)",
+      "filenames": [
+        "data/raw/S27_idp_vahan_registrations_by_vehicle_class_2026-10-25.csv",
+        "data/raw/S27_idp_vahan_registrations_by_vehicle_class_2026-10-25.csv.manifest.json"
+      ],
+      "geographic_coverage": "India source file; this catalogue reports the Karnataka subset only (state code 29)",
+      "time_coverage": "2022-01-31–2026-09-30 (57 month ends)",
+      "record_count": 58773,
+      "record_unit": "Karnataka source rows",
+      "source_type": "Observed source data (RTO × vehicle class/category × month; all fuels)",
+      "retrieval_date": "2026-10-25",
+      "licence_or_reuse": "ODC-BY; retain attribution and source lineage.",
+      "limitations": [
+        "No fuel field; cannot derive battery-EV by vehicle class from S24 and S27 marginals.",
+        "Registrations are not active fleet stock."
+      ],
+      "availability_status": "available",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S02/S10/S11",
+      "source_name": "OpenStreetMap Karnataka charging records",
+      "filenames": [
+        "data/raw/S02_osm_karnataka_charging_stations.geojson",
+        "data/raw/S10_osm_karnataka_charging_stations_overpass_2026-10-25.json",
+        "data/processed/S11_karnataka_charger_inventory.csv"
+      ],
+      "geographic_coverage": "Karnataka; 67 OSM elements (58 nodes, 8 ways, 1 relation)",
+      "time_coverage": "OSM snapshot 2026-10-25; mapped edits span 2017-12-27–2026-09-29",
+      "record_count": 67,
+      "record_unit": "Mapped OSM elements; not installed or operational counts",
+      "source_type": "Community-mapped records with derived inventory fields",
+      "retrieval_date": "2026-10-24 and 2026-10-25",
+      "licence_or_reuse": "ODbL 1.0; attribute OpenStreetMap contributors and follow share-alike terms.",
+      "limitations": [
+        "S02 and S10 contain the same OSM element IDs; they are one lineage, not independent sources.",
+        "No operational status; missing tags remain unknown. OSM capacity means vehicles, not kW.",
+        "Possible duplicates are flagged rather than merged."
+      ],
+      "availability_status": "available",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S13",
+      "source_name": "Open Charge Map Karnataka polygon query",
+      "filenames": [
+        "data/raw/S13_ocm_karnataka_poi_polygon_2026-11-29.json",
+        "data/interim/S13_ocm_karnataka_poi_flat.csv",
+        "data/interim/S13_ocm_karnataka_connections_flat.csv",
+        "data/interim/S13_ocm_excluded_outside_karnataka.csv"
+      ],
+      "geographic_coverage": "Raw response included 21 out-of-state records; Karnataka table is point-in-polygon filtered",
+      "time_coverage": "Snapshot 2026-11-29; source record creation 2018-05-04–2026-09-23",
+      "record_count": 407,
+      "record_unit": "407 raw POI records; 386 Karnataka POI records; 21 exclusions; 596 Karnataka connector rows",
+      "source_type": "Crowd-sourced charger records",
+      "retrieval_date": "2026-11-29",
+      "licence_or_reuse": "Per-record: CC BY 4.0 / CC0; attribution and provider-specific display rules apply.",
+      "limitations": [
+        "Out-of-state records are retained in raw response and separate audit CSV only; not used in Karnataka views.",
+        "Crowd-sourced operational statuses are not independently verified.",
+        "Records may overlap with OSM/BEE and are not confirmed unique physical stations.",
+        "Per-record licence: 403 CC BY 4.0 and 4 CC0; attribution required for CC BY."
+      ],
+      "availability_status": "partial",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S25",
+      "source_name": "Karnataka Transport Department monthwise vehicle statements",
+      "filenames": [
+        "data/raw/S25_ka_transport_monthly_statement_KAR_<YYYY-MM>.pdf (42 files)",
+        "data/interim/S25_ka_transport_monthly_statements_extracted.csv"
+      ],
+      "geographic_coverage": "Karnataka statewide; vehicle category",
+      "time_coverage": "2023-04–2026-09 (42 months)",
+      "record_count": 42,
+      "record_unit": "Monthly source PDFs; extracted table has 1,092 rows",
+      "source_type": "Official statewide source documents and extracted rows",
+      "retrieval_date": "2026-10-25–2026-11-29",
+      "licence_or_reuse": "Prior permission required for republication; internal research use.",
+      "limitations": [
+        "No EV/fuel/RTO/district breakdown; not used to estimate EV demand.",
+        "Mar–Apr 2025 opening-stock discontinuity is documented in the acquisition log.",
+        "Republishing requires prior department permission; internal research use only."
+      ],
+      "availability_status": "available",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S03",
+      "source_name": "Ministry of Power state-wise public charging count (PIB annexure)",
+      "filenames": [
+        "data/raw/S03_mop_karnataka_public_charging_stations_2025.pdf.pdf"
+      ],
+      "geographic_coverage": "India state-level table; Karnataka count reported as 6,097",
+      "time_coverage": "Date not printed; HTTP Last-Modified 2025-08-01",
+      "record_count": 36,
+      "record_unit": "State / UT aggregate rows; not site records",
+      "source_type": "Official aggregate report",
+      "retrieval_date": null,
+      "licence_or_reuse": "Government publication; reuse terms not recorded in the project.",
+      "limitations": [
+        "Statewide aggregate only; not a location inventory or operational count."
+      ],
+      "availability_status": "available",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S17",
+      "source_name": "MHI Lok Sabha state-wise EVCS installation reply",
+      "filenames": [
+        "data/raw/S17_pib_mhi_lok_sabha_evcs_statewise_2025-12-16.html"
+      ],
+      "geographic_coverage": "India state-level table; Karnataka count reported as 6,096",
+      "time_coverage": "Reply posted 2025-12-16; scope is installations in the previous five years",
+      "record_count": 36,
+      "record_unit": "State / UT aggregate rows; not site records",
+      "source_type": "Official aggregate report",
+      "retrieval_date": "2026-10-25",
+      "licence_or_reuse": "Reuse terms not checked.",
+      "limitations": [
+        "Statewide aggregate only; fast/slow definitions are not given; reuse terms not checked."
+      ],
+      "availability_status": "available",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S09/S12",
+      "source_name": "Karnataka district indicators and OSM charger-record join",
+      "filenames": [
+        "data/processed/S09_karnataka_district_indicators.csv",
+        "data/processed/S12_karnataka_district_charger_join.csv"
+      ],
+      "geographic_coverage": "31 current LGD districts; charger join uses 2011 Census district polygons",
+      "time_coverage": "Mixed by source column; includes Census 2011 and NFHS 2015–2024 sources",
+      "record_count": 31,
+      "record_unit": "District reference rows; EV registration, DISCOM and grid-capacity fields are blank",
+      "source_type": "Derived district context table",
+      "retrieval_date": null,
+      "licence_or_reuse": "Mixed by input source; check each input before redistribution.",
+      "limitations": [
+        "Does not contain district EV registrations or verified DISCOM / grid-capacity mapping.",
+        "Vijayanagar has no Census 2011 district polygon; historical and current geographies differ."
+      ],
+      "availability_status": "partial",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S18",
+      "source_name": "BEE Karnataka charger entries",
+      "filenames": [
+        "data/processed/S18_karnataka_bee_pcs_rows.csv",
+        "data/processed/S18_S19_summary.json"
+      ],
+      "geographic_coverage": "Karnataka rows from India-wide BEE list",
+      "time_coverage": "BEE data through 2025-10-26; retrieved 2026-10-25",
+      "record_count": 8246,
+      "record_unit": "BEE charger entries, not stations",
+      "source_type": "Derived subset with validation flags",
+      "retrieval_date": "2026-10-25 (source PDF)",
+      "licence_or_reuse": "Not stated by source; confirm before redistribution.",
+      "limitations": [
+        "No operational-status data; rating units are not stated.",
+        "14 rows lack assignable point coordinates and 247 stated-vs-point district disagreements are flagged.",
+        "BEE licence is not stated; confirm before redistribution."
+      ],
+      "availability_status": "available",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S19",
+      "source_name": "BEE coordinate-grouped Karnataka candidate sites",
+      "filenames": [
+        "data/processed/S19_karnataka_bee_pcs_sites.csv"
+      ],
+      "geographic_coverage": "Karnataka coordinate groups",
+      "time_coverage": "BEE data through 2025-10-26",
+      "record_count": 6056,
+      "record_unit": "Coordinate groups; candidate sites, not confirmed unique physical stations",
+      "source_type": "Derived grouping of BEE records",
+      "retrieval_date": "2026-10-25 (source PDF)",
+      "licence_or_reuse": "Not stated by source; confirm before redistribution.",
+      "limitations": [
+        "Coordinate groups are not verified physical or operational sites.",
+        "BEE source has no operational status and ratings have no stated unit.",
+        "BEE licence is not stated; confirm before redistribution."
+      ],
+      "availability_status": "partial",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S29–S35",
+      "source_name": "VAHAN battery-EV by RTO × vehicle class × month exports",
+      "filenames": [],
+      "geographic_coverage": "Karnataka (claimed in prior submission; files not recovered)",
+      "time_coverage": "Claimed Jan 2022–Sep 2026; not verified from files",
+      "record_count": null,
+      "record_unit": "Not available",
+      "source_type": "Missing source export",
+      "retrieval_date": null,
+      "licence_or_reuse": "Permission pending.",
+      "limitations": [
+        "No files present. S24 and S27 are separate marginals and cannot be combined into this dimension.",
+        "MoRTH reuse permission and the 68-office versus 67-code mismatch remain unresolved."
+      ],
+      "availability_status": "pending",
+      "used_for_demand": false
+    },
+    {
+      "source_id": "S31",
+      "source_name": "RTO-to-district crosswalk",
+      "filenames": [],
+      "geographic_coverage": "Karnataka RTO geography",
+      "time_coverage": null,
+      "record_count": null,
+      "record_unit": "Not available; evidence register has 67 unresolved RTOs",
+      "source_type": "Missing derived mapping",
+      "retrieval_date": null,
+      "licence_or_reuse": null,
+      "limitations": [
+        "No crosswalk file or authoritative RTO boundary polygon is present.",
+        "No RTO is assigned to a district in this export."
+      ],
+      "availability_status": "unavailable",
+      "used_for_demand": false
+    }
+  ]
+}

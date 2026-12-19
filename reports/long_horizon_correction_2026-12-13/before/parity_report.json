@@ -1,0 +1,812 @@
+{
+ "generated_by": "node tests/js/parity.mjs --write",
+ "passed": 156,
+ "failed": 0,
+ "coldMs": 469,
+ "checks": [
+  {
+   "name": "G1 gap km S15",
+   "ok": true
+  },
+  {
+   "name": "G1 sites needed one side S15",
+   "ok": true
+  },
+  {
+   "name": "G1 gap segments S15",
+   "ok": true
+  },
+  {
+   "name": "G1 gap km S20",
+   "ok": true
+  },
+  {
+   "name": "G1 sites needed one side S20",
+   "ok": true
+  },
+  {
+   "name": "G1 gap segments S20",
+   "ok": true
+  },
+  {
+   "name": "G1 gap km S25",
+   "ok": true
+  },
+  {
+   "name": "G1 sites needed one side S25",
+   "ok": true
+  },
+  {
+   "name": "G1 gap segments S25",
+   "ok": true
+  },
+  {
+   "name": "G1 gap km grade A only",
+   "ok": true
+  },
+  {
+   "name": "G2 urban gap cells k3",
+   "ok": true
+  },
+  {
+   "name": "G2 urban gap cells k5",
+   "ok": true
+  },
+  {
+   "name": "G2 urban gap cells k10",
+   "ok": true
+  },
+  {
+   "name": "G3 car access beyond 5 km",
+   "ok": true
+  },
+  {
+   "name": "G3 population share beyond 5 km (S37)",
+   "ok": true
+  },
+  {
+   "name": "G3 people beyond 5 km (S37)",
+   "ok": true
+  },
+  {
+   "name": "G3 car access beyond 10 km",
+   "ok": true
+  },
+  {
+   "name": "G3 population share beyond 10 km (S37)",
+   "ok": true
+  },
+  {
+   "name": "G3 people beyond 10 km (S37)",
+   "ok": true
+  },
+  {
+   "name": "G3 car access beyond 20 km",
+   "ok": true
+  },
+  {
+   "name": "G3 population share beyond 20 km (S37)",
+   "ok": true
+  },
+  {
+   "name": "G3 people beyond 20 km (S37)",
+   "ok": true
+  },
+  {
+   "name": "D car 2027-12",
+   "ok": true
+  },
+  {
+   "name": "C car 2027-12",
+   "ok": true
+  },
+  {
+   "name": "n car 2027-12",
+   "ok": true
+  },
+  {
+   "name": "nameplate car 2027-12",
+   "ok": true
+  },
+  {
+   "name": "operational car 2027-12",
+   "ok": true
+  },
+  {
+   "name": "practical car 2027-12",
+   "ok": true
+  },
+  {
+   "name": "band car 2027-12",
+   "ok": true
+  },
+  {
+   "name": "n viable car 2027-12",
+   "ok": true
+  },
+  {
+   "name": "D lev 2027-12",
+   "ok": true
+  },
+  {
+   "name": "C lev 2027-12",
+   "ok": true
+  },
+  {
+   "name": "n lev 2027-12",
+   "ok": true
+  },
+  {
+   "name": "nameplate lev 2027-12",
+   "ok": true
+  },
+  {
+   "name": "operational lev 2027-12",
+   "ok": true
+  },
+  {
+   "name": "practical lev 2027-12",
+   "ok": true
+  },
+  {
+   "name": "band lev 2027-12",
+   "ok": true
+  },
+  {
+   "name": "n viable lev 2027-12",
+   "ok": true
+  },
+  {
+   "name": "D car 2030-12",
+   "ok": true
+  },
+  {
+   "name": "C car 2030-12",
+   "ok": true
+  },
+  {
+   "name": "n car 2030-12",
+   "ok": true
+  },
+  {
+   "name": "nameplate car 2030-12",
+   "ok": true
+  },
+  {
+   "name": "operational car 2030-12",
+   "ok": true
+  },
+  {
+   "name": "practical car 2030-12",
+   "ok": true
+  },
+  {
+   "name": "band car 2030-12",
+   "ok": true
+  },
+  {
+   "name": "n viable car 2030-12",
+   "ok": true
+  },
+  {
+   "name": "D lev 2030-12",
+   "ok": true
+  },
+  {
+   "name": "C lev 2030-12",
+   "ok": true
+  },
+  {
+   "name": "n lev 2030-12",
+   "ok": true
+  },
+  {
+   "name": "nameplate lev 2030-12",
+   "ok": true
+  },
+  {
+   "name": "operational lev 2030-12",
+   "ok": true
+  },
+  {
+   "name": "practical lev 2030-12",
+   "ok": true
+  },
+  {
+   "name": "band lev 2030-12",
+   "ok": true
+  },
+  {
+   "name": "n viable lev 2030-12",
+   "ok": true
+  },
+  {
+   "name": "n car 2027-12 central_low",
+   "ok": true
+  },
+  {
+   "name": "n car 2027-12 central_high",
+   "ok": true
+  },
+  {
+   "name": "norm sites (corridor + urban)",
+   "ok": true
+  },
+  {
+   "name": "requirement 2027-12",
+   "ok": true
+  },
+  {
+   "name": "energy unit-sum car 2027-12",
+   "ok": true
+  },
+  {
+   "name": "units short (car) 2027-12",
+   "ok": true
+  },
+  {
+   "name": "energy unit-sum car 2030-12",
+   "ok": true
+  },
+  {
+   "name": "statewide-net option = previous figure",
+   "ok": true
+  },
+  {
+   "name": "units matching Python (29)",
+   "ok": true
+  },
+  {
+   "name": "unit capacity bands car",
+   "ok": true
+  },
+  {
+   "name": "unit capacity bands lev",
+   "ok": true
+  },
+  {
+   "name": "decision months (central, configured base lead)",
+   "ok": true
+  },
+  {
+   "name": "public cost cat A",
+   "ok": true
+  },
+  {
+   "name": "public cost cat B",
+   "ok": true
+  },
+  {
+   "name": "public cost cat C",
+   "ok": true
+  },
+  {
+   "name": "planner efficiency sites",
+   "ok": true
+  },
+  {
+   "name": "planner efficiency public cost",
+   "ok": true
+  },
+  {
+   "name": "planner efficiency objective",
+   "ok": true
+  },
+  {
+   "name": "planner efficiency identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "ladder efficiency verification sites",
+   "ok": true
+  },
+  {
+   "name": "ladder efficiency redundancy sites",
+   "ok": true
+  },
+  {
+   "name": "ladder efficiency new sites",
+   "ok": true
+  },
+  {
+   "name": "ladder efficiency total public cost",
+   "ok": true
+  },
+  {
+   "name": "planner equity sites",
+   "ok": true
+  },
+  {
+   "name": "planner equity public cost",
+   "ok": true
+  },
+  {
+   "name": "planner equity objective",
+   "ok": true
+  },
+  {
+   "name": "planner equity identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "ladder equity verification sites",
+   "ok": true
+  },
+  {
+   "name": "ladder equity redundancy sites",
+   "ok": true
+  },
+  {
+   "name": "ladder equity new sites",
+   "ok": true
+  },
+  {
+   "name": "ladder equity total public cost",
+   "ok": true
+  },
+  {
+   "name": "equity 50% identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "equity 50% objective",
+   "ok": true
+  },
+  {
+   "name": "equity 50% under-served settlements reached",
+   "ok": true
+  },
+  {
+   "name": "equity 100% identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "equity 100% objective",
+   "ok": true
+  },
+  {
+   "name": "equity 100% under-served settlements reached",
+   "ok": true
+  },
+  {
+   "name": "phase1 study present",
+   "ok": true
+  },
+  {
+   "name": "phase1 baseline pure planner identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "phase1 baseline pure planner objective",
+   "ok": true
+  },
+  {
+   "name": "grid basis osm: risk bands of the baseline portfolio",
+   "ok": true
+  },
+  {
+   "name": "grid basis osm + 5 km filter identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "grid basis osm + 5 km filter objective",
+   "ok": true
+  },
+  {
+   "name": "grid basis osm + 5 km filter candidates excluded",
+   "ok": true
+  },
+  {
+   "name": "grid basis kptcl_existing: risk bands of the baseline portfolio",
+   "ok": true
+  },
+  {
+   "name": "grid basis kptcl_existing + 5 km filter identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "grid basis kptcl_existing + 5 km filter objective",
+   "ok": true
+  },
+  {
+   "name": "grid basis kptcl_existing + 5 km filter candidates excluded",
+   "ok": true
+  },
+  {
+   "name": "grid basis kptcl_with_proposed: risk bands of the baseline portfolio",
+   "ok": true
+  },
+  {
+   "name": "grid basis kptcl_with_proposed + 5 km filter identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "grid basis kptcl_with_proposed + 5 km filter objective",
+   "ok": true
+  },
+  {
+   "name": "grid basis kptcl_with_proposed + 5 km filter candidates excluded",
+   "ok": true
+  },
+  {
+   "name": "BESCOM DT screen 250 m identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "BESCOM DT screen 250 m objective",
+   "ok": true
+  },
+  {
+   "name": "BESCOM DT screen 250 m candidates excluded",
+   "ok": true
+  },
+  {
+   "name": "BESCOM DT screen 500 m identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "BESCOM DT screen 500 m objective",
+   "ok": true
+  },
+  {
+   "name": "BESCOM DT screen 500 m candidates excluded",
+   "ok": true
+  },
+  {
+   "name": "urban basis osm_proxy: urban cells",
+   "ok": true
+  },
+  {
+   "name": "urban basis osm_proxy: gap cells",
+   "ok": true
+  },
+  {
+   "name": "urban basis osm_proxy identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "urban basis osm_proxy objective",
+   "ok": true
+  },
+  {
+   "name": "urban basis kgis_ulb: urban cells",
+   "ok": true
+  },
+  {
+   "name": "urban basis kgis_ulb: gap cells",
+   "ok": true
+  },
+  {
+   "name": "urban basis kgis_ulb identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "urban basis kgis_ulb objective",
+   "ok": true
+  },
+  {
+   "name": "phase1 context study present",
+   "ok": true
+  },
+  {
+   "name": "S69 baseline pure planner identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "S69 baseline pure planner objective",
+   "ok": true
+  },
+  {
+   "name": "S69 baseline pure planner sites",
+   "ok": true
+  },
+  {
+   "name": "S69 K-GIS candidates in bundle = Python added",
+   "ok": true
+  },
+  {
+   "name": "S69 K-GIS candidates ineligible at the default",
+   "ok": true
+  },
+  {
+   "name": "S69 + K-GIS public premises identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "S69 + K-GIS public premises objective",
+   "ok": true
+  },
+  {
+   "name": "S69 + K-GIS public premises sites",
+   "ok": true
+  },
+  {
+   "name": "S69 public land screen identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "S69 public land screen objective",
+   "ok": true
+  },
+  {
+   "name": "S69 public land screen sites",
+   "ok": true
+  },
+  {
+   "name": "S69 public land screen candidates excluded",
+   "ok": true
+  },
+  {
+   "name": "S69 public land screen + K-GIS premises identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "S69 public land screen + K-GIS premises objective",
+   "ok": true
+  },
+  {
+   "name": "S69 public land screen + K-GIS premises sites",
+   "ok": true
+  },
+  {
+   "name": "S69 public land screen + K-GIS premises candidates excluded",
+   "ok": true
+  },
+  {
+   "name": "S69 land screen labels (all OSM candidates)",
+   "ok": true
+  },
+  {
+   "name": "urban basis ghsl_smod: urban cells",
+   "ok": true
+  },
+  {
+   "name": "urban basis ghsl_smod: gap cells",
+   "ok": true
+  },
+  {
+   "name": "urban basis ghsl_smod identical site set (Jaccard)",
+   "ok": true
+  },
+  {
+   "name": "urban basis ghsl_smod objective",
+   "ok": true
+  },
+  {
+   "name": "urban basis ghsl_smod sites",
+   "ok": true
+  },
+  {
+   "name": "pooled_level P10 path = bundle exp_p10",
+   "ok": true
+  },
+  {
+   "name": "pooled_level P90 path = bundle exp_p90",
+   "ok": true
+  },
+  {
+   "name": "pooled_level P50 path = engine P50",
+   "ok": true
+  },
+  {
+   "name": "pooled_level leaves the P50 horizon fleet unchanged",
+   "ok": true
+  },
+  {
+   "name": "recompute set: budget 7500",
+   "ok": true
+  },
+  {
+   "name": "recompute set: lead time 18",
+   "ok": true
+  },
+  {
+   "name": "recompute set: no change",
+   "ok": true
+  },
+  {
+   "name": "deterministic: cold-cache rerun gives identical outputs",
+   "ok": true
+  },
+  {
+   "name": "monotone: energy requirement rises with adoption",
+   "ok": true
+  },
+  {
+   "name": "monotone: energy requirement falls with utilisation (previous model)",
+   "ok": true
+  },
+  {
+   "name": "monotone: energy requirement falls as the service standard relaxes (layered)",
+   "ok": true
+  },
+  {
+   "name": "no node depends on a later-phase parameter",
+   "ok": true
+  },
+  {
+   "name": "every parameter feeds at least one node",
+   "ok": true
+  }
+ ],
+ "incremental": [
+  {
+   "label": "budget 7500",
+   "ms": 45,
+   "recomputed": [
+    "planner"
+   ]
+  },
+  {
+   "label": "lead time 18",
+   "ms": 2,
+   "recomputed": [
+    "shortage"
+   ]
+  },
+  {
+   "label": "adoption 1.2",
+   "ms": 73,
+   "recomputed": [
+    "fleet",
+    "statewide",
+    "units",
+    "shortage",
+    "demandUnits",
+    "planner"
+   ]
+  },
+  {
+   "label": "spacing 25",
+   "ms": 376,
+   "recomputed": [
+    "corridorGap",
+    "statewide",
+    "demandUnits",
+    "coverage",
+    "planner"
+   ]
+  },
+  {
+   "label": "grade A only",
+   "ms": 630,
+   "recomputed": [
+    "supply",
+    "corridorGap",
+    "urbanGap",
+    "carDist",
+    "access",
+    "statewide",
+    "units",
+    "shortage",
+    "demandUnits",
+    "coverage",
+    "planner"
+   ]
+  },
+  {
+   "label": "no change",
+   "ms": 0,
+   "recomputed": []
+  }
+ ],
+ "properties": {
+  "adoption_vs_energy": [
+   [
+    0.6,
+    123
+   ],
+   [
+    0.8,
+    268
+   ],
+   [
+    1,
+    412
+   ],
+   [
+    1.2,
+    559
+   ],
+   [
+    1.4,
+    710
+   ],
+   [
+    1.6,
+    863
+   ]
+  ],
+  "utilisation_vs_energy": [
+   [
+    0.02,
+    13611
+   ],
+   [
+    0.04,
+    6533
+   ],
+   [
+    0.06,
+    4177
+   ],
+   [
+    0.08,
+    3000
+   ],
+   [
+    0.1,
+    2295
+   ],
+   [
+    0.15,
+    1361
+   ],
+   [
+    0.2,
+    909
+   ]
+  ],
+  "service_vs_energy": [
+   [
+    "low",
+    898
+   ],
+   [
+    "base",
+    412
+   ],
+   [
+    "high",
+    72
+   ]
+  ],
+  "budget_vs_objective": [
+   [
+    500,
+    0.26363261415374767
+   ],
+   [
+    1000,
+    0.4587169015093068
+   ],
+   [
+    2000,
+    0.7349089119538308
+   ],
+   [
+    3000,
+    0.9345865847842187
+   ],
+   [
+    5000,
+    1.1701768406848638
+   ],
+   [
+    7500,
+    1.270380163795001
+   ],
+   [
+    10000,
+    1.2998096512886717
+   ],
+   [
+    15000,
+    1.3179686706363702
+   ]
+  ],
+  "budget_objective_monotone": true,
+  "interaction_adoption_x_utilisation": {
+   "f_1_005": 5119,
+   "f_14_005": 6075,
+   "f_1_002": 13611,
+   "f_14_002": 16008,
+   "interaction": 1441,
+   "note": "previous capacity model; non-zero = effects are not additive (multiplicative D/C structure)"
+  },
+  "portfolio_jaccard_budget_pm10": {
+   "4500": 0.9148,
+   "5500": 0.9188
+  }
+ }
+}

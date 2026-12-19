@@ -1,0 +1,129 @@
+{
+ "title": "Regional growth classification study (issue G, round 2)",
+ "built_by": "PYTHONPATH=src python -m evinfra.prediction.regional_trend_study",
+ "engine_method": "local_eb",
+ "test_b": {
+  "statewide_inherited": {
+   "wape_month_h12": 0.2451,
+   "wape_next_12_months": 0.1256
+  },
+  "local_significant": {
+   "wape_month_h12": 0.2445,
+   "wape_next_12_months": 0.1323
+  },
+  "local_eb": {
+   "wape_month_h12": 0.2441,
+   "wape_next_12_months": 0.129
+  }
+ },
+ "persistence": {
+  "local_significant": {
+   "spearman_12_months": 0.371,
+   "spearman_6_months": 0.732,
+   "class_agreement_6_months": 0.724
+  },
+  "local_eb": {
+   "spearman_12_months": 0.076,
+   "spearman_6_months": 0.631,
+   "class_agreement_6_months": 0.724
+  }
+ },
+ "classes_by_cutoff": {
+  "local_significant": {
+   "2025-09": {
+    "gaining share": 11,
+    "in line with the state": 16,
+    "losing share": 2
+   },
+   "2026-03": {
+    "gaining share": 8,
+    "in line with the state": 17,
+    "losing share": 4
+   },
+   "2026-09": {
+    "gaining share": 6,
+    "in line with the state": 17,
+    "losing share": 6
+   }
+  },
+  "local_eb": {
+   "2025-09": {
+    "gaining share": 11,
+    "in line with the state": 16,
+    "losing share": 2
+   },
+   "2026-03": {
+    "gaining share": 8,
+    "in line with the state": 17,
+    "losing share": 4
+   },
+   "2026-09": {
+    "gaining share": 6,
+    "in line with the state": 17,
+    "losing share": 6
+   }
+  }
+ },
+ "threshold_sweep": {
+  "statewide_inherited": {
+   "trend_ratio_range": [
+    1.164,
+    1.165
+   ],
+   "distinct_ratios": 2,
+   "rising_at_threshold": {
+    "0.9": 29,
+    "1.0": 29,
+    "1.1": 29,
+    "1.15": 29,
+    "1.2": 0,
+    "1.3": 0
+   }
+  },
+  "local_significant": {
+   "trend_ratio_range": [
+    0.811,
+    1.703
+   ],
+   "distinct_ratios": 13,
+   "rising_at_threshold": {
+    "0.9": 28,
+    "1.0": 25,
+    "1.1": 23,
+    "1.15": 23,
+    "1.2": 5,
+    "1.3": 5
+   }
+  },
+  "local_eb": {
+   "trend_ratio_range": [
+    0.898,
+    1.605
+   ],
+   "distinct_ratios": 28,
+   "rising_at_threshold": {
+    "0.9": 28,
+    "1.0": 25,
+    "1.1": 18,
+    "1.15": 14,
+    "1.2": 12,
+    "1.3": 5
+   }
+  }
+ },
+ "observed_unit_yoy_growth": {
+  "min": 1.016,
+  "max": 2.132,
+  "units_above_1": 29
+ },
+ "local_growth_model": {
+  "method": "local_eb",
+  "tau2_log_momentum": 0.021909,
+  "units_with_history": 29
+ },
+ "finding": "Local share momentum is mostly real signal (empirical-Bayes between-unit variance) but persists weakly; empirical-Bayes shrinkage is the best of the three on monthly test B and beats the hard threshold on both metrics, while no local term is best for 12-month totals. Every unit grew year on year, so 'rising' in absolute terms is true almost everywhere; the informative signal is relative (gaining / in line / losing share), which is near-term.",
+ "engine_stamp": {
+  "config_sha256": "2edac04b6353dcd6d1c9e7ef607535e7606f9b7152745cf4de977fda33312fc1",
+  "engine_code_sha256": "6c662e641cd5b2365d2ee2e079242fe7d73994efc19bd6b45dc9502621b14084"
+ }
+}

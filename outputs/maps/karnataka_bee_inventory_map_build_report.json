@@ -1,0 +1,346 @@
+{
+  "builder": "src/maps/build_karnataka_bee_map.py",
+  "source_label": "Bureau of Energy Efficiency (BEE)",
+  "source_document": "data/raw/S15_bee_ev_public_charging_stations_29277_2026-10-25.pdf",
+  "inputs": [
+    {
+      "key": "bee_rows",
+      "path": "data/processed/S18_karnataka_bee_pcs_rows.csv",
+      "sha256": "1aa68d4b9b245f5ac719b518e2fcc4beadaa0dfa8120c1faaac9962759ef0cb7",
+      "role": "BEE Karnataka rows (plotted source records)",
+      "register": "not checked: data/metadata/checksums_sha256.txt is not present in this checkout",
+      "recorded_hash_check": "matches the S18 hash recorded in docs/submission/planning_slice/summary.json"
+    },
+    {
+      "key": "bee_sites",
+      "path": "data/processed/S19_karnataka_bee_pcs_sites.csv",
+      "sha256": "ae5cd1e594eba7eadb7cfa4c1005c18c86ec2a8c988fad7889da22f64c26720e",
+      "role": "BEE Karnataka coordinate sites (site IDs; cross-checked against S18)",
+      "register": "not checked: data/metadata/checksums_sha256.txt is not present in this checkout"
+    },
+    {
+      "key": "bee_summary",
+      "path": "data/processed/S18_S19_summary.json",
+      "sha256": "bea798eb9adb4a5226f5187e3107f685c0907239c6c691c0b6f21eb75f59d0b8",
+      "role": "S18/S19 build summary (records the S16 hash used)",
+      "register": "not checked: data/metadata/checksums_sha256.txt is not present in this checkout"
+    },
+    {
+      "key": "bee_staging",
+      "path": "data/interim/S16_bee_pcs_rows_all_states.csv",
+      "sha256": "91d13b52ff6aac6e325ed2e441c9f0c33050cfb48e7963bec4346c63fcb8ab9a",
+      "role": "S16 all-India BEE staging table (hash check only; not parsed)",
+      "register": "not checked: data/metadata/checksums_sha256.txt is not present in this checkout",
+      "recorded_hash_check": "matches inputs_sha256 in S18_S19_summary.json"
+    },
+    {
+      "key": "districts_2011",
+      "path": "data/reference/district_boundaries/datameet maps master Districts-Census_2011.zip",
+      "sha256": "a5c3c7d308ae8d60232d3aa0904c3a4d5cec0774a71ba5f2158997af746e3d25",
+      "role": "Census 2011 district polygons (drawn; point district)",
+      "register": "not checked: data/metadata/checksums_sha256.txt is not present in this checkout"
+    },
+    {
+      "key": "state_boundary",
+      "path": "data/processed/S23_karnataka_boundary_osm_admin.geojson",
+      "sha256": "bdb22d364c64a5f6f7487e50647be61a97a68c59ae89c16b150ee19a7c1c2759",
+      "role": "OSM Karnataka admin boundary (drawn; state check)",
+      "register": "not checked: data/metadata/checksums_sha256.txt is not present in this checkout"
+    },
+    {
+      "key": "district_names",
+      "path": "data/processed/S09_karnataka_district_indicators.csv",
+      "sha256": "ec4175a1eb76edd50f625ff56536749cde747da8cc62a5478790021b49b47b81",
+      "role": "Census 2011 code to current LGD district name",
+      "register": "not checked: data/metadata/checksums_sha256.txt is not present in this checkout"
+    },
+    {
+      "key": "osm_roads",
+      "path": "data/processed/S23_osm_ka_roads_major.geojson",
+      "sha256": "c5a6efbf1c09ad14a7f248a00d669917a9b933730e76456582725965455e75d9",
+      "role": "OSM major roads (built-in offline road map where street tiles are unavailable)",
+      "register": "not checked: data/metadata/checksums_sha256.txt is not present in this checkout"
+    },
+    {
+      "key": "osm_places",
+      "path": "data/processed/S23_osm_ka_settlements.geojson",
+      "sha256": "3120a019741d7ca9547e1e53df6c5b785d79c861b340e3ef32e07dc68401194b",
+      "role": "OSM cities and towns (labels of the built-in offline road map)",
+      "register": "not checked: data/metadata/checksums_sha256.txt is not present in this checkout"
+    }
+  ],
+  "audit": {
+    "raw_bee_rows_all_india_s16": 39641,
+    "karnataka_bee_rows": 8246,
+    "coordinate_valid_rows_plotted": 8234,
+    "rows_excluded": 12,
+    "rows_excluded_by_reason": {
+      "missing_coordinate": 0,
+      "non_numeric_coordinate": 0,
+      "out_of_range": 0,
+      "latitude_equals_longitude": 6,
+      "outside_karnataka": 6
+    },
+    "rows_outside_karnataka_boundary": 6,
+    "plotted_map_locations": 6058,
+    "plotted_locations_with_s19_site_id": 6056,
+    "plotted_locations_without_s19_site_id": 2,
+    "s19_candidate_sites": 6056,
+    "duplicates": {
+      "exact_duplicate_groups_among_plotted_rows": 455,
+      "rows_in_exact_duplicate_groups": 2375,
+      "exact_duplicate_surplus_rows": 1920,
+      "locations_with_more_than_one_row": 456,
+      "rows_at_shared_coordinates": 2632
+    },
+    "suspicious": {
+      "locations_with_nearby_location_within_25m": 2194,
+      "nearby_location_pairs_within_25m": 8005,
+      "rows_stated_district_differs_from_point": 247,
+      "locations_inside_only_one_karnataka_boundary": 4,
+      "rows_inside_only_one_karnataka_boundary": 4
+    },
+    "s18_coordinate_status_vs_map_status": {
+      "latitude_equals_longitude -> excluded": 6,
+      "outside_karnataka_polygons -> excluded": 6,
+      "outside_karnataka_polygons -> plotted": 2,
+      "valid -> plotted": 8232
+    }
+  },
+  "reconciliation": "8246 Karnataka BEE rows = 8234 plotted + 12 excluded. The 8234 plotted rows sit at 6058 distinct printed coordinate pairs: the 6056 S19 candidate sites plus 2 location(s) whose rows S18 marked 'outside_karnataka_polygons' (outside every Census 2011 polygon) but which lie inside the S23 OSM Karnataka boundary. S18 accepted 2 rows that lie outside S23 but inside a 2011 polygon; both datasets are Karnataka boundaries, so the map plots a row inside either and flags the disagreement.",
+  "exclusion_reason_definitions": {
+    "missing_coordinate": "Latitude or longitude is blank",
+    "non_numeric_coordinate": "Latitude or longitude is not a finite number",
+    "out_of_range": "Latitude outside [-90, 90] or longitude outside [-180, 180]",
+    "latitude_equals_longitude": "Latitude equals longitude (copy error in the source)",
+    "outside_karnataka": "Outside both the S23 OSM Karnataka boundary and every Census 2011 Karnataka district polygon"
+  },
+  "excluded_rows": [
+    {
+      "source_row_id": "S15-p0329-r45",
+      "latitude": "16.165190",
+      "longitude": "16.165190",
+      "district_stated": "Belagavi",
+      "s18_coordinate_status": "latitude_equals_longitude",
+      "map_status": "excluded",
+      "exclusion_reason": "latitude_equals_longitude",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    },
+    {
+      "source_row_id": "S15-p0331-r10",
+      "latitude": "17.019469",
+      "longitude": "77.503792",
+      "district_stated": "Kalaburagi",
+      "s18_coordinate_status": "outside_karnataka_polygons",
+      "map_status": "excluded",
+      "exclusion_reason": "outside_karnataka",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    },
+    {
+      "source_row_id": "S15-p0333-r06",
+      "latitude": "12.757802",
+      "longitude": "74.873398",
+      "district_stated": "Dakshina Kannada",
+      "s18_coordinate_status": "outside_karnataka_polygons",
+      "map_status": "excluded",
+      "exclusion_reason": "outside_karnataka",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    },
+    {
+      "source_row_id": "S15-p0336-r39",
+      "latitude": "13.753412",
+      "longitude": "13.753412",
+      "district_stated": "Chitradurga",
+      "s18_coordinate_status": "latitude_equals_longitude",
+      "map_status": "excluded",
+      "exclusion_reason": "latitude_equals_longitude",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    },
+    {
+      "source_row_id": "S15-p0337-r17",
+      "latitude": "14.251586",
+      "longitude": "14.251586",
+      "district_stated": "Davanagere",
+      "s18_coordinate_status": "latitude_equals_longitude",
+      "map_status": "excluded",
+      "exclusion_reason": "latitude_equals_longitude",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    },
+    {
+      "source_row_id": "S15-p0337-r31",
+      "latitude": "15.502696",
+      "longitude": "15.502696",
+      "district_stated": "Koppal",
+      "s18_coordinate_status": "latitude_equals_longitude",
+      "map_status": "excluded",
+      "exclusion_reason": "latitude_equals_longitude",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    },
+    {
+      "source_row_id": "S15-p0342-r31",
+      "latitude": "17.793229",
+      "longitude": "17.793229",
+      "district_stated": "Bidar",
+      "s18_coordinate_status": "latitude_equals_longitude",
+      "map_status": "excluded",
+      "exclusion_reason": "latitude_equals_longitude",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    },
+    {
+      "source_row_id": "S15-p0343-r17",
+      "latitude": "17.807237",
+      "longitude": "17.807237",
+      "district_stated": "Bidar",
+      "s18_coordinate_status": "latitude_equals_longitude",
+      "map_status": "excluded",
+      "exclusion_reason": "latitude_equals_longitude",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    },
+    {
+      "source_row_id": "S15-p0353-r09",
+      "latitude": "12.930451",
+      "longitude": "7.543348",
+      "district_stated": "Bengaluru Urban",
+      "s18_coordinate_status": "outside_karnataka_polygons",
+      "map_status": "excluded",
+      "exclusion_reason": "outside_karnataka",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    },
+    {
+      "source_row_id": "S15-p0356-r15",
+      "latitude": "12.945555",
+      "longitude": "7.488000",
+      "district_stated": "Bengaluru Urban",
+      "s18_coordinate_status": "outside_karnataka_polygons",
+      "map_status": "excluded",
+      "exclusion_reason": "outside_karnataka",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    },
+    {
+      "source_row_id": "S15-p0356-r16",
+      "latitude": "12.945555",
+      "longitude": "7.488000",
+      "district_stated": "Bengaluru Urban",
+      "s18_coordinate_status": "outside_karnataka_polygons",
+      "map_status": "excluded",
+      "exclusion_reason": "outside_karnataka",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    },
+    {
+      "source_row_id": "S15-p0589-r23",
+      "latitude": "30.120000",
+      "longitude": "96.120000",
+      "district_stated": "Chikkaballapura",
+      "s18_coordinate_status": "outside_karnataka_polygons",
+      "map_status": "excluded",
+      "exclusion_reason": "outside_karnataka",
+      "inside_s23_state_boundary": "no",
+      "census_2011_district_code_by_point": "",
+      "map_location_id": "",
+      "flags": ""
+    }
+  ],
+  "locations_without_s19_site_id": [
+    {
+      "id": "KA-BEE-MAP-U01",
+      "latitude": "13.902181",
+      "longitude": "77.245081",
+      "source_row_ids": [
+        "S15-p0329-r03"
+      ],
+      "flags": [
+        "boundary_disagreement_outside_2011_districts"
+      ]
+    },
+    {
+      "id": "KA-BEE-MAP-U02",
+      "latitude": "13.101769",
+      "longitude": "74.788088",
+      "source_row_ids": [
+        "S15-p0330-r22"
+      ],
+      "flags": [
+        "boundary_disagreement_outside_2011_districts"
+      ]
+    }
+  ],
+  "locations_inside_only_one_karnataka_boundary": [
+    {
+      "id": "KA-BEE-MAP-U01",
+      "latitude": "13.902181",
+      "longitude": "77.245081",
+      "flags": [
+        "boundary_disagreement_outside_2011_districts"
+      ]
+    },
+    {
+      "id": "KA-BEE-MAP-U02",
+      "latitude": "13.101769",
+      "longitude": "74.788088",
+      "flags": [
+        "boundary_disagreement_outside_2011_districts"
+      ]
+    },
+    {
+      "id": "KA-BEE-S00473",
+      "latitude": "12.785800",
+      "longitude": "75.004900",
+      "flags": [
+        "boundary_disagreement_outside_s23",
+        "stated_district_differs_from_point"
+      ]
+    },
+    {
+      "id": "KA-BEE-S05749",
+      "latitude": "13.770000",
+      "longitude": "74.630000",
+      "flags": [
+        "boundary_disagreement_outside_s23"
+      ]
+    }
+  ],
+  "not_included": [
+    "Operational status: the BEE list has no status field; nothing is inferred.",
+    "OSM and OCM records: not read, not plotted, not merged (see build_karnataka_charging_map.py).",
+    "Station names: the BEE list has no station-name field; 'location' is an address as printed.",
+    "Units: BEE charger and connector ratings have no stated unit; they are shown as printed."
+  ],
+  "outputs": {
+    "html": "karnataka_bee_inventory_map.html",
+    "report": "karnataka_bee_inventory_map_build_report.json",
+    "audit_csv": "karnataka_bee_inventory_map_audit.csv"
+  }
+}

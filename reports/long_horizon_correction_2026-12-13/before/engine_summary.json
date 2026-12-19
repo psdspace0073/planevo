@@ -1,0 +1,1239 @@
+{
+ "title": "Karnataka EV charging prediction engine: key results",
+ "as_of_data": {
+  "registrations_through": "2026-09",
+  "bee_list_through": "2025-10-26 (BEE list S15)",
+  "ocm_snapshot": "2026-11-29",
+  "osm_extract": "2026-10-23"
+ },
+ "supply": {
+  "sites": 6384,
+  "grades": {
+   "A": 121,
+   "B": 5940,
+   "C": 323
+  },
+  "car_capable_public_sites": 1501,
+  "dc_car_public_sites": 725,
+  "listed_chargers_by_class": {
+   "dc_car": 1320,
+   "ac_car": 1686,
+   "car_untyped": 0,
+   "lev": 5832,
+   "legacy_dc": 125,
+   "unknown": 15
+  },
+  "status": "derived; listed, not operational"
+ },
+ "forecast": {
+  "selected_model": "ENS(M2+M5)",
+  "mean_mase": 0.635,
+  "seasonal_naive_mase": 1.0645,
+  "test_a_passed": true,
+  "test_f_range_honesty_passed": false,
+  "test_f_coverage": 0.6746,
+  "next_12_months": {
+   "p10": 281240.0,
+   "p50": 334193.0,
+   "p90": 472855.0
+  },
+  "cumulative_2027_12": {
+   "p10": 1223361.0,
+   "p50": 1291068.0,
+   "p90": 1468363.0,
+   "status": "scenario_unvalidated"
+  },
+  "cumulative_2030_12": {
+   "p10": 2431552.0,
+   "p50": 2726746.0,
+   "p90": 3499722.0,
+   "status": "scenario_unvalidated"
+  },
+  "observed_annual": {
+   "2022": 95770.0,
+   "2023": 152715.0,
+   "2024": 179238.0,
+   "2025": 203698.0,
+   "2026": 232343.0
+  },
+  "monthly": [
+   {
+    "month": "2022-01",
+    "observed": 4939.0
+   },
+   {
+    "month": "2022-02",
+    "observed": 6163.0
+   },
+   {
+    "month": "2022-03",
+    "observed": 7867.0
+   },
+   {
+    "month": "2022-04",
+    "observed": 9453.0
+   },
+   {
+    "month": "2022-05",
+    "observed": 6467.0
+   },
+   {
+    "month": "2022-06",
+    "observed": 7530.0
+   },
+   {
+    "month": "2022-07",
+    "observed": 6304.0
+   },
+   {
+    "month": "2022-08",
+    "observed": 8223.0
+   },
+   {
+    "month": "2022-09",
+    "observed": 8563.0
+   },
+   {
+    "month": "2022-10",
+    "observed": 10758.0
+   },
+   {
+    "month": "2022-11",
+    "observed": 10948.0
+   },
+   {
+    "month": "2022-12",
+    "observed": 8555.0
+   },
+   {
+    "month": "2023-01",
+    "observed": 10978.0
+   },
+   {
+    "month": "2023-02",
+    "observed": 11252.0
+   },
+   {
+    "month": "2023-03",
+    "observed": 14896.0
+   },
+   {
+    "month": "2023-04",
+    "observed": 10966.0
+   },
+   {
+    "month": "2023-05",
+    "observed": 18874.0
+   },
+   {
+    "month": "2023-06",
+    "observed": 9459.0
+   },
+   {
+    "month": "2023-07",
+    "observed": 11603.0
+   },
+   {
+    "month": "2023-08",
+    "observed": 11434.0
+   },
+   {
+    "month": "2023-09",
+    "observed": 12182.0
+   },
+   {
+    "month": "2023-10",
+    "observed": 12996.0
+   },
+   {
+    "month": "2023-11",
+    "observed": 15932.0
+   },
+   {
+    "month": "2023-12",
+    "observed": 12143.0
+   },
+   {
+    "month": "2024-01",
+    "observed": 14462.0
+   },
+   {
+    "month": "2024-02",
+    "observed": 14397.0
+   },
+   {
+    "month": "2024-03",
+    "observed": 26088.0
+   },
+   {
+    "month": "2024-04",
+    "observed": 8760.0
+   },
+   {
+    "month": "2024-05",
+    "observed": 11432.0
+   },
+   {
+    "month": "2024-06",
+    "observed": 12376.0
+   },
+   {
+    "month": "2024-07",
+    "observed": 14759.0
+   },
+   {
+    "month": "2024-08",
+    "observed": 14493.0
+   },
+   {
+    "month": "2024-09",
+    "observed": 14558.0
+   },
+   {
+    "month": "2024-10",
+    "observed": 20738.0
+   },
+   {
+    "month": "2024-11",
+    "observed": 16084.0
+   },
+   {
+    "month": "2024-12",
+    "observed": 11091.0
+   },
+   {
+    "month": "2025-01",
+    "observed": 16896.0
+   },
+   {
+    "month": "2025-02",
+    "observed": 12439.0
+   },
+   {
+    "month": "2025-03",
+    "observed": 20384.0
+   },
+   {
+    "month": "2025-04",
+    "observed": 14391.0
+   },
+   {
+    "month": "2025-05",
+    "observed": 15820.0
+   },
+   {
+    "month": "2025-06",
+    "observed": 16327.0
+   },
+   {
+    "month": "2025-07",
+    "observed": 15802.0
+   },
+   {
+    "month": "2025-08",
+    "observed": 18984.0
+   },
+   {
+    "month": "2025-09",
+    "observed": 17941.0
+   },
+   {
+    "month": "2025-10",
+    "observed": 22358.0
+   },
+   {
+    "month": "2025-11",
+    "observed": 17568.0
+   },
+   {
+    "month": "2025-12",
+    "observed": 14788.0
+   },
+   {
+    "month": "2026-01",
+    "observed": 20142.0
+   },
+   {
+    "month": "2026-02",
+    "observed": 17793.0
+   },
+   {
+    "month": "2026-03",
+    "observed": 29678.0
+   },
+   {
+    "month": "2026-04",
+    "observed": 25371.0
+   },
+   {
+    "month": "2026-05",
+    "observed": 24784.0
+   },
+   {
+    "month": "2026-06",
+    "observed": 28401.0
+   },
+   {
+    "month": "2026-07",
+    "observed": 29789.0
+   },
+   {
+    "month": "2026-08",
+    "observed": 27339.0
+   },
+   {
+    "month": "2026-09",
+    "observed": 29046.0
+   },
+   {
+    "month": "2026-10",
+    "p10": 25492.1,
+    "p50": 28067.9,
+    "p90": 32641.9,
+    "status": "modelled"
+   },
+   {
+    "month": "2026-11",
+    "p10": 23676.5,
+    "p50": 27129.4,
+    "p90": 33586.4,
+    "status": "modelled"
+   },
+   {
+    "month": "2026-12",
+    "p10": 20491.4,
+    "p50": 24209.2,
+    "p90": 31444.3,
+    "status": "modelled"
+   },
+   {
+    "month": "2027-01",
+    "p10": 21235.9,
+    "p50": 25744.3,
+    "p90": 34818.6,
+    "status": "modelled"
+   },
+   {
+    "month": "2027-02",
+    "p10": 20212.0,
+    "p50": 25066.2,
+    "p90": 35131.5,
+    "status": "modelled"
+   },
+   {
+    "month": "2027-03",
+    "p10": 25029.0,
+    "p50": 31684.3,
+    "p90": 45861.3,
+    "status": "modelled"
+   },
+   {
+    "month": "2027-04",
+    "p10": 21279.5,
+    "p50": 27451.6,
+    "p90": 40929.6,
+    "status": "modelled"
+   },
+   {
+    "month": "2027-05",
+    "p10": 21220.8,
+    "p50": 27861.5,
+    "p90": 42702.3,
+    "status": "modelled"
+   },
+   {
+    "month": "2027-06",
+    "p10": 21266.4,
+    "p50": 28386.3,
+    "p90": 44648.4,
+    "status": "modelled"
+   },
+   {
+    "month": "2027-07",
+    "p10": 21280.5,
+    "p50": 28852.4,
+    "p90": 46507.0,
+    "status": "modelled"
+   },
+   {
+    "month": "2027-08",
+    "p10": 21505.5,
+    "p50": 29593.9,
+    "p90": 48826.8,
+    "status": "modelled"
+   },
+   {
+    "month": "2027-09",
+    "p10": 21598.1,
+    "p50": 30146.3,
+    "p90": 50858.0,
+    "status": "modelled"
+   },
+   {
+    "month": "2027-10",
+    "p10": 23573.1,
+    "p50": 32902.9,
+    "p90": 55508.4,
+    "status": "scenario_unvalidated"
+   },
+   {
+    "month": "2027-11",
+    "p10": 22825.7,
+    "p50": 31859.6,
+    "p90": 53748.5,
+    "status": "scenario_unvalidated"
+   },
+   {
+    "month": "2027-12",
+    "p10": 20310.2,
+    "p50": 28348.6,
+    "p90": 47825.3,
+    "status": "scenario_unvalidated"
+   },
+   {
+    "month": "2028-01",
+    "p10": 21528.5,
+    "p50": 30049.1,
+    "p90": 50694.1,
+    "status": "scenario_unvalidated"
+   },
+   {
+    "month": "2028-02",
+    "p10": 20940.8,
+    "p50": 29228.8,
+    "p90": 49310.2,
+    "status": "scenario_unvalidated"
+   },
+   {
+    "month": "2028-03",
+    "p10": 26443.5,
+    "p50": 36909.4,
+    "p90": 62267.6,
+    "status": "scenario_unvalidated"
+   },
+   {
+    "month": "2028-04",
+    "p10": 22971.8,
+    "p50": 32063.6,
+    "p90": 54092.6,
+    "status": "scenario_unvalidated"
+   },
+   {
+    "month": "2028-05",
+    "p10": 23224.6,
+    "p50": 32416.4,
+    "p90": 54687.8,
+    "status": "scenario_unvalidated"
+   },
+   {
+    "month": "2028-06",
+    "p10": 23708.4,
+    "p50": 33091.8,
+    "p90": 55827.1,
+    "status": "scenario_unvalidated"
+   },
+   {
+    "month": "2028-07",
+    "p10": 24135.9,
+    "p50": 33688.5,
+    "p90": 56833.8,
+    "status": "scenario_unvalidated"
+   },
+   {
+    "month": "2028-08",
+    "p10": 24671.1,
+    "p50": 34435.5,
+    "p90": 58094.1,
+    "status": "scenario_unvalidated"
+   },
+   {
+    "month": "2028-09",
+    "p10": 25050.0,
+    "p50": 34964.3,
+    "p90": 58986.1,
+    "status": "scenario_unvalidated"
+   }
+  ]
+ },
+ "gaps": {
+  "corridor_km": 25957.4,
+  "dc_gap_km_S20": 17909.8,
+  "dc_compliant_share": 0.31,
+  "dc_sites_needed_one_side": 1224,
+  "verify_first_gap_km": 6728.9,
+  "heavy_duty_nh_compliant_share": 0.0107,
+  "urban_proxy_cells": 1493,
+  "urban_gap_cells": 718,
+  "settlements": 26512,
+  "car_access_beyond_10km_share": 0.5237,
+  "towns_cities_single_site": 79,
+  "rank_stability": {
+   "G1_corridor_gap_km": {
+    "median_spearman": 0.9973,
+    "publish": "ranks",
+    "top5": [
+     "Belgaum",
+     "Gulbarga",
+     "Uttara Kannada",
+     "Shimoga",
+     "Bellary"
+    ]
+   },
+   "G2_urban_gap_cells": {
+    "median_spearman": 0.9759,
+    "publish": "ranks",
+    "top5": [
+     "Bangalore",
+     "Mysore",
+     "Dharwad",
+     "Gulbarga",
+     "Belgaum"
+    ]
+   },
+   "G3_access_share_beyond": {
+    "median_spearman": 0.9307,
+    "publish": "ranks",
+    "top5": [
+     "Yadgir",
+     "Chamrajnagar",
+     "Gadag",
+     "Bijapur",
+     "Chikmagalur"
+    ]
+   }
+  }
+ },
+ "requirements": {
+  "car_family": {
+   "central_low": {
+    "energy_aggregation": "unit_sum",
+    "energy_statewide_net_2027_12": 0,
+    "energy_statewide_net_2030_12": 0,
+    "energy_unit_sum_2027_12": 0,
+    "energy_unit_sum_2030_12": 60,
+    "units_short_car_2027_12": 0,
+    "norm_sites_corridor_plus_urban": 1413,
+    "energy_additional_car_chargers_2027_12": 0,
+    "energy_additional_car_chargers_2030_12": 60,
+    "requirement_2027_12": 1413,
+    "requirement_2030_12": 1413,
+    "binding_2027_12": "norm",
+    "binding_2030_12": "norm",
+    "additional_chargers_by_class_2027_12": {
+     "dc_car_60kW": 0,
+     "ac_car_7.4kW_equivalent": 0,
+     "lev_12kW": 12353
+    },
+    "additional_chargers_by_class_2030_12": {
+     "dc_car_60kW": 0,
+     "ac_car_7.4kW_equivalent": 0,
+     "lev_12kW": 26481
+    }
+   },
+   "base": {
+    "energy_aggregation": "unit_sum",
+    "energy_statewide_net_2027_12": 138,
+    "energy_statewide_net_2030_12": 5639,
+    "energy_unit_sum_2027_12": 412,
+    "energy_unit_sum_2030_12": 5648,
+    "units_short_car_2027_12": 6,
+    "norm_sites_corridor_plus_urban": 1942,
+    "energy_additional_car_chargers_2027_12": 412,
+    "energy_additional_car_chargers_2030_12": 5648,
+    "requirement_2027_12": 1942,
+    "requirement_2030_12": 5648,
+    "binding_2027_12": "norm",
+    "binding_2030_12": "energy",
+    "additional_chargers_by_class_2027_12": {
+     "dc_car_60kW": 138,
+     "ac_car_7.4kW_equivalent": 1038,
+     "lev_12kW": 109259
+    },
+    "additional_chargers_by_class_2030_12": {
+     "dc_car_60kW": 5639,
+     "ac_car_7.4kW_equivalent": 42691,
+     "lev_12kW": 211265
+    }
+   },
+   "central_high": {
+    "energy_aggregation": "unit_sum",
+    "energy_statewide_net_2027_12": 3433,
+    "energy_statewide_net_2030_12": 19185,
+    "energy_unit_sum_2027_12": 3396,
+    "energy_unit_sum_2030_12": 19135,
+    "units_short_car_2027_12": 23,
+    "norm_sites_corridor_plus_urban": 3495,
+    "energy_additional_car_chargers_2027_12": 3396,
+    "energy_additional_car_chargers_2030_12": 19135,
+    "requirement_2027_12": 3495,
+    "requirement_2030_12": 19135,
+    "binding_2027_12": "norm",
+    "binding_2030_12": "energy",
+    "additional_chargers_by_class_2027_12": {
+     "dc_car_60kW": 3433,
+     "ac_car_7.4kW_equivalent": 25959,
+     "lev_12kW": 497267
+    },
+    "additional_chargers_by_class_2030_12": {
+     "dc_car_60kW": 19185,
+     "ac_car_7.4kW_equivalent": 145272,
+     "lev_12kW": 1273073
+    }
+   },
+   "stress_low": {
+    "energy_aggregation": "unit_sum",
+    "energy_statewide_net_2027_12": 0,
+    "energy_statewide_net_2030_12": 0,
+    "energy_unit_sum_2027_12": 0,
+    "energy_unit_sum_2030_12": 3,
+    "units_short_car_2027_12": 0,
+    "norm_sites_corridor_plus_urban": 1413,
+    "energy_additional_car_chargers_2027_12": 0,
+    "energy_additional_car_chargers_2030_12": 3,
+    "requirement_2027_12": 1413,
+    "requirement_2030_12": 1413,
+    "binding_2027_12": "norm",
+    "binding_2030_12": "norm",
+    "additional_chargers_by_class_2027_12": {
+     "dc_car_60kW": 0,
+     "ac_car_7.4kW_equivalent": 0,
+     "lev_12kW": 1343
+    },
+    "additional_chargers_by_class_2030_12": {
+     "dc_car_60kW": 0,
+     "ac_car_7.4kW_equivalent": 0,
+     "lev_12kW": 7054
+    }
+   },
+   "stress_high": {
+    "energy_aggregation": "unit_sum",
+    "energy_statewide_net_2027_12": 13158,
+    "energy_statewide_net_2030_12": 56477,
+    "energy_unit_sum_2027_12": 12992,
+    "energy_unit_sum_2030_12": 56313,
+    "units_short_car_2027_12": 29,
+    "norm_sites_corridor_plus_urban": 3495,
+    "energy_additional_car_chargers_2027_12": 12992,
+    "energy_additional_car_chargers_2030_12": 56313,
+    "requirement_2027_12": 12992,
+    "requirement_2030_12": 56313,
+    "binding_2027_12": "energy",
+    "binding_2030_12": "energy",
+    "additional_chargers_by_class_2027_12": {
+     "dc_car_60kW": 13158,
+     "ac_car_7.4kW_equivalent": 99359,
+     "lev_12kW": 1164336
+    },
+    "additional_chargers_by_class_2030_12": {
+     "dc_car_60kW": 56477,
+     "ac_car_7.4kW_equivalent": 427482,
+     "lev_12kW": 3048015
+    }
+   }
+  },
+  "norm": {
+   "corridor_dc_sites": {
+    "low": 969,
+    "base": 1224,
+    "high": 2448,
+    "rule": "low = S25 one side; base = S20 one side (one site serves both directions); high = S20 on both sides (literal clause 11(1)(b))"
+   },
+   "urban_cells": {
+    "low": 444,
+    "base": 718,
+    "high": 1047,
+    "rule": "uncovered urban-proxy cells at amenity thresholds 10 / 5 / 3 (FY2030 target, clause 11(1)(a))"
+   },
+   "heavy_duty_nh_sites": 107
+  },
+  "region_state_counts": {
+   "car": {
+    "Growth zone": 13,
+    "Imminent risk": 10,
+    "Existing shortage": 1,
+    "Busy, served": 1,
+    "Low priority": 2,
+    "Critical shortage": 2
+   },
+   "lev": {
+    "Unknown (listed inventory cannot carry demand)": 27,
+    "Emerging shortage": 1,
+    "Critical shortage": 1
+   }
+  },
+  "top_tornado_car": [
+   {
+    "parameter": "capacity_scenario (evidence weight x availability)",
+    "at_low": 1678,
+    "at_high": 0,
+    "base": 138,
+    "swing": 1678
+   },
+   {
+    "parameter": "kwh_per_km.car_private",
+    "at_low": 138,
+    "at_high": 1618,
+    "base": 138,
+    "swing": 1480
+   },
+   {
+    "parameter": "km_per_day.car_private",
+    "at_low": 0,
+    "at_high": 759,
+    "base": 138,
+    "swing": 759
+   }
+  ]
+ },
+ "costing": {
+  "A": {
+   "total_project_cost": 14.865,
+   "public_cost": 14.5507,
+   "operator_contribution": 0.3143
+  },
+  "B": {
+   "total_project_cost": 14.865,
+   "public_cost": 11.012,
+   "operator_contribution": 3.853
+  },
+  "C": {
+   "total_project_cost": 14.865,
+   "public_cost": 6.612,
+   "operator_contribution": 8.253
+  }
+ },
+ "portfolio_efficiency": {
+  "budget_inr_lakh": 5000,
+  "sites": 620,
+  "public_cost_inr_lakh": 4996.533,
+  "objective": 1.17531,
+  "corridor_gap_km_closed": 7576.3,
+  "corridor_gap_share_closed": 0.423,
+  "urban_gap_cells_covered": 350,
+  "urban_gap_share_covered": 0.6061,
+  "underserved_settlements_reached": 3482,
+  "underserved_towns_cities_reached": 54,
+  "settlement_weight_share_reached": 0.3233,
+  "public_cost_per_settlement_reached": 1.435,
+  "sites_within_1km_of_grade_A_listing": 16,
+  "categories": {
+   "A": 67,
+   "B": 83,
+   "C": 470
+  },
+  "category_cap": {
+   "category_A_subsidy": 974.8969,
+   "total_subsidy": 4996.5329,
+   "category_A_share": 0.1951,
+   "cap": 0.2,
+   "within_cap": true
+  },
+  "access_demand_weighted_km_before": 3.933,
+  "access_demand_weighted_km_after": 3.3579,
+  "random_mean_objective": 0.401113,
+  "best_baseline_objective": 0.43575,
+  "beats_all_baselines": true
+ },
+ "portfolio_equity": {
+  "sites": 623,
+  "public_cost_inr_lakh": 4997.908,
+  "objective": 1.346317,
+  "corridor_gap_km_closed": 7580.9,
+  "corridor_gap_share_closed": 0.4233,
+  "urban_gap_cells_covered": 342,
+  "urban_gap_share_covered": 0.599,
+  "underserved_settlements_reached": 4001,
+  "underserved_towns_cities_reached": 54,
+  "settlement_weight_share_reached": 0.3241,
+  "public_cost_per_settlement_reached": 1.249,
+  "sites_within_1km_of_grade_A_listing": 18,
+  "categories": {
+   "A": 68,
+   "B": 77,
+   "C": 478
+  },
+  "category_cap": {
+   "category_A_subsidy": 989.4476,
+   "total_subsidy": 4997.9076,
+   "category_A_share": 0.198,
+   "cap": 0.2,
+   "within_cap": true
+  }
+ },
+ "sensitivity_median_jaccard": 0.8759,
+ "stress_test_d": [
+  {
+   "variant": "drop 20% of listed sites",
+   "sites": 634,
+   "jaccard_with_base": 0.8496,
+   "base_sites_kept": 576
+  },
+  {
+   "variant": "duplicate 10% of listed sites",
+   "sites": 619,
+   "jaccard_with_base": 0.9952,
+   "base_sites_kept": 618
+  },
+  {
+   "variant": "registrations x U(0.8, 1.2) per unit",
+   "sites": 619,
+   "jaccard_with_base": 0.9667,
+   "base_sites_kept": 609
+  }
+ ],
+ "backtest": {
+  "verdict": "FAIL",
+  "planner_hits": 721,
+  "random_mean_hits": 490.65,
+  "evaluated_sites": 1352,
+  "ratio_planner_to_random": 1.4695,
+  "bootstrap_95ci": [
+   1.4099,
+   1.5281
+  ],
+  "secondary": {
+   "seeds_planner_beats_amenity_density": 5,
+   "required": 4,
+   "met": true
+  }
+ },
+ "national": {
+  "karnataka_bee_rank": 1,
+  "states": 36,
+  "flagged_offices": [
+   "HR207"
+  ]
+ },
+ "data_audit_flags": {
+  "s26_minus_s35_total": 783,
+  "bee_rows_with_operating_status": 0
+ },
+ "capacity_scenarios": {
+  "low": {
+   "car": 120377.7,
+   "lev": 19378.5
+  },
+  "central": {
+   "car": 237749.5,
+   "lev": 24460.7
+  },
+  "high": {
+   "car": 344137.4,
+   "lev": 34365.0
+  }
+ },
+ "supply_evidence": {
+  "counting_units": {
+   "bee_stations_distinct_station_key": 6137,
+   "sites": 6384,
+   "chargers_listed": 8978,
+   "connectors_listed": 9243,
+   "note": "Station = BEE station_key; site = distinct coordinate (plus linked OCM/OSM records); charger = one BEE row or OCM connection; connector = BEE no_of_connector or OCM quantity."
+  },
+  "status_ladder": {
+   "listed": 6384,
+   "commissioned": null,
+   "energised": null,
+   "verified_working": 0,
+   "crowd_reported_operational_ocm": 379,
+   "note": "No source records commissioning or energisation (null = unknown, not zero). No site is verified working; OCM statuses are crowd reports."
+  },
+  "confidence_by_grade": {
+   "A": 0.5145,
+   "B": 0.4341,
+   "C": 0.3079
+  }
+ },
+ "demand_evidence": {
+  "ev_share_by_segment_2026": {
+   "two_wheeler": 0.15759,
+   "two_wheeler_hire": 0.88156,
+   "e_auto": 0.14544,
+   "e_rickshaw": 1.0,
+   "three_wheeler_goods": 0.11045,
+   "car_private": 0.08567,
+   "car_cab": 0.0277,
+   "bus": 0.00785,
+   "goods": 0.01762,
+   "other": 0.00833
+  },
+  "largest_increase_in_rolling_growth": "2026-03",
+  "bulk_registration_spikes": 19,
+  "head_office_flags": []
+ },
+ "compliance_report": {
+  "urban_1km_grid_2024": {
+   "urban_proxy_cells": 1493,
+   "cells_without_site": 718,
+   "compliant_share": 0.5191
+  },
+  "highway_20km_2024": {
+   "dc_gap_km": 17909.8,
+   "compliant_share": 0.31,
+   "sites_needed_one_side": 1224,
+   "sites_needed_both_sides": 2448
+  },
+  "heavy_duty_100km_2024": {
+   "sites_passing_screen": 2,
+   "nh_gap_km": 7677.1,
+   "compliant_share": 0.0107,
+   "stations_needed_one_side": 107,
+   "stations_needed_both_sides": 214,
+   "chargers_needed_both_sides_min": 428
+  },
+  "karnataka_intercity_50km": {
+   "dc_gap_km": 1619.6,
+   "compliant_share": 0.7913,
+   "basis": "secondary_report_unverified"
+  },
+  "norm_2022_comparison": {
+   "highway_25km_dc_gap_km": 16656.4,
+   "highway_25km_compliant_share": 0.3583,
+   "urban_3km_cells": 594,
+   "urban_3km_cells_without_site": 213,
+   "basis": "cited_unverified"
+  }
+ },
+ "travel_time": {
+  "thresholds_min": {
+   "15": {
+    "settlements_beyond": 18301,
+    "share_beyond": 0.6903,
+    "place_weighted_share_beyond": 0.6557,
+    "population_beyond": 34218497.0,
+    "population_share_beyond": 0.4829
+   },
+   "30": {
+    "settlements_beyond": 8146,
+    "share_beyond": 0.3073,
+    "place_weighted_share_beyond": 0.2876,
+    "population_beyond": 14110689.0,
+    "population_share_beyond": 0.1991
+   },
+   "60": {
+    "settlements_beyond": 738,
+    "share_beyond": 0.0278,
+    "place_weighted_share_beyond": 0.0241,
+    "population_beyond": 1104891.0,
+    "population_share_beyond": 0.0156
+   }
+  },
+  "graph": {
+   "nodes": 106994,
+   "edges": 138003
+  }
+ },
+ "resilience": {
+  "critical_sites": 443,
+  "settlements_depending_on_one_site": 4952
+ },
+ "region_states": {
+  "car": {
+   "Growth zone": 13,
+   "Imminent risk": 10,
+   "Existing shortage": 1,
+   "Busy, served": 1,
+   "Low priority": 2,
+   "Critical shortage": 2
+  },
+  "lev": {
+   "Unknown (listed inventory cannot carry demand)": 27,
+   "Emerging shortage": 1,
+   "Critical shortage": 1
+  }
+ },
+ "capacity_gaps": {
+  "car": {
+   "sufficient in all scenarios": 20,
+   "at risk (short only in LOW capacity)": 6,
+   "verify first (short in CENTRAL and LOW only)": 1,
+   "short in all scenarios (short even with HIGH capacity)": 2
+  },
+  "lev": {
+   "short in all scenarios (short even with HIGH capacity)": 29
+  }
+ },
+ "additional_chargers_by_class_base": {
+  "energy_aggregation": "unit_sum",
+  "energy_statewide_net_2027_12": 138,
+  "energy_statewide_net_2030_12": 5639,
+  "energy_unit_sum_2027_12": 412,
+  "energy_unit_sum_2030_12": 5648,
+  "units_short_car_2027_12": 6,
+  "norm_sites_corridor_plus_urban": 1942,
+  "energy_additional_car_chargers_2027_12": 412,
+  "energy_additional_car_chargers_2030_12": 5648,
+  "requirement_2027_12": 1942,
+  "requirement_2030_12": 5648,
+  "binding_2027_12": "norm",
+  "binding_2030_12": "energy",
+  "additional_chargers_by_class_2027_12": {
+   "dc_car_60kW": 138,
+   "ac_car_7.4kW_equivalent": 1038,
+   "lev_12kW": 109259
+  },
+  "additional_chargers_by_class_2030_12": {
+   "dc_car_60kW": 5639,
+   "ac_car_7.4kW_equivalent": 42691,
+   "lev_12kW": 211265
+  }
+ },
+ "scenario_variable_runs_2027": [
+  {
+   "variable": "base",
+   "value": null,
+   "car": 138,
+   "lev": 109259,
+   "horizon": "2027-12"
+  },
+  {
+   "variable": "ev_adoption_growth",
+   "level": "low",
+   "value": 0.8,
+   "car": 0,
+   "lev": 102140,
+   "horizon": "2027-12"
+  },
+  {
+   "variable": "ev_adoption_growth",
+   "level": "high",
+   "value": 1.2,
+   "car": 315,
+   "lev": 116377,
+   "horizon": "2027-12"
+  },
+  {
+   "variable": "home_charging_blocked",
+   "level": "low",
+   "value": -0.1,
+   "car": 0,
+   "lev": 100167,
+   "horizon": "2027-12"
+  },
+  {
+   "variable": "home_charging_blocked",
+   "level": "high",
+   "value": 0.2,
+   "car": 516,
+   "lev": 127442,
+   "horizon": "2027-12"
+  },
+  {
+   "variable": "capacity_scenario",
+   "level": "low",
+   "value": "low",
+   "car": 1678,
+   "lev": 168061,
+   "horizon": "2027-12"
+  },
+  {
+   "variable": "capacity_scenario",
+   "level": "high",
+   "value": "high",
+   "car": 0,
+   "lev": 102123,
+   "horizon": "2027-12"
+  },
+  {
+   "variable": "connector_compatibility",
+   "level": "high",
+   "value": "high",
+   "car": 46,
+   "lev": 108519,
+   "horizon": "2027-12"
+  }
+ ],
+ "driver_register_check": {
+  "modelled_parameters": {
+   "adoption_multiplier": 1,
+   "kwh_per_km": 1,
+   "road_network_snapshot": 1,
+   "candidate_set": 1,
+   "supply_stress": 1,
+   "home_blocked_delta": 1,
+   "lead_time_months": 1
+  },
+  "each_parameter_driven_once": true
+ },
+ "gap_register_severity": {
+  "access": {
+   "high": 40,
+   "low": 8,
+   "medium": 10
+  },
+  "capacity": {
+   "low": 26,
+   "high": 29,
+   "medium": 3
+  },
+  "reliability": {
+   "unknown": 58
+  },
+  "resilience": {
+   "medium": 12,
+   "not assessed": 29,
+   "low": 12,
+   "high": 5
+  },
+  "policy": {
+   "high": 15,
+   "not assessed": 29,
+   "low": 2,
+   "medium": 12
+  }
+ },
+ "intervention_counts": {
+  "upgrade obsolete connector to CCS-II": 90,
+  "repair plus maintenance contract": 7,
+  "correct captive-versus-public supply record": 2,
+  "extend public access hours": 7,
+  "raise power: add a CCS-II 60 kW unit at existing AC-only sites": 3,
+  "shared residential or kerbside charging (where home charging is blocked)": 3,
+  "energise / complete grid connection": 1
+ },
+ "intervention_portfolios": {
+  "efficiency": {
+   "field_verification": {
+    "sites_planned": 56,
+    "public_cost_inr_lakh": 5.6
+   },
+   "redundancy_sites": {
+    "count": 34,
+    "public_cost_inr_lakh": 264.501
+   },
+   "new_sites_from_planner": {
+    "count": 588,
+    "public_cost_inr_lakh": 4727.655
+   },
+   "total_public_cost_inr_lakh": 4997.757,
+   "within_budget": true
+  },
+  "equity": {
+   "field_verification": {
+    "sites_planned": 56,
+    "public_cost_inr_lakh": 5.6
+   },
+   "redundancy_sites": {
+    "count": 34,
+    "public_cost_inr_lakh": 264.501
+   },
+   "new_sites_from_planner": {
+    "count": 592,
+    "public_cost_inr_lakh": 4726.842
+   },
+   "total_public_cost_inr_lakh": 4996.944,
+   "within_budget": true
+  }
+ },
+ "validation_matrix": [
+  {
+   "test": "A registration backtest",
+   "outcome": "PASS"
+  },
+  {
+   "test": "B spatial split",
+   "outcome": "PASS"
+  },
+  {
+   "test": "C hand-labelled chargers",
+   "outcome": "BLOCKED (manual labels pending)"
+  },
+  {
+   "test": "D data stress",
+   "outcome": "REPORTED (Design doc set no numeric pass rule)"
+  },
+  {
+   "test": "E energy consistency",
+   "outcome": "BLOCKED (missing data)"
+  },
+  {
+   "test": "F range honesty",
+   "outcome": "FAIL"
+  },
+  {
+   "test": "G decision stability",
+   "outcome": "REPORTED"
+  },
+  {
+   "test": "Spatial holdout (engine spec E5)",
+   "outcome": "FAIL"
+  },
+  {
+   "test": "Comparison: EV-proportional allocation",
+   "outcome": "COMPUTED"
+  },
+  {
+   "test": "Comparison: NITI-WRI grid-cell method",
+   "outcome": "BLOCKED (method source not held)"
+  },
+  {
+   "test": "Comparison: Karnataka PM E-DRIVE approvals",
+   "outcome": "BLOCKED (missing data)"
+  }
+ ],
+ "stability_classes": {
+  "stable": 559,
+  "moderately stable": 53,
+  "sensitive": 8
+ },
+ "status_legend": {
+  "observed": "read from a source",
+  "derived": "computed from sources without assumptions",
+  "modelled": "model output within its validated range",
+  "assumption": "team choice, unsourced",
+  "scenario_unvalidated": "beyond the validated forecast horizon"
+ },
+ "provenance": {
+  "config": "configs/prediction_engine.json",
+  "config_sha256": "cf789cccb39dc2fbb9c32248c4dbe01d384d2de4e08b953b74e734e4e0524f6f",
+  "inputs_sha256": {
+   "data/processed/S09_karnataka_district_indicators.csv": "ec4175a1eb76edd50f625ff56536749cde747da8cc62a5478790021b49b47b81",
+   "data/processed/S11_karnataka_charger_inventory.csv": "7638a54e33e79da6ec05d558d0e58db1e5c96f433a1fe3db5826ca110fb13130",
+   "outputs/gap_analysis/charging_inventory.json": "56c68d26ba7de714ab8c305ba430a3eac55d2348ab8cc0f8e6aa346cc2728e2b",
+   "data/interim/S16_bee_pcs_rows_all_states.csv": "91d13b52ff6aac6e325ed2e441c9f0c33050cfb48e7963bec4346c63fcb8ab9a",
+   "data/processed/S18_karnataka_bee_pcs_rows.csv": "1aa68d4b9b245f5ac719b518e2fcc4beadaa0dfa8120c1faaac9962759ef0cb7",
+   "data/processed/S19_karnataka_bee_pcs_sites.csv": "ae5cd1e594eba7eadb7cfa4c1005c18c86ec2a8c988fad7889da22f64c26720e",
+   "data/reference/district_boundaries/datameet maps master Districts-Census_2011.zip": "a5c3c7d308ae8d60232d3aa0904c3a4d5cec0774a71ba5f2158997af746e3d25",
+   "data/processed/S23_osm_ka_amenities.geojson": "c4c3047c1fe1e7b1ab7cc9f5913f2ec8eaa914d3fc89e3509364c32719231eea",
+   "data/processed/S23_osm_ka_fuel.geojson": "8f3c14bebc08029bb082c255f81ed2db9d5fa86d176bfd7064d84148cc927de9",
+   "data/processed/S23_osm_ka_parking.geojson": "f334618ea7e76639d4b855fee05d5550464ecc4484b18aa9e599e70bd3897248",
+   "data/processed/S23_osm_ka_power_points.geojson": "c5a34d2757e27c2a56a9b6fdc0ae7467feb99bd861048190f39ac810d23418e7",
+   "data/processed/S23_osm_ka_roads_major.geojson": "c5a6efbf1c09ad14a7f248a00d669917a9b933730e76456582725965455e75d9",
+   "data/processed/S23_osm_ka_settlements.geojson": "3120a019741d7ca9547e1e53df6c5b785d79c861b340e3ef32e07dc68401194b",
+   "data/raw/S24_idp_vahan_registrations_by_fuel_type_2026-10-25.csv": "e259f42fb5ff6a5f611a50b73f276856d1ff4970fcfb22fd99a12c1ccd7b199a",
+   "data/processed/S26_karnataka_ev_registrations_rto_month.csv": "0080b51d6f2e70afc00f2dc0d9918f38166de19e4f86bfdf25052cea4af3283c",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA45_2025.xlsx": "5c44533fade669455d4b79599d9ab2be2021bca529760d18ffc611301245bc5f",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA45_2026.xlsx": "505d0ad24144f714d91b5261c48ca0a7c0455f1ef49e01764dccc7e1f90d2f0d",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA46_2026.xlsx": "c00d369f9a85437892b8cfea0be32a92fbc38a7544415c5b6b7e01914defd93f",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA57_2021.xlsx": "e84fba4b3fa19a80e10c512f657d456715d6035a3cc53fbb10a3aa0b094ee0ab",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA57_2022.xlsx": "1309547c3a7c7e8769d9a2663d28aa718e2ed098478e09b63a15c500c02924d2",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA57_2023.xlsx": "13e3010c17bf6c7344cf557b3d9ffd37da2f0209127c0bc1ba07bd7629bdc933",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA57_2025.xlsx": "b44dfc7d1b78dc3a6dafa80104a0a93d6922b2c009978de5d3c5bb3f37dcaf0b",
+   "data/raw/S29_vahan_dashboard_ka_allfuel_class_month_2026-10-26/KA57_2026.xlsx": "4e426bedb1eca44c790b776132fe35e59d0b02d5377e5e3c171f7825ba0f404e",
+   "data/raw/S29_vahan_dashboard_ka_state_class_month_2026-10-26/KA_all_2025.xlsx": "dc90422e45a14fc603e7d7a58ab37f189535035a11df488d80eaa6d2d8b5d4e5",
+   "data/raw/S29_vahan_dashboard_ka_state_class_month_2026-10-26/KA_all_2026.xlsx": "11507fa3e979a817078fd942b269d2006a90f0eb8220520fc155191fcda38604",
+   "data/raw/S33_mop_evci_guidelines_2024-09-17.pdf": "12a17ee94f0b5472b1167d04d2799116f2b18fe95602504523ec2bb6245691b6",
+   "data/raw/S34_mhi_pm_edrive_ev_pcs_faq.pdf": "a36372cacfd10992855f9c8964c1104f4f4a255a25d25985ed1492588af4ea8f",
+   "data/raw/S34_mhi_pm_edrive_ev_pcs_operational_guidelines_2025-09-26.pdf": "1834446668dd31000ce4f53ee6f5b97197bf434efe19aa2c472475d5546c5719",
+   "data/processed/S35_ka_bev_rto_class_month.csv": "3b30331104d21fc69be98795edd7659d5efe7df6f640395a200e9ba12fb3d77e",
+   "data/processed/S37_karnataka_settlement_population_worldpop2025_100m.csv": "bc3220770acd96f7dd06ad71dd2c6dd3fa4d7cf2a001589d85b813518555dedb",
+   "data/processed/S37_summary_worldpop2025_100m.json": "0c0023263ad7983f858d85a0960d6876c95b2fc3fe23c92bdc7218ee75a7b5f7",
+   "data/processed/S46_ka_bev_pre2022_rto_class_year.csv": "91659734f6311806c3c1476c299ef8bf2a3ca872cf64bc93cef9799624175b24",
+   "data/processed/S46_ka_bev_pre2022_state_class_month.csv": "d0db07875d839d50b5118f1f49b70f3f2c04c202765301472a14bbe63336ba12",
+   "data/processed/S65_programme_milestones.csv": "4ed612adec4eec55982f0fae260f51ad2ca5da4a29e7f040d257a90d84a6b996",
+   "data/processed/S68_bescom_distribution_transformers.csv": "2dff1b743d8126af307eaa72e3c9c9b3c5644af1ae1c0927e5040161757d78ce",
+   "data/processed/S68_escom_sections.geojson": "3b4fbfcfe31d361084e597a29a06bfc781518fb8c9a503325cbff269c19a0cc3",
+   "data/processed/S68_kiadb_industrial_areas.geojson": "f7df24a1ccf6c68d0c7a977abde7a2b4d7efcd378f08efc32528f661ba05950f",
+   "data/processed/S68_kptcl_substations.csv": "4221eb3ac52d182f0ada9f85a66b2bda6400591be2e066ea2cb7db8cf642ba1c",
+   "data/processed/S68_summary.json": "d585f46b2fad07bbdc48e3a41e9d25e6a705d889439b9fbc2c40d6781166168d",
+   "data/processed/S68_ulb_towns.geojson": "b6b0a453dd7f0714218a877b204a7eac27f6771084804b91f2f07a60a279e09b",
+   "data/processed/S69_district_economy.csv": "5a14da32f1ad8e2c95ee94ae6b03edc89d189e97f19563b6ae4c9cda9cdb52c6",
+   "data/processed/S69_ghsl_nres_grid2km.csv": "2e0679801fea0d981ff5faa86a46936851b2aecdb3bc50fa1e219ddf1b3c64c5",
+   "data/processed/S69_point_context.csv": "4475fd1b834a4aae2328b78c59e9a3da7d91aab1585261b4121209e02a346789",
+   "data/processed/S69_kgis_public_candidates.csv": "30364fa4872a17f061e3624e17a84210a9d30e9aad3ee839bfee6e599e395741",
+   "data/processed/S69_summary.json": "5c5c146d0986f132cc7eedb96d488dc2cccc6320d5d2f58be005b069b48d7f01",
+   "data/processed/S69_ghsl_urban_cells.csv": "6830a6e4487b76239f43546dd8c05d22415bb8edbe0c4eca347e5d1f0b574581",
+   "configs/ka_rto_district_crosswalk.csv": "d3e7c2b25bb88ea17c229f3c80e44c5bb3b35e380bb23ce7f7820bf449f44837"
+  }
+ }
+}

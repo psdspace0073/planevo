@@ -1,0 +1,103 @@
+{
+ "title": "Which charger count to quote",
+ "rows": [
+  {
+   "figure": 6097,
+   "counts": "stations",
+   "what": "Public charging stations reported installed in Karnataka",
+   "who": "Ministry of Power",
+   "as_on": "2025-08-01 (file date)",
+   "use": "The official count of stations, with its date",
+   "not": "Not chargers, and not stations that work today",
+   "source": "S03"
+  },
+  {
+   "figure": 6096,
+   "counts": "stations",
+   "what": "Stations installed in the last five years",
+   "who": "Ministry of Heavy Industries (PIB)",
+   "as_on": "2025-12-16",
+   "use": "Cross-check on the figure above",
+   "not": "Older stations are outside its definition",
+   "source": "S17"
+  },
+  {
+   "figure": 6805,
+   "counts": "stations",
+   "what": "Stations registered on the national dashboard",
+   "who": "Lok Sabha answer (MHI)",
+   "as_on": "2026-03-31",
+   "use": "The most recent official count held",
+   "not": "Registered does not mean working",
+   "source": "S49 LS SQ 227 part (e)"
+  },
+  {
+   "figure": 8246,
+   "counts": "charger entries",
+   "what": "Rows in the national charger list",
+   "who": "Bureau of Energy Efficiency",
+   "as_on": "2025-10-26",
+   "use": "Counting chargers by type or place",
+   "not": "Not stations: one station can have many rows",
+   "source": "S15/S18 BEE list"
+  },
+  {
+   "figure": 6384,
+   "counts": "locations",
+   "what": "Distinct places after matching three lists",
+   "who": "This platform (BEE, Open Charge Map, OpenStreetMap)",
+   "as_on": "2025-10-26 to 2026-11-29",
+   "use": "Mapping, gaps and planning",
+   "not": "Not an official count",
+   "source": "Engine supply stage"
+  },
+  {
+   "figure": 2400,
+   "counts": "stations",
+   "what": "Oil-company stations installed",
+   "who": "Rajya Sabha answer",
+   "as_on": "2026-03-01",
+   "use": "Oil-company outlets only",
+   "not": "Part of the total, never to be added to it",
+   "source": "S49 RS UQ 3910"
+  },
+  {
+   "figure": 2039,
+   "counts": "stations",
+   "what": "Of those, reported working",
+   "who": "Rajya Sabha answer",
+   "as_on": "2026-03-01",
+   "use": "The only official share of working stations held",
+   "not": "Operator-reported, one date, oil companies only",
+   "source": "S49 RS UQ 3910"
+  },
+  {
+   "figure": 788,
+   "counts": "stations",
+   "what": "Installed under FAME-II",
+   "who": "Lok Sabha answer (MHI)",
+   "as_on": "2026-07-01",
+   "use": "One scheme's progress",
+   "not": "Part of the total",
+   "source": "S49 LS SQ 227 Table-2"
+  },
+  {
+   "figure": 1571,
+   "counts": "chargers",
+   "what": "Allocated under PM E-DRIVE",
+   "who": "Lok Sabha answer (MHI)",
+   "as_on": "2026-07-22",
+   "use": "What is sanctioned",
+   "not": "None had been installed on that date",
+   "source": "S49 LS SQ 227 Table-3"
+  }
+ ],
+ "quote": {
+  "stations": 6805,
+  "as_on": "2026-03-31",
+  "source": "reply to Lok Sabha Starred Q.227",
+  "working": 2039,
+  "of": 2400,
+  "working_as_on": "2026-03-01"
+ }
+}

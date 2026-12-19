@@ -1,0 +1,22 @@
+{
+  "title": "Site-planner repair, round 2: protocol recorded before any round-2 experiment",
+  "recorded_on": "2026-12-10",
+  "context": "the design document (configs/planner_development_protocol_2026-12-10.json) adopted access_gain; the pre-registered seeds 1-5 were then evaluated once (ratio 1.4695, FAIL). Any further look at seeds 1-5 is a re-use of that holdout.",
+  "official_benchmark": "configs/prediction_backtest_preregistration.json, unchanged: seeds 1-5, ratio >= 1.50 with bootstrap CI lower bound > 1, beats amenity density in >= 4 of 5 seeds. Reported as is; never re-tuned.",
+  "development_seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+  "confirmatory_holdout": {
+    "seeds": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220],
+    "split": "backtest.split with the pre-registered block size (5 km) and hide fraction (0.2); random baseline and recall radii as pre-registered",
+    "use": "evaluated once, after the round-2 method is fixed, for the selected method and the round-1 method only",
+    "criterion": "pooled planner/random ratio with seed-cluster bootstrap 95% CI; reported against the same 1.50 bar"
+  },
+  "equity_guard": "a variant is acceptable only if the efficiency portfolio's under-served settlements reached does not fall below the round-1 value (3,482) at the production budget",
+  "variants_to_compare": {
+    "access_linear_cap10": "round-1 method",
+    "access_exp_decay_3km": "settlement utility 1 - exp(-d / 3 km); 3 km = S33 urban grid spacing",
+    "access_exp_decay_5km": "same, 5 km",
+    "car_weighted_demand": "unit demand from car-segment registrations instead of all BEV (the evaluated sites are car-capable)",
+    "access_plus_binary_equity": "access gain plus the previous binary under-served family"
+  },
+  "selection_rule": "highest pooled development ratio among variants meeting the equity guard; ties (within 0.01) go to the simpler variant"
+}

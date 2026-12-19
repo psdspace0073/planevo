@@ -1,0 +1,635 @@
+{
+ "title": "S66 timing and region-classification study",
+ "observed_end": "2026-09",
+ "region_thresholds": {
+  "baseline_thresholds": {
+   "pressure_quantile": 0.5,
+   "capacity_insufficient_ratio": 1.0,
+   "rising_ratio": 1.0,
+   "min_registrations_last_12m": 300,
+   "min_listed_chargers": 1,
+   "inventory_check": 1
+  },
+  "baseline_counts": {
+   "car": {
+    "Busy, served": 1,
+    "Critical shortage": 2,
+    "Existing shortage": 1,
+    "Growth zone": 13,
+    "Imminent risk": 10,
+    "Low priority": 2
+   },
+   "lev": {
+    "Critical shortage": 1,
+    "Emerging shortage": 1,
+    "Unknown (listed inventory cannot carry demand)": 27
+   }
+  },
+  "sweeps": {
+   "pressure_quantile": [
+    {
+     "value": 0.25,
+     "states_changed": {
+      "car": 7,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 0.4,
+     "states_changed": {
+      "car": 3,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 0.5,
+     "states_changed": {
+      "car": 0,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 0.6,
+     "states_changed": {
+      "car": 2,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 0.75,
+     "states_changed": {
+      "car": 7,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    }
+   ],
+   "rising_ratio": [
+    {
+     "value": 0.9,
+     "states_changed": {
+      "car": 3,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 1.0,
+     "states_changed": {
+      "car": 0,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 1.1,
+     "states_changed": {
+      "car": 7,
+      "lev": 1
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 1.2,
+     "states_changed": {
+      "car": 13,
+      "lev": 2
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    }
+   ],
+   "min_registrations_last_12m": [
+    {
+     "value": 0,
+     "states_changed": {
+      "car": 0,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 100,
+     "states_changed": {
+      "car": 0,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 300,
+     "states_changed": {
+      "car": 0,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 500,
+     "states_changed": {
+      "car": 2,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 1,
+      "lev": 27
+     }
+    },
+    {
+     "value": 1000,
+     "states_changed": {
+      "car": 3,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 3,
+      "lev": 27
+     }
+    }
+   ],
+   "min_listed_chargers": [
+    {
+     "value": 1,
+     "states_changed": {
+      "car": 0,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 2,
+     "states_changed": {
+      "car": 0,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 3,
+     "states_changed": {
+      "car": 0,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 5,
+     "states_changed": {
+      "car": 0,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    }
+   ],
+   "capacity_insufficient_ratio": [
+    {
+     "value": 0.8,
+     "states_changed": {
+      "car": 2,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 1.0,
+     "states_changed": {
+      "car": 0,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    },
+    {
+     "value": 1.25,
+     "states_changed": {
+      "car": 1,
+      "lev": 0
+     },
+     "unknown": {
+      "car": 0,
+      "lev": 27
+     }
+    }
+   ]
+  },
+  "single_charger": {
+   "car": {
+    "eligible_with_exactly_min_chargers": [],
+    "excluded_only_for_lack_of_a_charger": []
+   },
+   "lev": {
+    "eligible_with_exactly_min_chargers": [],
+    "excluded_only_for_lack_of_a_charger": []
+   }
+  },
+  "units_within_20pct_of_min_registrations": [],
+  "temporary_spikes": {
+   "units_with_spike_months_in_last_12": [],
+   "states_changed": {
+    "car": 0,
+    "lev": 0
+   }
+  },
+  "trend_denominator_periods": {
+   "last_6_x2": {
+    "car": 7,
+    "lev": 1
+   },
+   "last_24_half": {
+    "car": 3,
+    "lev": 0
+   },
+   "previous_12": {
+    "car": 3,
+    "lev": 0
+   }
+  },
+  "jackknife_population": {
+   "car": {
+    "max_other_units_flipped": 1,
+    "mean_flipped": 0.483,
+    "leave_outs_causing_any_flip": 14
+   },
+   "lev": {
+    "max_other_units_flipped": 1,
+    "mean_flipped": 0.034,
+    "leave_outs_causing_any_flip": 1
+   }
+  },
+  "alternative_pressure_definitions": {
+   "car": {
+    "eligible_units": 29,
+    "median_cut": 0.32,
+    "tertile_cuts": [
+     0.2457,
+     0.4657
+    ],
+    "units_in_middle_tertile": 9,
+    "absolute_cut_0_5_high_pressure": 7,
+    "quantile_high_pressure": 14
+   },
+   "lev": {
+    "eligible_units": 2,
+    "median_cut": 9.6435,
+    "tertile_cuts": [
+     9.0873,
+     10.1997
+    ],
+    "units_in_middle_tertile": 0,
+    "absolute_cut_0_5_high_pressure": 2,
+    "quantile_high_pressure": 1
+   }
+  },
+  "borderline_units": {
+   "car": [
+    "529",
+    "530",
+    "531",
+    "534",
+    "536",
+    "537",
+    "539",
+    "542;630",
+    "543"
+   ],
+   "lev": []
+  },
+  "chosen_approach": "Keep the relative (quantile) pressure rule of Design doc Table 4 with configurable thresholds, and add a borderline flag (stability_margin) that leaves the state unchanged but marks units within 10% of the pressure cut or 0.05 of the rising threshold. Tertile bands and an absolute cut were compared: both need a further unsourced cut; the quantile rule moves with the comparison population (see jackknife), which the flag makes visible."
+ },
+ "bulk_fleet_spikes": {
+  "absolute": {
+   "candidates": 19,
+   "possible_bulk": 19,
+   "possible_bulk_rto_months": [
+    "KA1 2024-09",
+    "KA14 2023-05",
+    "KA17 2023-05",
+    "KA23 2024-03",
+    "KA28 2023-05",
+    "KA28 2023-12",
+    "KA31 2024-11",
+    "KA31 2025-03",
+    "KA41 2023-05",
+    "KA43 2025-06",
+    "KA50 2023-05",
+    "KA55 2024-03",
+    "KA59 2023-08",
+    "KA59 2023-09",
+    "KA59 2023-10",
+    "KA6 2023-05",
+    "KA67 2023-12",
+    "KA67 2024-11",
+    "KA68 2023-05"
+   ]
+  },
+  "relative_to_state": {
+   "candidates": 19,
+   "possible_bulk": 7,
+   "possible_bulk_rto_months": [
+    "KA28 2023-12",
+    "KA31 2024-11",
+    "KA59 2023-08",
+    "KA59 2023-09",
+    "KA59 2023-10",
+    "KA67 2023-12",
+    "KA67 2024-11"
+   ]
+  },
+  "previous_rule_flags": {
+   "n": 19,
+   "in_statewide_surge_months": 12,
+   "in_month_before_policy_break": 10,
+   "by_month": {
+    "2023-05": 7,
+    "2023-08": 1,
+    "2023-09": 1,
+    "2023-10": 1,
+    "2023-12": 2,
+    "2024-03": 2,
+    "2024-09": 1,
+    "2024-11": 2,
+    "2025-03": 1,
+    "2025-06": 1
+   }
+  },
+  "classification_counts": {
+   "market-wide surge (statewide registrations rose in the same month)": 12,
+   "unexplained local spike (possible dealer, institutional or reporting batch)": 6,
+   "possible fleet or commercial batch (transport classes carry most of the excess)": 1
+  },
+  "confidence_counts": {
+   "high": 10,
+   "low": 6,
+   "medium": 3
+  },
+  "registration_totals_unchanged": true,
+  "corroboration": "No dealer, fleet-operator or government procurement record linked to an RTO-month was found. The gazetted incentive deadlines (S63) are the only independent corroboration: months before them are market-wide pull-forward surges, not bulk.",
+  "head_office_fences": {
+   "1.5": {
+    "fence": 0.2627,
+    "flagged": []
+   },
+   "2.0": {
+    "fence": 0.3044,
+    "flagged": []
+   },
+   "3.0": {
+    "fence": 0.3879,
+    "flagged": []
+   }
+  }
+ },
+ "policy_breaks": {
+  "method": "For each gazetted effective month m: log(mean of m..m+2 / mean of m-4..m-2) and the ratio of month m-1 to the m-4..m-2 mean, ranked against the same statistics at every other month of the series (2022-01 onward).",
+  "breaks": {
+   "2023-06": {
+    "event": "FAME-II e-2W demand incentive cut (Rs 15,000 to 10,000 per kWh; cap 40% to 15% of ex-factory price) for e-2W registered on or after 1 Jun 2023",
+    "instrument": "S.O. 2235(E)",
+    "tests": {
+     "all_bev": {
+      "log_level_shift": -0.133,
+      "level_shift_percentile": 0.1,
+      "pre_deadline_ratio": 1.526,
+      "pre_deadline_percentile": 0.96,
+      "verdict": "pull-forward spike in the month before the effective date"
+     },
+     "two_wheeler": {
+      "log_level_shift": -0.191,
+      "level_shift_percentile": 0.1,
+      "pre_deadline_ratio": 1.571,
+      "pre_deadline_percentile": 0.94,
+      "verdict": "no detectable break"
+     },
+     "two_wheeler_hire": "insufficient data",
+     "e_auto": {
+      "log_level_shift": 0.674,
+      "level_shift_percentile": 0.92,
+      "pre_deadline_ratio": 1.417,
+      "pre_deadline_percentile": 0.82,
+      "verdict": "no detectable break"
+     },
+     "e_rickshaw": {
+      "log_level_shift": -2.32,
+      "level_shift_percentile": 0.02,
+      "pre_deadline_ratio": 0.468,
+      "pre_deadline_percentile": 0.16,
+      "verdict": "level shift (3 months after vs 3 before) in the extreme 5% of all months"
+     },
+     "car_private": {
+      "log_level_shift": 0.444,
+      "level_shift_percentile": 0.92,
+      "pre_deadline_ratio": 1.167,
+      "pre_deadline_percentile": 0.64,
+      "verdict": "no detectable break"
+     }
+    }
+   },
+   "2024-04": {
+    "event": "FAME-II period ends 31 Mar 2024 and EMPS 2024 begins 1 Apr 2024 (e-2W, e-3W)",
+    "instrument": "S.O. 2526(E) (FAME-II validity to 31-03-2024); S.O. 1334(E) (EMPS 2024)",
+    "tests": {
+     "all_bev": {
+      "log_level_shift": -0.23,
+      "level_shift_percentile": 0.04,
+      "pre_deadline_ratio": 1.909,
+      "pre_deadline_percentile": 1.0,
+      "verdict": "level shift (3 months after vs 3 before) in the extreme 5% of all months; pull-forward spike in the month before the effective date"
+     },
+     "two_wheeler": {
+      "log_level_shift": -0.246,
+      "level_shift_percentile": 0.06,
+      "pre_deadline_ratio": 1.939,
+      "pre_deadline_percentile": 1.0,
+      "verdict": "pull-forward spike in the month before the effective date"
+     },
+     "two_wheeler_hire": "insufficient data",
+     "e_auto": {
+      "log_level_shift": -0.148,
+      "level_shift_percentile": 0.14,
+      "pre_deadline_ratio": 2.387,
+      "pre_deadline_percentile": 1.0,
+      "verdict": "pull-forward spike in the month before the effective date"
+     },
+     "e_rickshaw": {
+      "log_level_shift": 0.421,
+      "level_shift_percentile": 0.74,
+      "pre_deadline_ratio": 0.273,
+      "pre_deadline_percentile": 0.04,
+      "verdict": "no detectable break"
+     },
+     "car_private": {
+      "log_level_shift": -0.101,
+      "level_shift_percentile": 0.16,
+      "pre_deadline_ratio": 1.1,
+      "pre_deadline_percentile": 0.54,
+      "verdict": "no detectable break"
+     }
+    }
+   },
+   "2024-10": {
+    "event": "EMPS 2024 ends 30 Sep 2024 (extended by S.O. 3009(E)); PM E-DRIVE scheme notified (Gazette S.O. 4259(E), 29 Sep 2024)",
+    "instrument": "S.O. 3009(E); S.O. 4259(E)",
+    "tests": {
+     "all_bev": {
+      "log_level_shift": 0.141,
+      "level_shift_percentile": 0.54,
+      "pre_deadline_ratio": 1.049,
+      "pre_deadline_percentile": 0.48,
+      "verdict": "no detectable break"
+     },
+     "two_wheeler": {
+      "log_level_shift": 0.087,
+      "level_shift_percentile": 0.46,
+      "pre_deadline_ratio": 0.964,
+      "pre_deadline_percentile": 0.36,
+      "verdict": "no detectable break"
+     },
+     "two_wheeler_hire": {
+      "log_level_shift": 1.222,
+      "level_shift_percentile": 0.971,
+      "pre_deadline_ratio": 7.04,
+      "pre_deadline_percentile": 1.0,
+      "verdict": "level shift (3 months after vs 3 before) in the extreme 5% of all months; pull-forward spike in the month before the effective date"
+     },
+     "e_auto": {
+      "log_level_shift": 0.143,
+      "level_shift_percentile": 0.5,
+      "pre_deadline_ratio": 1.039,
+      "pre_deadline_percentile": 0.44,
+      "verdict": "no detectable break"
+     },
+     "e_rickshaw": {
+      "log_level_shift": 1.087,
+      "level_shift_percentile": 1.0,
+      "pre_deadline_ratio": 2.6,
+      "pre_deadline_percentile": 0.92,
+      "verdict": "level shift (3 months after vs 3 before) in the extreme 5% of all months"
+     },
+     "car_private": {
+      "log_level_shift": 0.422,
+      "level_shift_percentile": 0.84,
+      "pre_deadline_ratio": 0.868,
+      "pre_deadline_percentile": 0.12,
+      "verdict": "no detectable break"
+     }
+    }
+   }
+  },
+  "use_in_engine": "Reported in demand_evidence and used to label pre-deadline registration surges; the forecast models do not take break terms (unchanged)."
+ },
+ "lead_time": {
+  "observed_end": "2026-09",
+  "unit_family_decisions_by_lead_months": {
+   "6": {
+    "decide now (already short)": 32,
+    "decision date ahead": 18,
+    "decision date passed": 2,
+    "no shortage in horizon": 6
+   },
+   "12": {
+    "decide now (already short)": 32,
+    "decision date ahead": 17,
+    "decision date passed": 3,
+    "no shortage in horizon": 6
+   },
+   "18": {
+    "decide now (already short)": 32,
+    "decision date ahead": 16,
+    "decision date passed": 4,
+    "no shortage in horizon": 6
+   },
+   "24": {
+    "decide now (already short)": 32,
+    "decision date ahead": 11,
+    "decision date passed": 9,
+    "no shortage in horizon": 6
+   },
+   "36": {
+    "decide now (already short)": 32,
+    "decision date ahead": 5,
+    "decision date passed": 15,
+    "no shortage in horizon": 6
+   }
+  },
+  "selected": "programme_evidence",
+  "programme_evidence": {
+   "low": 12,
+   "base": 24,
+   "high": 36,
+   "basis": "estimated",
+   "low_basis": "officially_reported plan: MHI expected the 7,432 FAME-II OMC stations sanctioned on 2023-03-28 to be completed by March 2024 (S64)",
+   "base_basis": "provisional_design_choice inside the evidence bounds (between the 12-month plan and the 35-month point at which 71% were operational); no completion-time distribution exists",
+   "high_basis": "observed aggregate: on 2026-03-01 (35 months after the OMC sanction) 6,645 of 9,332 FAME-II sanctioned stations (71.2%) were operational nationally (S49 RS UQ3911), so at least 28.8% took longer than 35 months",
+   "source": "S65_lead_time_evidence.csv (S64, S49, S34)",
+   "note": "Sanction-to-operation for scheme-funded public charging. Programme-level, national; no Karnataka project-level milestone record exists. PM E-DRIVE had installed 0 of 1,571 Karnataka chargers on 2026-07-22, about 10 months after its guidelines (S49, S34)."
+  },
+  "previous_assumption": {
+   "low": 6,
+   "base": 12,
+   "high": 18,
+   "basis": "assumption",
+   "source": "unsourced; Design doc eq. (4) decision date = shortage date - lead time (land, tender, grid connection)"
+  }
+ },
+ "status": "estimated (design-choice sensitivity); none of the thresholds is an official standard",
+ "engine_stamp": {
+  "config_sha256": "1135df6d18f749333d584a9edeb6dcfdfaecd7f236c393a1e5cf8ca04496d906",
+  "engine_code_sha256": "07f1b16c5f749a84340dcc9d292c2f122cad2df87b659a6373167b364cf2e7b9"
+ }
+}

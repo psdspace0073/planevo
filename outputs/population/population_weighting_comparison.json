@@ -1,0 +1,2294 @@
+{
+ "title": "Settlement weighting: population (S37 WorldPop 2025) vs place type (previous baseline)",
+ "method": "    PYTHONPATH=src python -m evinfra.prediction.population_comparison           # writes outputs/population/...     PYTHONPATH=src python -m evinfra.prediction.population_comparison --check   # compare, write nothing     PYTHONPATH=src python -m evinfra.prediction.population_comparison --force   # replace a differing file",
+ "totals_unchanged": {
+  "requirements_identical": true,
+  "forecast_identical": true
+ },
+ "planner": {
+  "efficiency": {
+   "sites_population": 612,
+   "sites_place_type": 609,
+   "in_both": 568,
+   "jaccard": 0.8698,
+   "spearman_rank_of_common_sites": 0.9621660183060218,
+   "median_abs_rank_shift": 6.0,
+   "added_under_population": [
+    {
+     "candidate_id": "KA-CAND-node-6779104034",
+     "name": "Auto LPG super GAS",
+     "premise": "fuel",
+     "unit_key": "544",
+     "rank": 6,
+     "reason": "closes 23 km of SH84 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 9 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 22.73,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 9,
+      "underserved_population": 14748.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-537940307",
+     "name": null,
+     "premise": "bus_station",
+     "unit_key": "538",
+     "rank": 7,
+     "reason": "closes 35 km of SH125 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 1 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 35.12,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 1,
+      "underserved_population": 7311.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-253513093",
+     "name": "Channarayapattana Bus Stand",
+     "premise": "bus_station",
+     "unit_key": "539",
+     "rank": 8,
+     "reason": "closes 38 km of SH8 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 23 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 38.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 23,
+      "underserved_population": 38166.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-688824194",
+     "name": "Shell",
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 51,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-2323880580",
+     "name": "City Bus Terminus",
+     "premise": "bus_station",
+     "unit_key": "536",
+     "rank": 54,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-2467673468",
+     "name": "Padmavati Auto Gas",
+     "premise": "fuel",
+     "unit_key": "536",
+     "rank": 75,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1385740508",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "529",
+     "rank": 87,
+     "reason": "closes 22 km of NH50 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 2 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 22.15,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 2,
+      "underserved_population": 3107.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1047549733",
+     "name": "Shell",
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 88,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-133132326",
+     "name": "Old Bus Stand",
+     "premise": "bus_station",
+     "unit_key": "535",
+     "rank": 92,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1380916515",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "635",
+     "rank": 170,
+     "reason": "closes 23 km of NH150A DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 8 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 23.16,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 8,
+      "underserved_population": 10921.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-14076356884",
+     "name": "Indian Oil",
+     "premise": "fuel",
+     "unit_key": "537",
+     "rank": 238,
+     "reason": "closes 45 km of SH136 DC-charging gap (20 km norm); reaches 26 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 45.48,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 26,
+      "underserved_population": 40208.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-830141537",
+     "name": "TAPCMS Complex",
+     "premise": "courthouse",
+     "unit_key": "548",
+     "rank": 288,
+     "reason": "closes 4 km of NH73 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 3 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 4.01,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 3,
+      "underserved_population": 5427.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-150723048",
+     "name": "NIEBH B block",
+     "premise": "public_building",
+     "unit_key": "545",
+     "rank": 356,
+     "reason": "closes 1 km of SH33 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 1.03,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-2438612247",
+     "name": "Panchayat Office",
+     "premise": "public_building",
+     "unit_key": "545",
+     "rank": 380,
+     "reason": "closes 19 km of SH90 DC-charging gap (20 km norm); reaches 45 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 18.71,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 45,
+      "underserved_population": 80528.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1453329192",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 381,
+     "reason": "closes 1 km of SH35 DC-charging gap (20 km norm)",
+     "covers": {
+      "corridor_gap_km": 1.06,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-1662655660",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "541",
+     "rank": 391,
+     "reason": "closes 25 km of SH89 DC-charging gap (20 km norm); reaches 1 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 24.59,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 1,
+      "underserved_population": 2415.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-3357161840",
+     "name": "The Oval from ONGC",
+     "premise": "fuel",
+     "unit_key": "534",
+     "rank": 435,
+     "reason": "closes 4 km of SH101 DC-charging gap (20 km norm)",
+     "covers": {
+      "corridor_gap_km": 3.98,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1277705978",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "528;738",
+     "rank": 451,
+     "reason": "closes 21 km of NH67 DC-charging gap (20 km norm); reaches 3 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 21.26,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 3,
+      "underserved_population": 31656.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1412649407",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 461,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1308403295",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 505,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-1706014436",
+     "name": "Kateel Bus Stand",
+     "premise": "bus_station",
+     "unit_key": "534",
+     "rank": 506,
+     "reason": "closes 13 km of SH67 DC-charging gap (20 km norm)",
+     "covers": {
+      "corridor_gap_km": 13.48,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-13687786901",
+     "name": "Shivshakti Kisan Seva Petrol pump",
+     "premise": "fuel",
+     "unit_key": "527",
+     "rank": 507,
+     "reason": "reaches 12 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 12,
+      "underserved_population": 115953.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1329553372",
+     "name": null,
+     "premise": "bus_station",
+     "unit_key": "525",
+     "rank": 546,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-2434964334",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "545",
+     "rank": 547,
+     "reason": "closes 14 km of NH275 DC-charging gap (20 km norm); reaches 44 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 14.1,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 44,
+      "underserved_population": 81073.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1290668285",
+     "name": "Indian Oil",
+     "premise": "fuel",
+     "unit_key": "548",
+     "rank": 557,
+     "reason": "closes 12 km of NH73 DC-charging gap (20 km norm); reaches 4 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 12.21,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 4,
+      "underserved_population": 3251.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1282772953",
+     "name": "KS Fuel Station  (MRPL)",
+     "premise": "fuel",
+     "unit_key": "548",
+     "rank": 564,
+     "reason": "reaches 4 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 4,
+      "underserved_population": 3822.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-1474397021",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "549",
+     "rank": 567,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-143358909",
+     "name": "Brindavan Garden Car Parking",
+     "premise": "parking",
+     "unit_key": "544",
+     "rank": 568,
+     "reason": "reaches 8 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 8,
+      "underserved_population": 18513.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1313244894",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 569,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-720772911",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 573,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-9570255491",
+     "name": null,
+     "premise": "bus_station",
+     "unit_key": "542;630",
+     "rank": 574,
+     "reason": "reaches 10 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 10,
+      "underserved_population": 17143.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-9332024417",
+     "name": "Abbihal",
+     "premise": "bus_station",
+     "unit_key": "527",
+     "rank": 576,
+     "reason": "reaches 8 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 8,
+      "underserved_population": 50229.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-3954658157",
+     "name": "Udayapura Post Office",
+     "premise": "post_office",
+     "unit_key": "525",
+     "rank": 577,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1315659514",
+     "name": "Bus Parking",
+     "premise": "parking",
+     "unit_key": "631",
+     "rank": 579,
+     "reason": "reaches 7 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 7,
+      "underserved_population": 10643.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1287043769",
+     "name": "HP",
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 580,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1435373337",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 584,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-1828335495",
+     "name": "Perdur Bus Station",
+     "premise": "bus_station",
+     "unit_key": "549",
+     "rank": 585,
+     "reason": "closes 12 km of NH169A DC-charging gap (20 km norm); reaches 12 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 12.33,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 12,
+      "underserved_population": 43049.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-954610622",
+     "name": "Srinagar Bus Station",
+     "premise": "bus_station",
+     "unit_key": "525",
+     "rank": 593,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1547872030",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 598,
+     "reason": "closes 1 km of SH35 DC-charging gap (20 km norm)",
+     "covers": {
+      "corridor_gap_km": 1.06,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-13625176878",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "544",
+     "rank": 600,
+     "reason": "closes 22 km of SH79 DC-charging gap (20 km norm); reaches 26 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 21.76,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 26,
+      "underserved_population": 53384.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1328835914",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 604,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-11449482587",
+     "name": null,
+     "premise": "parking",
+     "unit_key": "525",
+     "rank": 605,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-3891692134",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "530",
+     "rank": 608,
+     "reason": "closes 6 km of NH52 DC-charging gap (20 km norm)",
+     "covers": {
+      "corridor_gap_km": 5.91,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1363868922",
+     "name": null,
+     "premise": "bus_station",
+     "unit_key": "542;630",
+     "rank": 609,
+     "reason": "closes 2 km of SH09 DC-charging gap (20 km norm); reaches 2 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 2.44,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 2,
+      "underserved_population": 4765.0
+     }
+    }
+   ],
+   "dropped_under_population": [
+    {
+     "candidate_id": "KA-CAND-way-350003683",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "538",
+     "rank": 6,
+     "reason": "closes 35 km of SH125 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 1 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 35.12,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 1,
+      "underserved_population": 7311.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-495675679",
+     "name": "Bus Depot",
+     "premise": "bus_station",
+     "unit_key": "539",
+     "rank": 10,
+     "reason": "closes 38 km of SH8 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 26 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 38.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 26,
+      "underserved_population": 40743.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-398132458",
+     "name": "Rural Bus Stand",
+     "premise": "bus_station",
+     "unit_key": "544",
+     "rank": 13,
+     "reason": "closes 23 km of SH84 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 10 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 22.73,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 10,
+      "underserved_population": 15347.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-12167710739",
+     "name": "TotalEnergies",
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 40,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1362783487",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 43,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-2262270375",
+     "name": "BP petrol pump",
+     "premise": "fuel",
+     "unit_key": "536",
+     "rank": 71,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-123286766",
+     "name": "Central Bus Terminus",
+     "premise": "bus_station",
+     "unit_key": "536",
+     "rank": 78,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-96143887",
+     "name": "Central Bus Stand",
+     "premise": "bus_station",
+     "unit_key": "529",
+     "rank": 80,
+     "reason": "closes 22 km of NH50 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 2 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 22.15,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 2,
+      "underserved_population": 3107.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-31235687",
+     "name": null,
+     "premise": "parking",
+     "unit_key": "525",
+     "rank": 83,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-238029882",
+     "name": "Railway Parking",
+     "premise": "parking",
+     "unit_key": "535",
+     "rank": 84,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1380916524",
+     "name": null,
+     "premise": "bus_station",
+     "unit_key": "635",
+     "rank": 163,
+     "reason": "closes 23 km of NH150A DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 7 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 23.16,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 7,
+      "underserved_population": 8565.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-14076356849",
+     "name": "HP",
+     "premise": "fuel",
+     "unit_key": "537",
+     "rank": 226,
+     "reason": "closes 45 km of SH136 DC-charging gap (20 km norm); reaches 27 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 45.48,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 27,
+      "underserved_population": 44784.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-69256855",
+     "name": "Addl. Civil Judge (Jr. division & JMFC Court)",
+     "premise": "courthouse",
+     "unit_key": "548",
+     "rank": 283,
+     "reason": "closes 4 km of NH73 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 3 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 4.01,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 3,
+      "underserved_population": 5427.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-2435045650",
+     "name": "PDS Shops(Ration Shops) Harinahalli",
+     "premise": "public_building",
+     "unit_key": "545",
+     "rank": 335,
+     "reason": "closes 17 km of SH90 DC-charging gap (20 km norm); reaches 48 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 16.74,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 48,
+      "underserved_population": 83952.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-1636792835",
+     "name": "Krishnamurthypuram Post Office",
+     "premise": "post_office",
+     "unit_key": "545",
+     "rank": 358,
+     "reason": "closes 1 km of SH33 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 1.03,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1077021219",
+     "name": null,
+     "premise": "parking",
+     "unit_key": "525",
+     "rank": 390,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-13739759185",
+     "name": "MRPL",
+     "premise": "fuel",
+     "unit_key": "541",
+     "rank": 393,
+     "reason": "closes 25 km of SH89 DC-charging gap (20 km norm); reaches 1 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 24.56,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 1,
+      "underserved_population": 2415.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-2298380091",
+     "name": "Bajpe",
+     "premise": "bus_station",
+     "unit_key": "534",
+     "rank": 455,
+     "reason": "closes 13 km of SH101 DC-charging gap (20 km norm)",
+     "covers": {
+      "corridor_gap_km": 12.76,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-363872327",
+     "name": "Bharat Petroleum",
+     "premise": "fuel",
+     "unit_key": "528;738",
+     "rank": 508,
+     "reason": "closes 22 km of NH67 DC-charging gap (20 km norm); reaches 3 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 21.78,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 3,
+      "underserved_population": 31656.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1286756030",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 528,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1366275262",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "545",
+     "rank": 532,
+     "reason": "closes 3 km of NH373 DC-charging gap (20 km norm); reaches 7 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 2.96,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 7,
+      "underserved_population": 8488.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1442547239",
+     "name": "Nayara",
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 533,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1547872060",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 542,
+     "reason": "closes 1 km of SH35 DC-charging gap (20 km norm)",
+     "covers": {
+      "corridor_gap_km": 1.06,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-4117105619",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "548",
+     "rank": 544,
+     "reason": "closes 8 km of NH73 DC-charging gap (20 km norm); reaches 12 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 8.13,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 12,
+      "underserved_population": 11134.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-781192796",
+     "name": "Total",
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 545,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1379373726",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "536",
+     "rank": 551,
+     "reason": "closes 7 km of NH52 DC-charging gap (20 km norm); reaches 9 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 7.24,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 9,
+      "underserved_population": 19663.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1280247963",
+     "name": "KSRTC Bus Stand",
+     "premise": "bus_station",
+     "unit_key": "549",
+     "rank": 558,
+     "reason": "fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1429184604",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 565,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-2435030488",
+     "name": "PDS Shops (Ration Shops) Habbanakuppe",
+     "premise": "public_building",
+     "unit_key": "545",
+     "rank": 582,
+     "reason": "reaches 39 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 39,
+      "underserved_population": 75983.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1206050016",
+     "name": null,
+     "premise": "parking",
+     "unit_key": "525",
+     "rank": 584,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1266100915",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "545",
+     "rank": 589,
+     "reason": "closes 22 km of SH86 DC-charging gap (20 km norm); reaches 44 under-served settlements incl. Hunsur",
+     "covers": {
+      "corridor_gap_km": 22.1,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 44,
+      "underserved_population": 122032.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-368723168",
+     "name": "Total",
+     "premise": "fuel",
+     "unit_key": "525",
+     "rank": 591,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-11804617800",
+     "name": "Sulikere Post Office",
+     "premise": "post_office",
+     "unit_key": "525",
+     "rank": 593,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-400455142",
+     "name": "Vidyaranyapura Bus Terminus",
+     "premise": "bus_station",
+     "unit_key": "525",
+     "rank": 594,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-2932585443",
+     "name": "Shahapur Court",
+     "premise": "courthouse",
+     "unit_key": "635",
+     "rank": 597,
+     "reason": "closes 19 km of SH16 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 2 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 19.39,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 2,
+      "underserved_population": 2945.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-13707979803",
+     "name": "Tumkur Post office",
+     "premise": "post_office",
+     "unit_key": "548",
+     "rank": 599,
+     "reason": "closes 2 km of SH33 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 2.26,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-3899300487",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "530",
+     "rank": 600,
+     "reason": "closes 4 km of NH50 DC-charging gap (20 km norm); reaches 8 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 4.1,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 8,
+      "underserved_population": 27213.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1369229488",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "532",
+     "rank": 601,
+     "reason": "closes 17 km of NH69 DC-charging gap (20 km norm); reaches 18 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 16.67,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 18,
+      "underserved_population": 24136.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-10574692787",
+     "name": "Visitor Parking",
+     "premise": "parking",
+     "unit_key": "525",
+     "rank": 603,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1375359119",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "536",
+     "rank": 606,
+     "reason": "closes 22 km of NH52 DC-charging gap (20 km norm); reaches 12 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 22.07,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 12,
+      "underserved_population": 29189.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1231715821",
+     "name": null,
+     "premise": "parking",
+     "unit_key": "525",
+     "rank": 609,
+     "reason": "no new coverage",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    }
+   ],
+   "units_with_more_sites": {
+    "527": 2,
+    "532": -1,
+    "534": 1,
+    "536": -2,
+    "542;630": 2,
+    "544": 2,
+    "545": -2,
+    "549": 1,
+    "631": 1,
+    "635": -1
+   },
+   "measures": {
+    "population": {
+     "sites": 612,
+     "public_cost_inr_lakh": 4999.882,
+     "objective": 1.085654,
+     "corridor_gap_km_closed": 7297.4,
+     "corridor_gap_share_closed": 0.4075,
+     "urban_gap_cells_covered": 310,
+     "urban_gap_share_covered": 0.5284,
+     "underserved_settlements_reached": 3493,
+     "underserved_towns_cities_reached": 50,
+     "settlement_weight_share_reached": 0.3144,
+     "public_cost_per_settlement_reached": 1.431,
+     "sites_within_1km_of_grade_A_listing": 15,
+     "categories": {
+      "A": 63,
+      "B": 103,
+      "C": 446
+     },
+     "category_cap": {
+      "category_A_subsidy": 916.6941,
+      "total_subsidy": 4999.8821,
+      "category_A_share": 0.1833,
+      "cap": 0.2,
+      "within_cap": true
+     },
+     "access_demand_weighted_km_before": 3.933,
+     "access_demand_weighted_km_after": 3.3439
+    },
+    "population_raw": {
+     "sites": 612,
+     "public_cost_inr_lakh": 4999.882,
+     "objective": 1.085641,
+     "corridor_gap_km_closed": 7297.4,
+     "corridor_gap_share_closed": 0.4075,
+     "urban_gap_cells_covered": 310,
+     "urban_gap_share_covered": 0.5284,
+     "underserved_settlements_reached": 3493,
+     "underserved_towns_cities_reached": 50,
+     "settlement_weight_share_reached": 0.3144,
+     "public_cost_per_settlement_reached": 1.431,
+     "sites_within_1km_of_grade_A_listing": 15,
+     "categories": {
+      "A": 63,
+      "B": 103,
+      "C": 446
+     },
+     "category_cap": {
+      "category_A_subsidy": 916.6941,
+      "total_subsidy": 4999.8821,
+      "category_A_share": 0.1833,
+      "cap": 0.2,
+      "within_cap": true
+     },
+     "access_demand_weighted_km_before": 3.9358,
+     "access_demand_weighted_km_after": 3.3463
+    },
+    "place_type": {
+     "sites": 609,
+     "public_cost_inr_lakh": 4999.462,
+     "objective": 1.068495,
+     "corridor_gap_km_closed": 7297.4,
+     "corridor_gap_share_closed": 0.4075,
+     "urban_gap_cells_covered": 312,
+     "urban_gap_share_covered": 0.5298,
+     "underserved_settlements_reached": 3487,
+     "underserved_towns_cities_reached": 50,
+     "settlement_weight_share_reached": 0.2955,
+     "public_cost_per_settlement_reached": 1.434,
+     "sites_within_1km_of_grade_A_listing": 17,
+     "categories": {
+      "A": 66,
+      "B": 102,
+      "C": 441
+     },
+     "category_cap": {
+      "category_A_subsidy": 960.3462,
+      "total_subsidy": 4999.4622,
+      "category_A_share": 0.1921,
+      "cap": 0.2,
+      "within_cap": true
+     },
+     "access_demand_weighted_km_before": 4.4502,
+     "access_demand_weighted_km_after": 3.8663
+    }
+   },
+   "population_raw_vs_place_type": {
+    "sites_population": 612,
+    "in_both": 568,
+    "jaccard": 0.8698,
+    "spearman_rank_of_common_sites": 0.9621885449257414
+   },
+   "population_vs_population_raw": {
+    "in_both": 612,
+    "jaccard": 1.0,
+    "spearman_rank_of_common_sites": 0.9999794259074312,
+    "units_with_more_sites": {}
+   }
+  },
+  "equity": {
+   "sites_population": 604,
+   "sites_place_type": 604,
+   "in_both": 586,
+   "jaccard": 0.9421,
+   "spearman_rank_of_common_sites": 0.9434509468220533,
+   "median_abs_rank_shift": 7.0,
+   "added_under_population": [
+    {
+     "candidate_id": "KA-CAND-node-11882797691",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "550",
+     "rank": 65,
+     "reason": "closes 12 km of SH77 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 11.97,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1371247970",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "530",
+     "rank": 168,
+     "reason": "closes 12 km of NH52 DC-charging gap (20 km norm); reaches 11 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 11.77,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 11,
+      "underserved_population": 44798.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-1988172137",
+     "name": "Private Bus Stand",
+     "premise": "bus_station",
+     "unit_key": "534",
+     "rank": 192,
+     "reason": "closes 2 km of NH275 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell",
+     "covers": {
+      "corridor_gap_km": 1.97,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1277705978",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "528;738",
+     "rank": 209,
+     "reason": "closes 21 km of NH67 DC-charging gap (20 km norm); reaches 3 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 21.26,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 3,
+      "underserved_population": 31656.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-13687786901",
+     "name": "Shivshakti Kisan Seva Petrol pump",
+     "premise": "fuel",
+     "unit_key": "527",
+     "rank": 250,
+     "reason": "reaches 12 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 12,
+      "underserved_population": 115953.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1372426863",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "543",
+     "rank": 279,
+     "reason": "closes 22 km of NH67 DC-charging gap (20 km norm); reaches 8 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 21.96,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 8,
+      "underserved_population": 17978.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1371248003",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "530",
+     "rank": 365,
+     "reason": "closes 23 km of SH41 DC-charging gap (20 km norm); reaches 1 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 23.27,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 1,
+      "underserved_population": 3823.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-7708935639",
+     "name": null,
+     "premise": "post_office",
+     "unit_key": "527",
+     "rank": 426,
+     "reason": "reaches 3 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 3,
+      "underserved_population": 54403.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-481312696",
+     "name": "Yallammagudda Bus Stand",
+     "premise": "bus_station",
+     "unit_key": "527",
+     "rank": 547,
+     "reason": "reaches 9 under-served settlements incl. Savadatti",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 9,
+      "underserved_population": 69666.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1458079736",
+     "name": "Vaishnavi Fuels",
+     "premise": "fuel",
+     "unit_key": "543",
+     "rank": 552,
+     "reason": "closes 3 km of NH50 DC-charging gap (20 km norm); reaches 14 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 3.06,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 14,
+      "underserved_population": 36764.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-1930244553",
+     "name": "Indian Oil Petrol Pump",
+     "premise": "fuel",
+     "unit_key": "534",
+     "rank": 578,
+     "reason": "closes 2 km of NH73 DC-charging gap (20 km norm); reaches 3 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 2.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 3,
+      "underserved_population": 14459.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1385630114",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "527",
+     "rank": 588,
+     "reason": "closes 21 km of SH31 DC-charging gap (20 km norm); reaches 1 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 21.05,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 1,
+      "underserved_population": 10008.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1371855027",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "529",
+     "rank": 595,
+     "reason": "closes 13 km of NH50 DC-charging gap (20 km norm); reaches 8 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 13.04,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 8,
+      "underserved_population": 14881.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1374210267",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "537",
+     "rank": 596,
+     "reason": "closes 21 km of NH52 DC-charging gap (20 km norm); reaches 8 under-served settlements incl. Naragunda",
+     "covers": {
+      "corridor_gap_km": 20.82,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 8,
+      "underserved_population": 52717.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-158862012",
+     "name": "Kundgol Taluk Office",
+     "premise": "public_building",
+     "unit_key": "536",
+     "rank": 598,
+     "reason": "closes 38 km of SH137 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 10 under-served settlements incl. Kundagola",
+     "covers": {
+      "corridor_gap_km": 38.16,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 10,
+      "underserved_population": 35266.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1376524006",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "527",
+     "rank": 601,
+     "reason": "reaches 4 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 4,
+      "underserved_population": 8647.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1380916527",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "635",
+     "rank": 602,
+     "reason": "closes 14 km of NH150A DC-charging gap (20 km norm); reaches 14 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 14.35,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 14,
+      "underserved_population": 28781.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-9624319345",
+     "name": "Hindustan Petroleum",
+     "premise": "fuel",
+     "unit_key": "544",
+     "rank": 604,
+     "reason": "closes 17 km of NH948 DC-charging gap (20 km norm)",
+     "covers": {
+      "corridor_gap_km": 17.13,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 0,
+      "underserved_population": 0.0
+     }
+    }
+   ],
+   "dropped_under_population": [
+    {
+     "candidate_id": "KA-CAND-node-1662615428",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "539",
+     "rank": 19,
+     "reason": "closes 23 km of SH21 DC-charging gap (20 km norm); reaches 55 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 22.53,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 55,
+      "underserved_population": 44944.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-3732527621",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "550",
+     "rank": 61,
+     "reason": "closes 11 km of SH77 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 1 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 10.96,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 1,
+      "underserved_population": 256.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-1987148328",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "534",
+     "rank": 185,
+     "reason": "closes 1 km of NH275 DC-charging gap (20 km norm); fills an uncovered 1 km urban-proxy cell; reaches 1 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.98,
+      "urban_gap_cells": 1,
+      "underserved_settlements": 1,
+      "underserved_population": 564.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1371247990",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "530",
+     "rank": 256,
+     "reason": "closes 23 km of NH52 DC-charging gap (20 km norm); reaches 4 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 23.39,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 4,
+      "underserved_population": 16047.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1419220248",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "526",
+     "rank": 300,
+     "reason": "closes 23 km of SH3 DC-charging gap (20 km norm); reaches 5 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 22.56,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 5,
+      "underserved_population": 5151.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1371247957",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "530",
+     "rank": 384,
+     "reason": "closes 12 km of NH52 DC-charging gap (20 km norm); reaches 10 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 11.77,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 10,
+      "underserved_population": 38088.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1277705976",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "528;738",
+     "rank": 482,
+     "reason": "closes 23 km of NH67 DC-charging gap (20 km norm); reaches 3 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 22.85,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 3,
+      "underserved_population": 31656.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1372426861",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "543",
+     "rank": 514,
+     "reason": "closes 21 km of NH67 DC-charging gap (20 km norm); reaches 7 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 21.05,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 7,
+      "underserved_population": 15580.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-1975034527",
+     "name": "Hindustan Petroleum",
+     "premise": "fuel",
+     "unit_key": "547",
+     "rank": 555,
+     "reason": "reaches 46 under-served settlements incl. Bhadravathi",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 46,
+      "underserved_population": 114538.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-6612713478",
+     "name": "Indian Oil",
+     "premise": "fuel",
+     "unit_key": "539",
+     "rank": 562,
+     "reason": "closes 14 km of NH373 DC-charging gap (20 km norm); reaches 26 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 13.97,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 26,
+      "underserved_population": 30972.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-2522952675",
+     "name": "Salkani",
+     "premise": "bus_station",
+     "unit_key": "550",
+     "rank": 563,
+     "reason": "reaches 24 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 24,
+      "underserved_population": 19523.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-2621837000",
+     "name": "PDS shop",
+     "premise": "public_building",
+     "unit_key": "545",
+     "rank": 565,
+     "reason": "reaches 39 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 39,
+      "underserved_population": 61214.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1362257268",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "542;630",
+     "rank": 588,
+     "reason": "reaches 5 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 5,
+      "underserved_population": 8268.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1366275262",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "545",
+     "rank": 589,
+     "reason": "closes 3 km of NH373 DC-charging gap (20 km norm); reaches 7 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 2.96,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 7,
+      "underserved_population": 8488.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1447061503",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "548",
+     "rank": 592,
+     "reason": "reaches 17 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 0.0,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 17,
+      "underserved_population": 16922.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1465238463",
+     "name": null,
+     "premise": "fuel",
+     "unit_key": "532",
+     "rank": 593,
+     "reason": "closes 15 km of NH69 DC-charging gap (20 km norm); reaches 20 under-served settlements incl. Biruru",
+     "covers": {
+      "corridor_gap_km": 15.44,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 20,
+      "underserved_population": 42214.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-node-8196841607",
+     "name": "Post Office",
+     "premise": "post_office",
+     "unit_key": "550",
+     "rank": 599,
+     "reason": "closes 25 km of SH143 DC-charging gap (20 km norm); reaches 18 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 25.1,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 18,
+      "underserved_population": 16937.0
+     }
+    },
+    {
+     "candidate_id": "KA-CAND-way-1021888597",
+     "name": "Indian Oil Venkatapura",
+     "premise": "fuel",
+     "unit_key": "542;630",
+     "rank": 601,
+     "reason": "closes 5 km of NH69 DC-charging gap (20 km norm); reaches 42 under-served settlements",
+     "covers": {
+      "corridor_gap_km": 4.99,
+      "urban_gap_cells": 0,
+      "underserved_settlements": 42,
+      "underserved_population": 48223.0
+     }
+    }
+   ],
+   "units_with_more_sites": {
+    "526": -1,
+    "527": 5,
+    "529": 1,
+    "532": -1,
+    "534": 1,
+    "536": 1,
+    "537": 1,
+    "539": -2,
+    "542;630": -2,
+    "543": 1,
+    "544": 1,
+    "545": -2,
+    "547": -1,
+    "548": -1,
+    "550": -2,
+    "635": 1
+   },
+   "measures": {
+    "population": {
+     "sites": 604,
+     "public_cost_inr_lakh": 4995.48,
+     "objective": 1.243773,
+     "corridor_gap_km_closed": 7307.1,
+     "corridor_gap_share_closed": 0.408,
+     "urban_gap_cells_covered": 308,
+     "urban_gap_share_covered": 0.527,
+     "underserved_settlements_reached": 3852,
+     "underserved_towns_cities_reached": 50,
+     "settlement_weight_share_reached": 0.3088,
+     "public_cost_per_settlement_reached": 1.297,
+     "sites_within_1km_of_grade_A_listing": 16,
+     "categories": {
+      "A": 68,
+      "B": 105,
+      "C": 431
+     },
+     "category_cap": {
+      "category_A_subsidy": 989.4476,
+      "total_subsidy": 4995.4796,
+      "category_A_share": 0.1981,
+      "cap": 0.2,
+      "within_cap": true
+     }
+    },
+    "population_raw": {
+     "sites": 604,
+     "public_cost_inr_lakh": 4999.88,
+     "objective": 1.25525,
+     "corridor_gap_km_closed": 7285.7,
+     "corridor_gap_share_closed": 0.4068,
+     "urban_gap_cells_covered": 307,
+     "urban_gap_share_covered": 0.5263,
+     "underserved_settlements_reached": 3874,
+     "underserved_towns_cities_reached": 50,
+     "settlement_weight_share_reached": 0.3222,
+     "public_cost_per_settlement_reached": 1.291,
+     "sites_within_1km_of_grade_A_listing": 16,
+     "categories": {
+      "A": 68,
+      "B": 106,
+      "C": 430
+     },
+     "category_cap": {
+      "category_A_subsidy": 989.4476,
+      "total_subsidy": 4999.8796,
+      "category_A_share": 0.1979,
+      "cap": 0.2,
+      "within_cap": true
+     }
+    },
+    "place_type": {
+     "sites": 604,
+     "public_cost_inr_lakh": 4995.48,
+     "objective": 1.225459,
+     "corridor_gap_km_closed": 7302.8,
+     "corridor_gap_share_closed": 0.4078,
+     "urban_gap_cells_covered": 307,
+     "urban_gap_share_covered": 0.5263,
+     "underserved_settlements_reached": 3902,
+     "underserved_towns_cities_reached": 50,
+     "settlement_weight_share_reached": 0.2914,
+     "public_cost_per_settlement_reached": 1.28,
+     "sites_within_1km_of_grade_A_listing": 16,
+     "categories": {
+      "A": 68,
+      "B": 105,
+      "C": 431
+     },
+     "category_cap": {
+      "category_A_subsidy": 989.4476,
+      "total_subsidy": 4995.4796,
+      "category_A_share": 0.1981,
+      "cap": 0.2,
+      "within_cap": true
+     }
+    }
+   },
+   "population_raw_vs_place_type": {
+    "sites_population": 604,
+    "in_both": 586,
+    "jaccard": 0.9421,
+    "spearman_rank_of_common_sites": 0.9417064906049794
+   },
+   "population_vs_population_raw": {
+    "in_both": 594,
+    "jaccard": 0.9674,
+    "spearman_rank_of_common_sites": 0.9800865514584394,
+    "units_with_more_sites": {
+     "526": -1,
+     "527": 1,
+     "528;738": 1,
+     "529": 1,
+     "532": -1,
+     "536": 1,
+     "537": 1,
+     "539": -1,
+     "540": 1,
+     "541": -2,
+     "544": 1,
+     "547": -1,
+     "549": -2,
+     "635": 1
+    }
+   }
+  }
+ },
+ "intervention": {
+  "efficiency": {
+   "redundancy_ids": {
+    "population": [
+     "KA-CAND-node-1153301702",
+     "KA-CAND-way-1364817958",
+     "KA-CAND-node-13687786901",
+     "KA-CAND-node-1659143433",
+     "KA-CAND-node-2460057602",
+     "KA-CAND-node-3843092557",
+     "KA-CAND-node-2870646529",
+     "KA-CAND-node-11034261586",
+     "KA-CAND-way-249316512",
+     "KA-CAND-way-1389079310",
+     "KA-CAND-way-114930092",
+     "KA-CAND-node-4323696595",
+     "KA-CAND-node-6630708686",
+     "KA-CAND-node-4973027622",
+     "KA-CAND-way-441922148",
+     "KA-CAND-way-1366275216",
+     "KA-CAND-way-1003165850",
+     "KA-CAND-way-1379373731",
+     "KA-CAND-way-779567215",
+     "KA-CAND-node-7708935639",
+     "KA-CAND-way-641877926",
+     "KA-CAND-node-1469303409",
+     "KA-CAND-node-2691548494",
+     "KA-CAND-way-203376967",
+     "KA-CAND-node-12870272619",
+     "KA-CAND-way-389087816",
+     "KA-CAND-way-161857719",
+     "KA-CAND-node-3700800615",
+     "KA-CAND-way-166555930",
+     "KA-CAND-node-3257578362",
+     "KA-CAND-node-2411168149"
+    ],
+    "place_type": [
+     "KA-CAND-way-1379373731",
+     "KA-CAND-node-1153301702",
+     "KA-CAND-node-1659143433",
+     "KA-CAND-node-6630708686",
+     "KA-CAND-way-114930092",
+     "KA-CAND-way-1364817958",
+     "KA-CAND-way-641877926",
+     "KA-CAND-node-3700800615",
+     "KA-CAND-way-1184123148",
+     "KA-CAND-way-166555930",
+     "KA-CAND-way-249316512",
+     "KA-CAND-node-1469303409",
+     "KA-CAND-way-1366275216",
+     "KA-CAND-way-203376967",
+     "KA-CAND-way-1389079310",
+     "KA-CAND-way-1465155651",
+     "KA-CAND-node-4323696595",
+     "KA-CAND-way-779567215"
+    ]
+   },
+   "measures": {
+    "population": {
+     "sites": 610,
+     "public_cost_inr_lakh": 4990.197,
+     "objective": 1.082133,
+     "corridor_gap_km_closed": 7275.7,
+     "corridor_gap_share_closed": 0.4062,
+     "urban_gap_cells_covered": 309,
+     "urban_gap_share_covered": 0.5277,
+     "underserved_settlements_reached": 3478,
+     "underserved_towns_cities_reached": 50,
+     "settlement_weight_share_reached": 0.3157,
+     "public_cost_per_settlement_reached": 1.435,
+     "sites_within_1km_of_grade_A_listing": 15,
+     "categories": {
+      "A": 64,
+      "B": 102,
+      "C": 444
+     },
+     "category_cap": {
+      "category_A_subsidy": 931.2448,
+      "total_subsidy": 4990.1968,
+      "category_A_share": 0.1866,
+      "cap": 0.2,
+      "within_cap": true
+     },
+     "access_demand_weighted_km_before": 3.933,
+     "access_demand_weighted_km_after": 3.3502
+    },
+    "place_type": {
+     "sites": 608,
+     "public_cost_inr_lakh": 4992.85,
+     "objective": 1.066605,
+     "corridor_gap_km_closed": 7285.9,
+     "corridor_gap_share_closed": 0.4068,
+     "urban_gap_cells_covered": 312,
+     "urban_gap_share_covered": 0.5298,
+     "underserved_settlements_reached": 3487,
+     "underserved_towns_cities_reached": 50,
+     "settlement_weight_share_reached": 0.2953,
+     "public_cost_per_settlement_reached": 1.432,
+     "sites_within_1km_of_grade_A_listing": 17,
+     "categories": {
+      "A": 66,
+      "B": 102,
+      "C": 440
+     },
+     "category_cap": {
+      "category_A_subsidy": 960.3462,
+      "total_subsidy": 4992.8502,
+      "category_A_share": 0.1923,
+      "cap": 0.2,
+      "within_cap": true
+     },
+     "access_demand_weighted_km_before": 4.4502,
+     "access_demand_weighted_km_after": 3.8718
+    }
+   },
+   "verification_identical": true
+  },
+  "equity": {
+   "redundancy_ids": {
+    "population": [
+     "KA-CAND-node-4323696595",
+     "KA-CAND-way-1364817958",
+     "KA-CAND-way-441922148",
+     "KA-CAND-node-11034261586",
+     "KA-CAND-node-13687786901",
+     "KA-CAND-node-1153301702",
+     "KA-CAND-node-2460057602",
+     "KA-CAND-way-249316512",
+     "KA-CAND-node-2870646529",
+     "KA-CAND-way-203376967",
+     "KA-CAND-way-166555930",
+     "KA-CAND-way-641877926",
+     "KA-CAND-node-1659143433",
+     "KA-CAND-way-1379373731",
+     "KA-CAND-node-3843092557",
+     "KA-CAND-node-6630708686",
+     "KA-CAND-node-2411168149",
+     "KA-CAND-node-4973027622",
+     "KA-CAND-way-1366275216",
+     "KA-CAND-way-779567215",
+     "KA-CAND-node-7708935639",
+     "KA-CAND-way-1389079310",
+     "KA-CAND-way-114930092",
+     "KA-CAND-node-2691548494",
+     "KA-CAND-node-3700800615",
+     "KA-CAND-way-161857719",
+     "KA-CAND-way-1003165850",
+     "KA-CAND-way-389087816",
+     "KA-CAND-node-3257578362",
+     "KA-CAND-node-1469303409",
+     "KA-CAND-node-12870272619"
+    ],
+    "place_type": [
+     "KA-CAND-way-1366275216",
+     "KA-CAND-node-1153301702",
+     "KA-CAND-way-166555930",
+     "KA-CAND-way-249316512",
+     "KA-CAND-node-3700800615",
+     "KA-CAND-way-1364817958",
+     "KA-CAND-way-203376967",
+     "KA-CAND-node-1659143433",
+     "KA-CAND-way-1184123148",
+     "KA-CAND-way-1465155651",
+     "KA-CAND-way-779567215",
+     "KA-CAND-node-4323696595",
+     "KA-CAND-way-114930092",
+     "KA-CAND-way-1389079310",
+     "KA-CAND-way-641877926",
+     "KA-CAND-node-6630708686",
+     "KA-CAND-way-1379373731",
+     "KA-CAND-node-1469303409"
+    ]
+   },
+   "measures": {
+    "population": {
+     "sites": 604,
+     "public_cost_inr_lakh": 4991.08,
+     "objective": 1.240532,
+     "corridor_gap_km_closed": 7291.9,
+     "corridor_gap_share_closed": 0.4071,
+     "urban_gap_cells_covered": 307,
+     "urban_gap_share_covered": 0.5263,
+     "underserved_settlements_reached": 3829,
+     "underserved_towns_cities_reached": 50,
+     "settlement_weight_share_reached": 0.3071,
+     "public_cost_per_settlement_reached": 1.303,
+     "sites_within_1km_of_grade_A_listing": 16,
+     "categories": {
+      "A": 68,
+      "B": 104,
+      "C": 432
+     },
+     "category_cap": {
+      "category_A_subsidy": 989.4476,
+      "total_subsidy": 4991.0796,
+      "category_A_share": 0.1982,
+      "cap": 0.2,
+      "within_cap": true
+     }
+    },
+    "place_type": {
+     "sites": 605,
+     "public_cost_inr_lakh": 4993.292,
+     "objective": 1.223354,
+     "corridor_gap_km_closed": 7283.8,
+     "corridor_gap_share_closed": 0.4067,
+     "urban_gap_cells_covered": 307,
+     "urban_gap_share_covered": 0.5263,
+     "underserved_settlements_reached": 3886,
+     "underserved_towns_cities_reached": 50,
+     "settlement_weight_share_reached": 0.2904,
+     "public_cost_per_settlement_reached": 1.285,
+     "sites_within_1km_of_grade_A_listing": 16,
+     "categories": {
+      "A": 68,
+      "B": 103,
+      "C": 434
+     },
+     "category_cap": {
+      "category_A_subsidy": 989.4476,
+      "total_subsidy": 4993.2916,
+      "category_A_share": 0.1982,
+      "cap": 0.2,
+      "within_cap": true
+     }
+    }
+   },
+   "verification_identical": true
+  }
+ },
+ "access_10km": {
+  "population": {
+   "run": "car_capable|all|f1.32",
+   "settlements_beyond": 13885,
+   "share_beyond": 0.5237,
+   "place_weighted_share_beyond": 0.5018,
+   "population_beyond": 26811009.0,
+   "population_share_beyond": 0.3783,
+   "population_raw_beyond": 26795681.0,
+   "population_raw_share_beyond": 0.3781
+  },
+  "population_raw": {
+   "run": "car_capable|all|f1.32",
+   "settlements_beyond": 13885,
+   "share_beyond": 0.5237,
+   "place_weighted_share_beyond": 0.5018,
+   "population_beyond": 26811009.0,
+   "population_share_beyond": 0.3783,
+   "population_raw_beyond": 26795681.0,
+   "population_raw_share_beyond": 0.3781
+  },
+  "place_type": {
+   "run": "car_capable|all|f1.32",
+   "settlements_beyond": 13885,
+   "share_beyond": 0.5237,
+   "place_weighted_share_beyond": 0.5018,
+   "population_beyond": 26811009.0,
+   "population_share_beyond": 0.3783,
+   "population_raw_beyond": 26795681.0,
+   "population_raw_share_beyond": 0.3781
+  },
+  "note": "Settlement counts and distances do not depend on the weighting; only weighted shares and rankings do."
+ },
+ "critical_sites": {
+  "top10_population": [
+   "KA-SUP-06089",
+   "KA-SUP-05915",
+   "KA-SUP-05670",
+   "KA-SUP-05748",
+   "KA-SUP-06051",
+   "KA-SUP-05741",
+   "KA-SUP-05723",
+   "KA-SUP-00959",
+   "KA-SUP-05717",
+   "KA-SUP-05919"
+  ],
+  "top10_place_type": [
+   "KA-SUP-05716",
+   "KA-SUP-05717",
+   "KA-SUP-00162",
+   "KA-SUP-05875",
+   "KA-SUP-05757",
+   "KA-SUP-06075",
+   "KA-SUP-06217",
+   "KA-SUP-05713",
+   "KA-SUP-00419",
+   "KA-SUP-05670"
+  ],
+  "top50_overlap": 26
+ },
+ "redundancy_pool": {
+  "population": 31,
+  "place_type": 18,
+  "common": 16
+ },
+ "baseline_preserved": {
+  "efficiency": false,
+  "equity": false,
+  "against": "git c7648ad:outputs/prediction/portfolio.json"
+ },
+ "holdout_backtest": {
+  "population": {
+   "verdict": "FAIL",
+   "ratio_planner_to_random": 1.4589,
+   "bootstrap_95ci": [
+    1.3952,
+    1.5179
+   ]
+  },
+  "population_raw": {
+   "verdict": "FAIL",
+   "ratio_planner_to_random": 1.4609,
+   "bootstrap_95ci": [
+    1.3972,
+    1.5203
+   ]
+  },
+  "place_type": {
+   "verdict": "FAIL",
+   "ratio_planner_to_random": 1.3726,
+   "bootstrap_95ci": [
+    1.3104,
+    1.4344
+   ]
+  },
+  "note": "The holdout rule was pre-registered with place-type weights; the population figure is a post-hoc check."
+ },
+ "engine_stamp": {
+  "config_sha256": "1135df6d18f749333d584a9edeb6dcfdfaecd7f236c393a1e5cf8ca04496d906",
+  "engine_code_sha256": "07f1b16c5f749a84340dcc9d292c2f122cad2df87b659a6373167b364cf2e7b9"
+ }
+}

@@ -1,0 +1,188 @@
+{
+  "builder": "src/maps/build_karnataka_charging_map.py",
+  "inputs": [
+    {
+      "key": "ocm_sites",
+      "path": "data/interim/S13_ocm_karnataka_poi_flat.csv",
+      "sha256": "f0d258d1a0a4e8b7f9cac443c6666b39e92f488a04c2fbb3984c2f846420a811",
+      "role": "OCM Karnataka sites (plotted)"
+    },
+    {
+      "key": "ocm_connections",
+      "path": "data/interim/S13_ocm_karnataka_connections_flat.csv",
+      "sha256": "b528b481e9ce03116c7296182be72f085eb556acc86c5c4638e84da3c0fb6a64",
+      "role": "OCM connectors per site (details panel)"
+    },
+    {
+      "key": "ocm_excluded",
+      "path": "data/interim/S13_ocm_excluded_outside_karnataka.csv",
+      "sha256": "fe37d70368080614eb5708865024659dd575d15fd999959cb8596250d6288c73",
+      "role": "Audit of 21 out-of-state OCM records (must not be plotted)"
+    },
+    {
+      "key": "ocm_raw",
+      "path": "data/raw/S13_ocm_karnataka_poi_polygon_2026-11-29.json",
+      "sha256": "a8f77469ce997e64dfec058ae9bd50edbe5963ba9dd77ad39396eb1f159cbddd",
+      "role": "Raw OCM API response (provenance check only; not parsed)"
+    },
+    {
+      "key": "osm_points",
+      "path": "data/processed/S11_karnataka_charger_inventory.csv",
+      "sha256": "7638a54e33e79da6ec05d558d0e58db1e5c96f433a1fe3db5826ca110fb13130",
+      "role": "OSM charging points, S11 inventory (plotted)"
+    },
+    {
+      "key": "districts_2011",
+      "path": "data/reference/district_boundaries/datameet maps master Districts-Census_2011.zip",
+      "sha256": "a5c3c7d308ae8d60232d3aa0904c3a4d5cec0774a71ba5f2158997af746e3d25",
+      "role": "Census 2011 district polygons (drawn)"
+    },
+    {
+      "key": "state_boundary",
+      "path": "data/processed/S23_karnataka_boundary_osm_admin.geojson",
+      "sha256": "bdb22d364c64a5f6f7487e50647be61a97a68c59ae89c16b150ee19a7c1c2759",
+      "role": "OSM Karnataka admin boundary (drawn; state filter check)"
+    },
+    {
+      "key": "district_names",
+      "path": "data/processed/S09_karnataka_district_indicators.csv",
+      "sha256": "ec4175a1eb76edd50f625ff56536749cde747da8cc62a5478790021b49b47b81",
+      "role": "Census 2011 code to current LGD district name and boundary notes"
+    }
+  ],
+  "records_in_inputs": {
+    "ocm_sites": 386,
+    "ocm_connections": 596,
+    "osm_points": 67
+  },
+  "records_plotted": {
+    "OCM": 386,
+    "OSM": 67
+  },
+  "ocm_connectors_shown": 596,
+  "exclusions": {
+    "ocm_upstream_out_of_state": {
+      "count": 21,
+      "audit_file": "data/interim/S13_ocm_excluded_outside_karnataka.csv",
+      "by_state_as_recorded": {
+        "Andhra Pradesh": 3,
+        "Maharashtra ": 1,
+        "Tamil Nadu": 13,
+        "Tamil Nadu ": 3,
+        "Telangana": 1
+      },
+      "note": "Present in the raw OCM response only; not in the site table; not plotted."
+    },
+    "excluded_by_map": []
+  },
+  "district_layer": {
+    "polygons": 30,
+    "vertices": 19790
+  },
+  "flags": {
+    "ocm_not_in_any_2011_district_polygon": [
+      "308716"
+    ],
+    "ocm_records_sharing_exact_coordinates": [
+      "308970",
+      "308971",
+      "309329",
+      "309330"
+    ],
+    "osm_records_sharing_exact_coordinates": [
+      "KA-OSM-N12534145133",
+      "KA-OSM-N12534184756"
+    ],
+    "osm_possible_duplicate_flagged_in_s11": [
+      "KA-OSM-N12534145133",
+      "KA-OSM-N12534184756",
+      "KA-OSM-N13277046524",
+      "KA-OSM-N13277046525"
+    ]
+  },
+  "cross_source_pairs_within_radius": {
+    "radius_m": 100.0,
+    "pairs": [
+      {
+        "ocm_id": "309349",
+        "osm_id": "KA-OSM-N9796873472",
+        "distance_m": 47.9
+      },
+      {
+        "ocm_id": "309319",
+        "osm_id": "KA-OSM-N12002046035",
+        "distance_m": 82.7
+      },
+      {
+        "ocm_id": "309317",
+        "osm_id": "KA-OSM-W1334165085",
+        "distance_m": 42.3
+      },
+      {
+        "ocm_id": "309186",
+        "osm_id": "KA-OSM-W1353053241",
+        "distance_m": 5.3
+      },
+      {
+        "ocm_id": "309151",
+        "osm_id": "KA-OSM-N11818587530",
+        "distance_m": 11.2
+      },
+      {
+        "ocm_id": "308992",
+        "osm_id": "KA-OSM-N11854233582",
+        "distance_m": 32.0
+      },
+      {
+        "ocm_id": "308978",
+        "osm_id": "KA-OSM-N11864351274",
+        "distance_m": 5.6
+      },
+      {
+        "ocm_id": "308898",
+        "osm_id": "KA-OSM-W1150511285",
+        "distance_m": 99.4
+      },
+      {
+        "ocm_id": "308893",
+        "osm_id": "KA-OSM-N12432219066",
+        "distance_m": 9.5
+      },
+      {
+        "ocm_id": "308799",
+        "osm_id": "KA-OSM-N12100028686",
+        "distance_m": 76.9
+      },
+      {
+        "ocm_id": "308663",
+        "osm_id": "KA-OSM-N12016136802",
+        "distance_m": 20.9
+      },
+      {
+        "ocm_id": "308649",
+        "osm_id": "KA-OSM-N13238855163",
+        "distance_m": 19.0
+      },
+      {
+        "ocm_id": "103616",
+        "osm_id": "KA-OSM-N9202909866",
+        "distance_m": 8.9
+      }
+    ],
+    "note": "Listed only; not merged; not verified as the same site."
+  },
+  "status_counts_ocm_as_reported": {
+    "Not Operational": 5,
+    "Operational": 379,
+    "Temporarily Unavailable": 2
+  },
+  "access_class_counts_osm": {
+    "public_tagged": 9,
+    "restricted_tagged": 6,
+    "unknown": 52
+  },
+  "outputs": {
+    "html": "karnataka_ev_charging_map_redesign.html",
+    "report": "karnataka_ev_charging_map_redesign_build_report.json"
+  }
+}

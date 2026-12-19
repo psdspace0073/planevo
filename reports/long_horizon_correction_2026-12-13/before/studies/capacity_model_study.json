@@ -1,0 +1,2575 @@
+{
+ "title": "Capacity model study: formulations, tests and selection",
+ "method": "    PYTHONPATH=src python -m evinfra.prediction.capacity_model_study            # writes outputs/capacity/...     PYTHONPATH=src python -m evinfra.prediction.capacity_model_study --check     PYTHONPATH=src python -m evinfra.prediction.capacity_model_study --force",
+ "observed_month": "2026-09",
+ "horizon": "2027-12",
+ "derived_constants": {
+  "sessions_per_month_e2w": 15.154,
+  "fast_sessions_per_month_e2w": 1.16,
+  "fast_share_of_sessions": 0.0765,
+  "public_share_two_wheeler": 0.42,
+  "fast_session_share_e2w": 0.1823,
+  "e2w_public_power_kw": 1.0327,
+  "peak_factor": {
+   "car": 1.2428,
+   "lev": 1.6441
+  },
+  "segment_demand_mix_kwh_day": {
+   "car_cab": 8866.4,
+   "car_private": 138059.0,
+   "e_auto": 11929.9,
+   "two_wheeler": 261050.6,
+   "two_wheeler_hire": 30099.8
+  }
+ },
+ "config_matches_derivation": true,
+ "variants": {
+  "definitions": {
+   "previous": "C = P x H x u x a x combined confidence (u = 0.05 observed average; working status in both a and the weight)",
+   "nameplate": "N = w x P x 24 (installed equipment; w = existence x public)",
+   "operational": "O = w x a x H x c x p (every available gun occupied every open hour at the power vehicles draw)",
+   "estimated_throughput": "T = N x u_obs (u_obs = 0.0199, BESCOM FY24 LT metered / listed rated kW over 24 h)",
+   "single_planning_u_0.10": "P x H x u x a x w with u = 0.10 (one percentage replaced by another)",
+   "single_planning_u_0.20": "P x H x u x a x w with u = 0.20",
+   "single_planning_u_0.30": "P x H x u x a x w with u = 0.30",
+   "layered_no_pooling": "layered, every gun queued alone (c = 1)",
+   "layered_no_vehicle_limit": "layered, guns deliver their rating (vehicle power does not limit)",
+   "layered": "SELECTED: Q = w x a x 24 x c x p x min(H/24, rho*(c)/k)"
+  },
+  "observed": {
+   "previous": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "capacity_kwh_day": 24671.8,
+     "demand_to_capacity": 5.955,
+     "new_gun_kwh_day": 43.94,
+     "additional_chargers": 2783
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "capacity_kwh_day": 6224.4,
+     "demand_to_capacity": 48.692,
+     "new_gun_kwh_day": 8.79,
+     "additional_chargers": 33780
+    }
+   },
+   "nameplate": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "capacity_kwh_day": 1508756.9,
+     "demand_to_capacity": 0.097,
+     "new_gun_kwh_day": 1440.0,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "capacity_kwh_day": 379228.5,
+     "demand_to_capacity": 0.799,
+     "new_gun_kwh_day": 288.0,
+     "additional_chargers": 0
+    }
+   },
+   "operational": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "capacity_kwh_day": 436023.4,
+     "demand_to_capacity": 0.337,
+     "new_gun_kwh_day": 377.56,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "capacity_kwh_day": 74268.4,
+     "demand_to_capacity": 4.081,
+     "new_gun_kwh_day": 15.55,
+     "additional_chargers": 14719
+    }
+   },
+   "estimated_throughput": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "capacity_kwh_day": 30024.3,
+     "demand_to_capacity": 4.894,
+     "new_gun_kwh_day": 28.66,
+     "additional_chargers": 4080
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "capacity_kwh_day": 7546.6,
+     "demand_to_capacity": 40.161,
+     "new_gun_kwh_day": 5.73,
+     "additional_chargers": 51566
+    }
+   },
+   "single_planning_u_0.10": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "capacity_kwh_day": 92075.7,
+     "demand_to_capacity": 1.596,
+     "new_gun_kwh_day": 87.88,
+     "additional_chargers": 625
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "capacity_kwh_day": 23143.4,
+     "demand_to_capacity": 13.096,
+     "new_gun_kwh_day": 17.58,
+     "additional_chargers": 15928
+    }
+   },
+   "single_planning_u_0.20": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "capacity_kwh_day": 184151.3,
+     "demand_to_capacity": 0.798,
+     "new_gun_kwh_day": 175.76,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "capacity_kwh_day": 46286.7,
+     "demand_to_capacity": 6.548,
+     "new_gun_kwh_day": 35.15,
+     "additional_chargers": 7306
+    }
+   },
+   "single_planning_u_0.30": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "capacity_kwh_day": 276227.0,
+     "demand_to_capacity": 0.532,
+     "new_gun_kwh_day": 263.64,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "capacity_kwh_day": 69430.1,
+     "demand_to_capacity": 4.365,
+     "new_gun_kwh_day": 52.73,
+     "additional_chargers": 4432
+    }
+   },
+   "layered_no_pooling": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "capacity_kwh_day": 140335.8,
+     "demand_to_capacity": 1.047,
+     "new_gun_kwh_day": 121.52,
+     "additional_chargers": 55
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "capacity_kwh_day": 18069.1,
+     "demand_to_capacity": 16.773,
+     "new_gun_kwh_day": 3.78,
+     "additional_chargers": 75356
+    }
+   },
+   "layered_no_vehicle_limit": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "capacity_kwh_day": 513286.7,
+     "demand_to_capacity": 0.286,
+     "new_gun_kwh_day": 282.84,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "capacity_kwh_day": 76050.6,
+     "demand_to_capacity": 3.985,
+     "new_gun_kwh_day": 11.76,
+     "additional_chargers": 19307
+    }
+   },
+   "layered": {
+    "car": {
+     "demand_kwh_day": 146925.4,
+     "capacity_kwh_day": 237749.5,
+     "demand_to_capacity": 0.618,
+     "new_gun_kwh_day": 121.52,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 303080.3,
+     "capacity_kwh_day": 24460.7,
+     "demand_to_capacity": 12.39,
+     "new_gun_kwh_day": 3.78,
+     "additional_chargers": 73666
+    }
+   }
+  },
+  "horizon_p50": {
+   "previous": {
+    "car": {
+     "demand_kwh_day": 252217.0,
+     "capacity_kwh_day": 24671.8,
+     "demand_to_capacity": 10.223,
+     "new_gun_kwh_day": 43.94,
+     "additional_chargers": 5179
+    },
+    "lev": {
+     "demand_kwh_day": 440320.7,
+     "capacity_kwh_day": 6224.4,
+     "demand_to_capacity": 70.741,
+     "new_gun_kwh_day": 8.79,
+     "additional_chargers": 49397
+    }
+   },
+   "nameplate": {
+    "car": {
+     "demand_kwh_day": 252217.0,
+     "capacity_kwh_day": 1508756.9,
+     "demand_to_capacity": 0.167,
+     "new_gun_kwh_day": 1440.0,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 440320.7,
+     "capacity_kwh_day": 379228.5,
+     "demand_to_capacity": 1.161,
+     "new_gun_kwh_day": 288.0,
+     "additional_chargers": 213
+    }
+   },
+   "operational": {
+    "car": {
+     "demand_kwh_day": 252217.0,
+     "capacity_kwh_day": 432471.0,
+     "demand_to_capacity": 0.583,
+     "new_gun_kwh_day": 373.79,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 440320.7,
+     "capacity_kwh_day": 74712.8,
+     "demand_to_capacity": 5.894,
+     "new_gun_kwh_day": 15.64,
+     "additional_chargers": 23378
+    }
+   },
+   "estimated_throughput": {
+    "car": {
+     "demand_kwh_day": 252217.0,
+     "capacity_kwh_day": 30024.3,
+     "demand_to_capacity": 8.4,
+     "new_gun_kwh_day": 28.66,
+     "additional_chargers": 7754
+    },
+    "lev": {
+     "demand_kwh_day": 440320.7,
+     "capacity_kwh_day": 7546.6,
+     "demand_to_capacity": 58.347,
+     "new_gun_kwh_day": 5.73,
+     "additional_chargers": 75512
+    }
+   },
+   "single_planning_u_0.10": {
+    "car": {
+     "demand_kwh_day": 252217.0,
+     "capacity_kwh_day": 92075.7,
+     "demand_to_capacity": 2.739,
+     "new_gun_kwh_day": 87.88,
+     "additional_chargers": 1823
+    },
+    "lev": {
+     "demand_kwh_day": 440320.7,
+     "capacity_kwh_day": 23143.4,
+     "demand_to_capacity": 19.026,
+     "new_gun_kwh_day": 17.58,
+     "additional_chargers": 23736
+    }
+   },
+   "single_planning_u_0.20": {
+    "car": {
+     "demand_kwh_day": 252217.0,
+     "capacity_kwh_day": 184151.3,
+     "demand_to_capacity": 1.37,
+     "new_gun_kwh_day": 175.76,
+     "additional_chargers": 388
+    },
+    "lev": {
+     "demand_kwh_day": 440320.7,
+     "capacity_kwh_day": 46286.7,
+     "demand_to_capacity": 9.513,
+     "new_gun_kwh_day": 35.15,
+     "additional_chargers": 11210
+    }
+   },
+   "single_planning_u_0.30": {
+    "car": {
+     "demand_kwh_day": 252217.0,
+     "capacity_kwh_day": 276227.0,
+     "demand_to_capacity": 0.913,
+     "new_gun_kwh_day": 263.64,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 440320.7,
+     "capacity_kwh_day": 69430.1,
+     "demand_to_capacity": 6.342,
+     "new_gun_kwh_day": 52.73,
+     "additional_chargers": 7035
+    }
+   },
+   "layered_no_pooling": {
+    "car": {
+     "demand_kwh_day": 252217.0,
+     "capacity_kwh_day": 139192.5,
+     "demand_to_capacity": 1.812,
+     "new_gun_kwh_day": 120.31,
+     "additional_chargers": 940
+    },
+    "lev": {
+     "demand_kwh_day": 440320.7,
+     "capacity_kwh_day": 18177.2,
+     "demand_to_capacity": 24.224,
+     "new_gun_kwh_day": 3.8,
+     "additional_chargers": 110948
+    }
+   },
+   "layered_no_vehicle_limit": {
+    "car": {
+     "demand_kwh_day": 252217.0,
+     "capacity_kwh_day": 513286.7,
+     "demand_to_capacity": 0.491,
+     "new_gun_kwh_day": 282.84,
+     "additional_chargers": 0
+    },
+    "lev": {
+     "demand_kwh_day": 440320.7,
+     "capacity_kwh_day": 76050.6,
+     "demand_to_capacity": 5.79,
+     "new_gun_kwh_day": 11.76,
+     "additional_chargers": 30978
+    }
+   },
+   "layered": {
+    "car": {
+     "demand_kwh_day": 252217.0,
+     "capacity_kwh_day": 235716.0,
+     "demand_to_capacity": 1.07,
+     "new_gun_kwh_day": 120.31,
+     "additional_chargers": 138
+    },
+    "lev": {
+     "demand_kwh_day": 440320.7,
+     "capacity_kwh_day": 24607.1,
+     "demand_to_capacity": 17.894,
+     "new_gun_kwh_day": 3.8,
+     "additional_chargers": 109259
+    }
+   }
+  }
+ },
+ "layered_measures_observed": {
+  "car": {
+   "nameplate_kwh_day": 1508756.9,
+   "operational_kwh_day": 436023.4,
+   "practical_kwh_day": 237749.5,
+   "estimated_throughput_kwh_day": 30024.3,
+   "implied_utilisation_of_nameplate": 0.0974,
+   "implied_occupancy_of_operational": 0.337,
+   "demand_to_estimated_throughput": 4.894,
+   "band": "within practical capacity",
+   "requirement_reading": "n_min = guns needed to serve demand at the planning service standard",
+   "additional_chargers_before_viability_floor": 85,
+   "build_window": "n_min to n_viable",
+   "demand_kwh_day": 146925.4
+  },
+  "lev": {
+   "nameplate_kwh_day": 379228.5,
+   "operational_kwh_day": 74268.4,
+   "practical_kwh_day": 24460.7,
+   "estimated_throughput_kwh_day": 7546.6,
+   "implied_utilisation_of_nameplate": 0.7992,
+   "implied_occupancy_of_operational": 4.0809,
+   "demand_to_estimated_throughput": 40.161,
+   "band": "exceeds operational capacity",
+   "requirement_reading": "not a build count: demand exceeds what listed chargers could deliver even if every available gun were occupied every open hour; the demand estimate (public share = stated main location), the inventory, or unlisted public supply must be checked first",
+   "additional_chargers_before_viability_floor": 10376,
+   "build_window": "empty: fewer chargers than n_min already fall below the viability utilisation",
+   "demand_kwh_day": 303080.3
+  }
+ },
+ "layered_measures_horizon": {
+  "car": {
+   "nameplate_kwh_day": 1508756.9,
+   "operational_kwh_day": 432471.0,
+   "practical_kwh_day": 235716.0,
+   "estimated_throughput_kwh_day": 30024.3,
+   "implied_utilisation_of_nameplate": 0.1672,
+   "implied_occupancy_of_operational": 0.5832,
+   "demand_to_estimated_throughput": 8.4,
+   "band": "above practical capacity",
+   "requirement_reading": "n_min = guns needed to serve demand at the planning service standard",
+   "additional_chargers_before_viability_floor": 898,
+   "build_window": "n_min to n_viable",
+   "demand_kwh_day": 252217.0,
+   "additional_chargers": 138
+  },
+  "lev": {
+   "nameplate_kwh_day": 379228.5,
+   "operational_kwh_day": 74712.8,
+   "practical_kwh_day": 24607.1,
+   "estimated_throughput_kwh_day": 7546.6,
+   "implied_utilisation_of_nameplate": 1.1611,
+   "implied_occupancy_of_operational": 5.8935,
+   "demand_to_estimated_throughput": 58.347,
+   "band": "exceeds operational capacity",
+   "requirement_reading": "not a build count: demand exceeds what listed chargers could deliver even if every available gun were occupied every open hour; the demand estimate (public share = stated main location), the inventory, or unlisted public supply must be checked first",
+   "additional_chargers_before_viability_floor": 15670,
+   "build_window": "empty: fewer chargers than n_min already fall below the viability utilisation",
+   "demand_kwh_day": 440320.7,
+   "additional_chargers": 109259
+  }
+ },
+ "overlap_of_previous_factors": {
+  "lev_rated_kw_public_listings": 19286.7,
+  "previous_lev_capacity_share_of_24h_nameplate": 0.0134,
+  "lev_demand_share_of_24h_nameplate": 0.6548,
+  "lev_demand_to_previous_capacity": 48.692,
+  "factors": "u 0.05 x H/24 0.75 x a 0.8137 x combined confidence (median 0.44, of which working 0.7 repeats a)"
+ },
+ "bescom_fy24_car_test": {
+  "scope": "BESCOM units 525, 526, 533, 535, 542;630, 548, 631; fleet at 2023-10 (FY24 midpoint); sites listed Oct 2025 (BEE) and later",
+  "metered_lt_kwh_day_all_vehicles": 24767,
+  "metered_lt_plus_ht_kwh_day": 120521,
+  "car_public_demand_kwh_day_engine": 27277.4,
+  "car_nameplate_kwh_day_all_listings": 1358089.4,
+  "metered_lt_share_of_car_nameplate": 0.0182,
+  "engine_demand_share_of_car_nameplate": 0.0201,
+  "demand_to_metered_lt": 1.101,
+  "previous_capacity_central_kwh_day": 15726.1,
+  "previous_capacity_to_metered_lt": 0.635,
+  "layered_measures_central_kwh_day": {
+   "nameplate": 966826.0,
+   "operational": 286099.2,
+   "practical": 177128.9
+  },
+  "layered_practical_to_metered_lt": 7.152,
+  "service_wait_probability_floor": 0.01,
+  "reading": "Metered LT energy is a lower bound on what listed car-capable chargers already deliver (it also holds LEV and excludes chargers on host connections). A capacity measure below it contradicts observation. The previous central 'capacity' is below metered LT energy; layered practical capacity is above it at the base service standard. service_wait_probability_floor = the strictest busy-hour wait standard (all listings) whose practical capacity still covers metered LT energy: a consistency bound, not a fitted value."
+ },
+ "sensitivity_grid": {
+  "axes": {
+   "service": [
+    "low",
+    "base",
+    "high"
+   ],
+   "power": [
+    "low",
+    "base",
+    "high"
+   ],
+   "capacity_scenario": [
+    "low",
+    "central",
+    "high"
+   ],
+   "hours": [
+    "low",
+    "base",
+    "high"
+   ]
+  },
+  "runs": 81,
+  "summary": {
+   "car": {
+    "min": 0,
+    "median": 0,
+    "max": 3087,
+    "bands": {
+     "exceeds operational capacity": 12,
+     "above practical capacity": 24,
+     "within practical capacity": 45
+    },
+    "swing_by_assumption": {
+     "capacity_scenario": {
+      "median_by_level": {
+       "low": 865,
+       "central": 0,
+       "high": 0
+      },
+      "swing": 865
+     },
+     "service": {
+      "median_by_level": {
+       "low": 353,
+       "base": 13,
+       "high": 0
+      },
+      "swing": 353
+     },
+     "power": {
+      "median_by_level": {
+       "low": 138,
+       "base": 138,
+       "high": 0
+      },
+      "swing": 138
+     },
+     "hours": {
+      "median_by_level": {
+       "low": 0,
+       "base": 0,
+       "high": 0
+      },
+      "swing": 0
+     }
+    }
+   },
+   "lev": {
+    "min": 14345,
+    "median": 98814,
+    "max": 339123,
+    "bands": {
+     "exceeds operational capacity": 81
+    },
+    "swing_by_assumption": {
+     "power": {
+      "median_by_level": {
+       "low": 146171,
+       "base": 109259,
+       "high": 30978
+      },
+      "swing": 115193
+     },
+     "service": {
+      "median_by_level": {
+       "low": 165984,
+       "base": 109259,
+       "high": 63912
+      },
+      "swing": 102072
+     },
+     "capacity_scenario": {
+      "median_by_level": {
+       "low": 132468,
+       "central": 86060,
+       "high": 80074
+      },
+      "swing": 52394
+     },
+     "hours": {
+      "median_by_level": {
+       "low": 99025,
+       "base": 98814,
+       "high": 98814
+      },
+      "swing": 211
+     }
+    }
+   }
+  },
+  "rows": [
+   {
+    "service": "low",
+    "power": "low",
+    "capacity_scenario": "low",
+    "hours": "low",
+    "car_additional": 3087,
+    "lev_additional": 339123,
+    "car_demand_to_practical": 2.824,
+    "lev_demand_to_practical": 39.625,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "low",
+    "capacity_scenario": "low",
+    "hours": "base",
+    "car_additional": 2912,
+    "lev_additional": 338804,
+    "car_demand_to_practical": 2.559,
+    "lev_demand_to_practical": 38.233,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "low",
+    "capacity_scenario": "low",
+    "hours": "high",
+    "car_additional": 2912,
+    "lev_additional": 338804,
+    "car_demand_to_practical": 2.559,
+    "lev_demand_to_practical": 38.233,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "low",
+    "capacity_scenario": "central",
+    "hours": "low",
+    "car_additional": 892,
+    "lev_additional": 221631,
+    "car_demand_to_practical": 1.396,
+    "lev_demand_to_practical": 31.254,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "low",
+    "capacity_scenario": "central",
+    "hours": "base",
+    "car_additional": 700,
+    "lev_additional": 221352,
+    "car_demand_to_practical": 1.286,
+    "lev_demand_to_practical": 30.107,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "low",
+    "capacity_scenario": "central",
+    "hours": "high",
+    "car_additional": 700,
+    "lev_additional": 221352,
+    "car_demand_to_practical": 1.286,
+    "lev_demand_to_practical": 30.107,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "low",
+    "capacity_scenario": "high",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 209049,
+    "car_demand_to_practical": 0.96,
+    "lev_demand_to_practical": 21.427,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "low",
+    "capacity_scenario": "high",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 208646,
+    "car_demand_to_practical": 0.891,
+    "lev_demand_to_practical": 20.617,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "low",
+    "capacity_scenario": "high",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 208646,
+    "car_demand_to_practical": 0.891,
+    "lev_demand_to_practical": 20.617,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "base",
+    "capacity_scenario": "low",
+    "hours": "low",
+    "car_additional": 3087,
+    "lev_additional": 254990,
+    "car_demand_to_practical": 2.824,
+    "lev_demand_to_practical": 30.043,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "base",
+    "capacity_scenario": "low",
+    "hours": "base",
+    "car_additional": 2912,
+    "lev_additional": 254670,
+    "car_demand_to_practical": 2.559,
+    "lev_demand_to_practical": 28.987,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "base",
+    "capacity_scenario": "low",
+    "hours": "high",
+    "car_additional": 2912,
+    "lev_additional": 254670,
+    "car_demand_to_practical": 2.559,
+    "lev_demand_to_practical": 28.987,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "base",
+    "capacity_scenario": "central",
+    "hours": "low",
+    "car_additional": 892,
+    "lev_additional": 166263,
+    "car_demand_to_practical": 1.396,
+    "lev_demand_to_practical": 23.696,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "base",
+    "capacity_scenario": "central",
+    "hours": "base",
+    "car_additional": 700,
+    "lev_additional": 165984,
+    "car_demand_to_practical": 1.286,
+    "lev_demand_to_practical": 22.826,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "base",
+    "capacity_scenario": "central",
+    "hours": "high",
+    "car_additional": 700,
+    "lev_additional": 165984,
+    "car_demand_to_practical": 1.286,
+    "lev_demand_to_practical": 22.826,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "base",
+    "capacity_scenario": "high",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 156371,
+    "car_demand_to_practical": 0.96,
+    "lev_demand_to_practical": 16.823,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "base",
+    "capacity_scenario": "high",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 155988,
+    "car_demand_to_practical": 0.891,
+    "lev_demand_to_practical": 16.196,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "base",
+    "capacity_scenario": "high",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 155988,
+    "car_demand_to_practical": 0.891,
+    "lev_demand_to_practical": 16.196,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "high",
+    "capacity_scenario": "low",
+    "hours": "low",
+    "car_additional": 524,
+    "lev_additional": 76567,
+    "car_demand_to_practical": 1.347,
+    "lev_demand_to_practical": 9.721,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "high",
+    "capacity_scenario": "low",
+    "hours": "base",
+    "car_additional": 353,
+    "lev_additional": 76247,
+    "car_demand_to_practical": 1.21,
+    "lev_demand_to_practical": 9.379,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "high",
+    "capacity_scenario": "low",
+    "hours": "high",
+    "car_additional": 353,
+    "lev_additional": 76247,
+    "car_demand_to_practical": 1.21,
+    "lev_demand_to_practical": 9.379,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "high",
+    "capacity_scenario": "central",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 48841,
+    "car_demand_to_practical": 0.639,
+    "lev_demand_to_practical": 7.667,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "high",
+    "capacity_scenario": "central",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 48562,
+    "car_demand_to_practical": 0.586,
+    "lev_demand_to_practical": 7.386,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "high",
+    "capacity_scenario": "central",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 48562,
+    "car_demand_to_practical": 0.586,
+    "lev_demand_to_practical": 7.386,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "high",
+    "capacity_scenario": "high",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 44243,
+    "car_demand_to_practical": 0.442,
+    "lev_demand_to_practical": 5.632,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "high",
+    "capacity_scenario": "high",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 43883,
+    "car_demand_to_practical": 0.409,
+    "lev_demand_to_practical": 5.428,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "low",
+    "power": "high",
+    "capacity_scenario": "high",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 43883,
+    "car_demand_to_practical": 0.409,
+    "lev_demand_to_practical": 5.428,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "low",
+    "capacity_scenario": "low",
+    "hours": "low",
+    "car_additional": 1831,
+    "lev_additional": 224419,
+    "car_demand_to_practical": 2.351,
+    "lev_demand_to_practical": 30.855,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "low",
+    "capacity_scenario": "low",
+    "hours": "base",
+    "car_additional": 1678,
+    "lev_additional": 224150,
+    "car_demand_to_practical": 2.112,
+    "lev_demand_to_practical": 29.791,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "low",
+    "capacity_scenario": "low",
+    "hours": "high",
+    "car_additional": 1678,
+    "lev_additional": 224150,
+    "car_demand_to_practical": 2.112,
+    "lev_demand_to_practical": 29.791,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "low",
+    "capacity_scenario": "central",
+    "hours": "low",
+    "car_additional": 314,
+    "lev_additional": 146405,
+    "car_demand_to_practical": 1.176,
+    "lev_demand_to_practical": 24.489,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "low",
+    "capacity_scenario": "central",
+    "hours": "base",
+    "car_additional": 138,
+    "lev_additional": 146171,
+    "car_demand_to_practical": 1.07,
+    "lev_demand_to_practical": 23.602,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "low",
+    "capacity_scenario": "central",
+    "hours": "high",
+    "car_additional": 138,
+    "lev_additional": 146171,
+    "car_demand_to_practical": 1.07,
+    "lev_demand_to_practical": 23.602,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "low",
+    "capacity_scenario": "high",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 137546,
+    "car_demand_to_practical": 0.807,
+    "lev_demand_to_practical": 16.915,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "low",
+    "capacity_scenario": "high",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 137180,
+    "car_demand_to_practical": 0.739,
+    "lev_demand_to_practical": 16.228,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "low",
+    "capacity_scenario": "high",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 137180,
+    "car_demand_to_practical": 0.739,
+    "lev_demand_to_practical": 16.228,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "base",
+    "capacity_scenario": "low",
+    "hours": "low",
+    "car_additional": 1831,
+    "lev_additional": 168330,
+    "car_demand_to_practical": 2.351,
+    "lev_demand_to_practical": 23.393,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "base",
+    "capacity_scenario": "low",
+    "hours": "base",
+    "car_additional": 1678,
+    "lev_additional": 168061,
+    "car_demand_to_practical": 2.112,
+    "lev_demand_to_practical": 22.587,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "base",
+    "capacity_scenario": "low",
+    "hours": "high",
+    "car_additional": 1678,
+    "lev_additional": 168061,
+    "car_demand_to_practical": 2.112,
+    "lev_demand_to_practical": 22.587,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "base",
+    "capacity_scenario": "central",
+    "hours": "low",
+    "car_additional": 314,
+    "lev_additional": 109493,
+    "car_demand_to_practical": 1.176,
+    "lev_demand_to_practical": 18.567,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "base",
+    "capacity_scenario": "central",
+    "hours": "base",
+    "car_additional": 138,
+    "lev_additional": 109259,
+    "car_demand_to_practical": 1.07,
+    "lev_demand_to_practical": 17.894,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "base",
+    "capacity_scenario": "central",
+    "hours": "high",
+    "car_additional": 138,
+    "lev_additional": 109259,
+    "car_demand_to_practical": 1.07,
+    "lev_demand_to_practical": 17.894,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "base",
+    "capacity_scenario": "high",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 102465,
+    "car_demand_to_practical": 0.807,
+    "lev_demand_to_practical": 13.241,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "base",
+    "capacity_scenario": "high",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 102123,
+    "car_demand_to_practical": 0.739,
+    "lev_demand_to_practical": 12.72,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "base",
+    "capacity_scenario": "high",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 102123,
+    "car_demand_to_practical": 0.739,
+    "lev_demand_to_practical": 12.72,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "high",
+    "capacity_scenario": "low",
+    "hours": "low",
+    "car_additional": 164,
+    "lev_additional": 49381,
+    "car_demand_to_practical": 1.137,
+    "lev_demand_to_practical": 7.569,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "high",
+    "capacity_scenario": "low",
+    "hours": "base",
+    "car_additional": 13,
+    "lev_additional": 49112,
+    "car_demand_to_practical": 1.01,
+    "lev_demand_to_practical": 7.308,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "high",
+    "capacity_scenario": "low",
+    "hours": "high",
+    "car_additional": 13,
+    "lev_additional": 49112,
+    "car_demand_to_practical": 1.01,
+    "lev_demand_to_practical": 7.308,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "high",
+    "capacity_scenario": "central",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 31212,
+    "car_demand_to_practical": 0.543,
+    "lev_demand_to_practical": 6.007,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "high",
+    "capacity_scenario": "central",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 30978,
+    "car_demand_to_practical": 0.491,
+    "lev_demand_to_practical": 5.79,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "high",
+    "capacity_scenario": "central",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 30978,
+    "car_demand_to_practical": 0.491,
+    "lev_demand_to_practical": 5.79,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "high",
+    "capacity_scenario": "high",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 27763,
+    "car_demand_to_practical": 0.375,
+    "lev_demand_to_practical": 4.427,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "high",
+    "capacity_scenario": "high",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 27442,
+    "car_demand_to_practical": 0.342,
+    "lev_demand_to_practical": 4.259,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "base",
+    "power": "high",
+    "capacity_scenario": "high",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 27442,
+    "car_demand_to_practical": 0.342,
+    "lev_demand_to_practical": 4.259,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "low",
+    "capacity_scenario": "low",
+    "hours": "low",
+    "car_additional": 865,
+    "lev_additional": 132679,
+    "car_demand_to_practical": 1.825,
+    "lev_demand_to_practical": 21.466,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "low",
+    "capacity_scenario": "low",
+    "hours": "base",
+    "car_additional": 716,
+    "lev_additional": 132468,
+    "car_demand_to_practical": 1.599,
+    "lev_demand_to_practical": 20.789,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "low",
+    "capacity_scenario": "low",
+    "hours": "high",
+    "car_additional": 716,
+    "lev_additional": 132468,
+    "car_demand_to_practical": 1.599,
+    "lev_demand_to_practical": 20.789,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "low",
+    "capacity_scenario": "central",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 86244,
+    "car_demand_to_practical": 0.94,
+    "lev_demand_to_practical": 17.152,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "low",
+    "capacity_scenario": "central",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 86060,
+    "car_demand_to_practical": 0.823,
+    "lev_demand_to_practical": 16.581,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "low",
+    "capacity_scenario": "central",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 86060,
+    "car_demand_to_practical": 0.823,
+    "lev_demand_to_practical": 16.581,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "low",
+    "capacity_scenario": "high",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 80416,
+    "car_demand_to_practical": 0.644,
+    "lev_demand_to_practical": 12.02,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "low",
+    "capacity_scenario": "high",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 80074,
+    "car_demand_to_practical": 0.567,
+    "lev_demand_to_practical": 11.482,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "low",
+    "capacity_scenario": "high",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 80074,
+    "car_demand_to_practical": 0.567,
+    "lev_demand_to_practical": 11.482,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "base",
+    "capacity_scenario": "low",
+    "hours": "low",
+    "car_additional": 865,
+    "lev_additional": 99025,
+    "car_demand_to_practical": 1.825,
+    "lev_demand_to_practical": 16.275,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "base",
+    "capacity_scenario": "low",
+    "hours": "base",
+    "car_additional": 716,
+    "lev_additional": 98814,
+    "car_demand_to_practical": 1.599,
+    "lev_demand_to_practical": 15.762,
+    "car_band": "exceeds operational capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "base",
+    "capacity_scenario": "low",
+    "hours": "high",
+    "car_additional": 716,
+    "lev_additional": 98814,
+    "car_demand_to_practical": 1.599,
+    "lev_demand_to_practical": 15.762,
+    "car_band": "above practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "base",
+    "capacity_scenario": "central",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 64096,
+    "car_demand_to_practical": 0.94,
+    "lev_demand_to_practical": 13.004,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "base",
+    "capacity_scenario": "central",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 63912,
+    "car_demand_to_practical": 0.823,
+    "lev_demand_to_practical": 12.571,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "base",
+    "capacity_scenario": "central",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 63912,
+    "car_demand_to_practical": 0.823,
+    "lev_demand_to_practical": 12.571,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "base",
+    "capacity_scenario": "high",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 59401,
+    "car_demand_to_practical": 0.644,
+    "lev_demand_to_practical": 9.365,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "base",
+    "capacity_scenario": "high",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 59091,
+    "car_demand_to_practical": 0.567,
+    "lev_demand_to_practical": 8.973,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "base",
+    "capacity_scenario": "high",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 59091,
+    "car_demand_to_practical": 0.567,
+    "lev_demand_to_practical": 8.973,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "high",
+    "capacity_scenario": "low",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 27656,
+    "car_demand_to_practical": 0.897,
+    "lev_demand_to_practical": 5.266,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "high",
+    "capacity_scenario": "low",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 27445,
+    "car_demand_to_practical": 0.775,
+    "lev_demand_to_practical": 5.1,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "high",
+    "capacity_scenario": "low",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 27445,
+    "car_demand_to_practical": 0.775,
+    "lev_demand_to_practical": 5.1,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "high",
+    "capacity_scenario": "central",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 17128,
+    "car_demand_to_practical": 0.44,
+    "lev_demand_to_practical": 4.208,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "high",
+    "capacity_scenario": "central",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 16944,
+    "car_demand_to_practical": 0.382,
+    "lev_demand_to_practical": 4.068,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "high",
+    "capacity_scenario": "central",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 16944,
+    "car_demand_to_practical": 0.382,
+    "lev_demand_to_practical": 4.068,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "high",
+    "capacity_scenario": "high",
+    "hours": "low",
+    "car_additional": 0,
+    "lev_additional": 14630,
+    "car_demand_to_practical": 0.303,
+    "lev_demand_to_practical": 3.124,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "high",
+    "capacity_scenario": "high",
+    "hours": "base",
+    "car_additional": 0,
+    "lev_additional": 14345,
+    "car_demand_to_practical": 0.265,
+    "lev_demand_to_practical": 3.0,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   },
+   {
+    "service": "high",
+    "power": "high",
+    "capacity_scenario": "high",
+    "hours": "high",
+    "car_additional": 0,
+    "lev_additional": 14345,
+    "car_demand_to_practical": 0.265,
+    "lev_demand_to_practical": 3.0,
+    "car_band": "within practical capacity",
+    "lev_band": "exceeds operational capacity"
+   }
+  ]
+ },
+ "units": {
+  "observed_utilisation": {
+   "capacity_gap_counts": {
+    "car": {
+     "verify first (short in CENTRAL and LOW only)": 14,
+     "short in all scenarios (short even with HIGH capacity)": 12,
+     "at risk (short only in LOW capacity)": 3
+    },
+    "lev": {
+     "short in all scenarios (short even with HIGH capacity)": 29
+    }
+   },
+   "region_state_counts": {
+    "car": {
+     "Emerging shortage": 10,
+     "Critical shortage": 12,
+     "Growth zone": 3,
+     "Existing shortage": 2,
+     "Possible mismatch": 2
+    },
+    "lev": {
+     "Emerging shortage": 13,
+     "Critical shortage": 12,
+     "Possible mismatch": 2,
+     "Existing shortage": 2
+    }
+   },
+   "capacity_band_counts": null,
+   "requirement_car_family_base": {
+    "norm_sites_corridor_plus_urban": 1942,
+    "energy_additional_car_chargers_2027_12": 5119,
+    "requirement_2027_12": 5119,
+    "binding_2027_12": "energy",
+    "requirement_2030_12": 19890
+   },
+   "rows": {
+    "524": {
+     "name": "Bagalkote",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Emerging shortage",
+      "lev": "Emerging shortage"
+     }
+    },
+    "525": {
+     "name": "Bengaluru Urban",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Emerging shortage"
+     }
+    },
+    "526": {
+     "name": "Bengaluru Rural",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Emerging shortage"
+     }
+    },
+    "527": {
+     "name": "Belagavi",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Emerging shortage",
+      "lev": "Emerging shortage"
+     }
+    },
+    "528;738": {
+     "name": "Ballari + Vijayanagar",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Critical shortage"
+     }
+    },
+    "529": {
+     "name": "Bidar",
+     "capacity_gap": {
+      "car": "at risk (short only in LOW capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Emerging shortage"
+     }
+    },
+    "530": {
+     "name": "Vijayapura",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Emerging shortage",
+      "lev": "Emerging shortage"
+     }
+    },
+    "531": {
+     "name": "Chamarajanagara",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Emerging shortage",
+      "lev": "Critical shortage"
+     }
+    },
+    "532": {
+     "name": "Chikkamagaluru",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Emerging shortage"
+     }
+    },
+    "533": {
+     "name": "Chitradurga",
+     "capacity_gap": {
+      "car": "at risk (short only in LOW capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Critical shortage"
+     }
+    },
+    "534": {
+     "name": "Dakshina Kannada",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Existing shortage",
+      "lev": "Possible mismatch"
+     }
+    },
+    "535": {
+     "name": "Davangere",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Critical shortage"
+     }
+    },
+    "536": {
+     "name": "Dharwad",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Existing shortage",
+      "lev": "Existing shortage"
+     }
+    },
+    "537": {
+     "name": "Gadag",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Possible mismatch",
+      "lev": "Existing shortage"
+     }
+    },
+    "538": {
+     "name": "Kalaburagi",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Critical shortage"
+     }
+    },
+    "539": {
+     "name": "Hassan",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Emerging shortage",
+      "lev": "Critical shortage"
+     }
+    },
+    "540": {
+     "name": "Haveri",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Emerging shortage",
+      "lev": "Critical shortage"
+     }
+    },
+    "541": {
+     "name": "Kodagu",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Emerging shortage",
+      "lev": "Emerging shortage"
+     }
+    },
+    "542;630": {
+     "name": "Kolar + Chikkaballapura",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Emerging shortage",
+      "lev": "Critical shortage"
+     }
+    },
+    "543": {
+     "name": "Koppal",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Possible mismatch",
+      "lev": "Possible mismatch"
+     }
+    },
+    "544": {
+     "name": "Mandya",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Emerging shortage",
+      "lev": "Critical shortage"
+     }
+    },
+    "545": {
+     "name": "Mysuru",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Critical shortage"
+     }
+    },
+    "546": {
+     "name": "Raichur",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Emerging shortage"
+     }
+    },
+    "547": {
+     "name": "Shivamogga",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Critical shortage"
+     }
+    },
+    "548": {
+     "name": "Tumakuru",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Critical shortage"
+     }
+    },
+    "549": {
+     "name": "Udupi",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Emerging shortage"
+     }
+    },
+    "550": {
+     "name": "Uttara Kannada",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Emerging shortage",
+      "lev": "Emerging shortage"
+     }
+    },
+    "631": {
+     "name": "Ramanagara",
+     "capacity_gap": {
+      "car": "at risk (short only in LOW capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Emerging shortage"
+     }
+    },
+    "635": {
+     "name": "Yadgir",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Emerging shortage"
+     }
+    }
+   }
+  },
+  "layered": {
+   "capacity_gap_counts": {
+    "car": {
+     "sufficient in all scenarios": 20,
+     "at risk (short only in LOW capacity)": 6,
+     "verify first (short in CENTRAL and LOW only)": 1,
+     "short in all scenarios (short even with HIGH capacity)": 2
+    },
+    "lev": {
+     "short in all scenarios (short even with HIGH capacity)": 29
+    }
+   },
+   "region_state_counts": {
+    "car": {
+     "Growth zone": 13,
+     "Imminent risk": 10,
+     "Existing shortage": 1,
+     "Busy, served": 1,
+     "Low priority": 2,
+     "Critical shortage": 2
+    },
+    "lev": {
+     "Unknown (listed inventory cannot carry demand)": 27,
+     "Emerging shortage": 1,
+     "Critical shortage": 1
+    }
+   },
+   "capacity_band_counts": {
+    "car": {
+     "below viability utilisation": 23,
+     "within practical capacity": 3,
+     "above practical capacity": 3
+    },
+    "lev": {
+     "exceeds operational capacity": 29
+    }
+   },
+   "requirement_car_family_base": {
+    "norm_sites_corridor_plus_urban": 1942,
+    "energy_additional_car_chargers_2027_12": 412,
+    "requirement_2027_12": 1942,
+    "binding_2027_12": "norm",
+    "requirement_2030_12": 5648
+   },
+   "rows": {
+    "524": {
+     "name": "Bagalkote",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0222,
+      "lev": 1.4661
+     }
+    },
+    "525": {
+     "name": "Bengaluru Urban",
+     "capacity_gap": {
+      "car": "at risk (short only in LOW capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Imminent risk",
+      "lev": "Emerging shortage"
+     },
+     "capacity_band": {
+      "car": "within practical capacity",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.1392,
+      "lev": 0.5292
+     }
+    },
+    "526": {
+     "name": "Bengaluru Rural",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Imminent risk",
+      "lev": "Critical shortage"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0453,
+      "lev": 0.5406
+     }
+    },
+    "527": {
+     "name": "Belagavi",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0299,
+      "lev": 2.0752
+     }
+    },
+    "528;738": {
+     "name": "Ballari + Vijayanagar",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Imminent risk",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0408,
+      "lev": 2.0922
+     }
+    },
+    "529": {
+     "name": "Bidar",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0118,
+      "lev": 1.1795
+     }
+    },
+    "530": {
+     "name": "Vijayapura",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0273,
+      "lev": 1.9756
+     }
+    },
+    "531": {
+     "name": "Chamarajanagara",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0177,
+      "lev": 2.7691
+     }
+    },
+    "532": {
+     "name": "Chikkamagaluru",
+     "capacity_gap": {
+      "car": "at risk (short only in LOW capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Imminent risk",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "within practical capacity",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.1097,
+      "lev": 1.3427
+     }
+    },
+    "533": {
+     "name": "Chitradurga",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0104,
+      "lev": 2.3357
+     }
+    },
+    "534": {
+     "name": "Dakshina Kannada",
+     "capacity_gap": {
+      "car": "verify first (short in CENTRAL and LOW only)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Existing shortage",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "above practical capacity",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.1522,
+      "lev": 1.4803
+     }
+    },
+    "535": {
+     "name": "Davangere",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Imminent risk",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0603,
+      "lev": 2.6892
+     }
+    },
+    "536": {
+     "name": "Dharwad",
+     "capacity_gap": {
+      "car": "at risk (short only in LOW capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Busy, served",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0574,
+      "lev": 4.1976
+     }
+    },
+    "537": {
+     "name": "Gadag",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Low priority",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0295,
+      "lev": 2.5404
+     }
+    },
+    "538": {
+     "name": "Kalaburagi",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Imminent risk",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0411,
+      "lev": 3.6045
+     }
+    },
+    "539": {
+     "name": "Hassan",
+     "capacity_gap": {
+      "car": "at risk (short only in LOW capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0404,
+      "lev": 2.9005
+     }
+    },
+    "540": {
+     "name": "Haveri",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0169,
+      "lev": 2.1046
+     }
+    },
+    "541": {
+     "name": "Kodagu",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.037,
+      "lev": 1.0199
+     }
+    },
+    "542;630": {
+     "name": "Kolar + Chikkaballapura",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0351,
+      "lev": 2.2981
+     }
+    },
+    "543": {
+     "name": "Koppal",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Low priority",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.02,
+      "lev": 1.1642
+     }
+    },
+    "544": {
+     "name": "Mandya",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0316,
+      "lev": 3.579
+     }
+    },
+    "545": {
+     "name": "Mysuru",
+     "capacity_gap": {
+      "car": "at risk (short only in LOW capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Imminent risk",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "within practical capacity",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.1132,
+      "lev": 4.5106
+     }
+    },
+    "546": {
+     "name": "Raichur",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Imminent risk",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.041,
+      "lev": 1.9615
+     }
+    },
+    "547": {
+     "name": "Shivamogga",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "above practical capacity",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.1826,
+      "lev": 3.0591
+     }
+    },
+    "548": {
+     "name": "Tumakuru",
+     "capacity_gap": {
+      "car": "at risk (short only in LOW capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Imminent risk",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0665,
+      "lev": 3.2473
+     }
+    },
+    "549": {
+     "name": "Udupi",
+     "capacity_gap": {
+      "car": "short in all scenarios (short even with HIGH capacity)",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Critical shortage",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "above practical capacity",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.1629,
+      "lev": 1.4288
+     }
+    },
+    "550": {
+     "name": "Uttara Kannada",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0242,
+      "lev": 1.8598
+     }
+    },
+    "631": {
+     "name": "Ramanagara",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Growth zone",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.016,
+      "lev": 1.2482
+     }
+    },
+    "635": {
+     "name": "Yadgir",
+     "capacity_gap": {
+      "car": "sufficient in all scenarios",
+      "lev": "short in all scenarios (short even with HIGH capacity)"
+     },
+     "region_state": {
+      "car": "Imminent risk",
+      "lev": "Unknown (listed inventory cannot carry demand)"
+     },
+     "capacity_band": {
+      "car": "below viability utilisation",
+      "lev": "exceeds operational capacity"
+     },
+     "implied_utilisation_of_nameplate": {
+      "car": 0.0413,
+      "lev": 1.3355
+     }
+    }
+   }
+  },
+  "changes": {
+   "capacity_gap": {
+    "car": 27,
+    "lev": 0
+   },
+   "region_state": {
+    "car": 23,
+    "lev": 28
+   }
+  }
+ },
+ "edge_cases": [
+  {
+   "case": "zero demand: no additional chargers, band 'below viability'",
+   "result": {
+    "car": [
+     0,
+     "below viability utilisation"
+    ],
+    "lev": [
+     0,
+     "below viability utilisation"
+    ]
+   }
+  },
+  {
+   "case": "no listed sites: band 'no compatible capacity listed'",
+   "result": {
+    "car": [
+     1210,
+     "no compatible capacity listed"
+    ],
+    "lev": [
+     80133,
+     "no compatible capacity listed"
+    ]
+   }
+  },
+  {
+   "case": "wait probability -> 0 (occupancy 0): new-gun capacity 0, additional = None",
+   "result": null
+  },
+  {
+   "case": "wait probability 0.999: occupancy capped by H/24",
+   "result": 0.75
+  },
+  {
+   "case": "Erlang C reproduces M/M/1 (P(wait) = rho at c = 1)",
+   "result": [
+    0.2,
+    0.3,
+    0.5
+   ]
+  },
+  {
+   "case": "pooling: rho* rises with guns (c = 1, 2, 4, 8 at P(wait) 0.3)",
+   "result": [
+    0.3,
+    0.4695,
+    0.61,
+    0.718
+   ]
+  },
+  {
+   "case": "availability 0: every measure but nameplate 0",
+   "result": {
+    "nameplate": 1780.7,
+    "operational": 0.0,
+    "practical": 0.0
+   }
+  },
+  {
+   "case": "missing rating: class kW used (charger_kw_basis = class)",
+   "result": 2317.2
+  }
+ ],
+ "engine_stamp": {
+  "config_sha256": "6147bd0a82a00a20a907469467f4508ff5e811b6280e43be36ebba3f5937bae3",
+  "engine_code_sha256": "1216a70a1478ca14f6d2eb09b3ab91d289e919059563760e1318f4e58e6af3f1"
+ }
+}

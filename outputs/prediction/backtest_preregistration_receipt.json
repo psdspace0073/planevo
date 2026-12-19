@@ -1,0 +1,7 @@
+{
+ "file": "configs/prediction_backtest_preregistration.json",
+ "sha256": "7ee092c1d6c50691b4c0661aff2e8ab573c84bc67d199612d6e3f901b672d72b",
+ "recorded_at_utc": "2026-12-03T23:47:23Z",
+ "backtest_runs_before_this_receipt": 0,
+ "note": "Recorded before the first backtest run. A git commit of the pre-registration was attempted first and was blocked by the session permission policy, so this hash receipt is the pre-registration evidence; the backtest refuses to run if the file hash differs."
+}

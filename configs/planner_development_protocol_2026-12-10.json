@@ -1,0 +1,46 @@
+{
+  "title": "Site-planner repair (issue B): development protocol and method decision, recorded before the final holdout run",
+  "recorded_on": "2026-12-10",
+  "recorded_before_final_run": true,
+  "final_test": {
+    "definition": "configs/prediction_backtest_preregistration.json, unchanged (hash-locked by outputs/prediction/backtest_preregistration_receipt.json)",
+    "seeds": [1, 2, 3, 4, 5],
+    "benchmark": "pooled planner/random recall ratio >= 1.50 with bootstrap 95% CI lower bound > 1, and planner beats amenity density in >= 4 of 5 seeds",
+    "random_baseline": "unchanged: 100 random draws of K candidates from the same candidate pool"
+  },
+  "development_set": {
+    "seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+    "split": "backtest.split with the same block size (5 km) and hide fraction (0.2) as the pre-registered test; only the seeds differ",
+    "note": "Seeds 1-5 were never used to compare or tune variants."
+  },
+  "diagnosis_on_development_seeds": {
+    "reachable_share": "0.86-0.91 of hidden car-capable sites have a candidate within the recall radius",
+    "oracle_over_random": "2.2-3.0 (greedy oracle with K candidates)",
+    "planner_recall_urban_vs_other": "urban (1 km) about 0.58-0.78; non-urban (5 km) about 0.33",
+    "cause": "the efficiency objective counts a settlement only when it crosses the 10 km access standard; hiding a 5 km block rarely does that because neighbouring blocks keep a charger within 10 km, so the planner cannot see most hidden non-urban blocks"
+  },
+  "variants_compared": {
+    "binary_radius_10km": "previous engine method",
+    "binary_radius_5km": "same rule, 5 km radius (parameter change)",
+    "access_gain_cap_10km": "demand-weighted km of access gained, capped at the existing 10 km access standard",
+    "access_gain_cap_15km": "same, cap 15 km",
+    "access_gain_cap_30km": "same, cap 30 km (seeds 101-104 only)",
+    "access_gain_cap_10km_activity_prior": "demand spread within units by amenity activity instead of population",
+    "access_gain_cap_10km_road_prior": "demand spread within units by NH/SH road length"
+  },
+  "development_results_pooled_ratio": {
+    "binary_radius_10km": "1.31 (seeds 101-104), 1.27 (105-110)",
+    "binary_radius_5km": "1.55 (101-104), 1.42 (105-110)",
+    "access_gain_cap_15km": "1.53 (101-104), 1.43 (105-110)",
+    "access_gain_cap_10km": "1.5016 (101-110)",
+    "access_gain_cap_10km_activity_prior": "1.4436 (101-110)",
+    "access_gain_cap_10km_road_prior": "1.4799 (101-110)"
+  },
+  "decision": {
+    "method": "access_gain with cap = planner.coverage.settlement_radius_km (10 km), population settlement weighting (engine default), equity mode unchanged",
+    "rule": "highest pooled development ratio among methods with an independent rationale; the cap equals the existing access standard, so no new tuned parameter",
+    "binary_radius_5km_not_chosen_because": "a threshold change with no independent basis; lower over all ten development seeds than access_gain_cap_10km",
+    "config": "planner.coverage.settlement_objective = access_gain (binary_radius kept selectable)"
+  },
+  "expectation_stated_before_final_run": "Development ratio 1.50 is at the benchmark; the final result may fall on either side and is reported as measured."
+}

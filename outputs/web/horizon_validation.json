@@ -1,0 +1,702 @@
+{
+ "title": "Forecast reliability by planning horizon (statewide)",
+ "data_last_month": "2026-09",
+ "rule": "beats M0 repeat-last-year on WAPE at the horizon (project rule); no absolute WAPE threshold exists",
+ "min_test_origins": 9,
+ "series": "statewide BEV registrations, deployed model (variant D)",
+ "source": {
+  "path": "reports/forecast_validation_2026-12-13/horizon_validation.json",
+  "sha256": "2e666fcae53d67f329b5b17911d81b3889cd265ad499dc3cafd18254fa58fd5b",
+  "generated": "2026-12-13",
+  "report": "reports/FORECAST_HORIZON_VALIDATION_2026-12-13.md"
+ },
+ "limits": [
+  "Statewide only: segment and district-unit forecasts are scored separately; private cars stop beating repeat-last-year after 24 months.",
+  "TEST origins were examined once on 2026-12-10, so they are not an untouched holdout.",
+  "Validation ends at 33 months; nothing beyond it can be scored with the production window."
+ ],
+ "rows": [
+  {
+   "h": 1,
+   "status": "validated",
+   "test": {
+    "origins": 26,
+    "wape": 0.1561,
+    "m0_wape": 0.2681,
+    "bias": -0.0553
+   },
+   "all": {
+    "origins": 33,
+    "wape": 0.1767,
+    "m0_wape": 0.278
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 2,
+   "status": "validated",
+   "test": {
+    "origins": 25,
+    "wape": 0.1607,
+    "m0_wape": 0.2697,
+    "bias": -0.0627
+   },
+   "all": {
+    "origins": 32,
+    "wape": 0.1808,
+    "m0_wape": 0.2789
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 3,
+   "status": "validated",
+   "test": {
+    "origins": 24,
+    "wape": 0.1701,
+    "m0_wape": 0.2729,
+    "bias": -0.0716
+   },
+   "all": {
+    "origins": 31,
+    "wape": 0.1919,
+    "m0_wape": 0.2804
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 4,
+   "status": "validated",
+   "test": {
+    "origins": 23,
+    "wape": 0.1784,
+    "m0_wape": 0.2684,
+    "bias": -0.0708
+   },
+   "all": {
+    "origins": 30,
+    "wape": 0.1883,
+    "m0_wape": 0.2735
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 5,
+   "status": "validated",
+   "test": {
+    "origins": 22,
+    "wape": 0.1792,
+    "m0_wape": 0.2778,
+    "bias": -0.0806
+   },
+   "all": {
+    "origins": 29,
+    "wape": 0.1795,
+    "m0_wape": 0.2738
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 6,
+   "status": "validated",
+   "test": {
+    "origins": 21,
+    "wape": 0.177,
+    "m0_wape": 0.2824,
+    "bias": -0.0959
+   },
+   "all": {
+    "origins": 28,
+    "wape": 0.1805,
+    "m0_wape": 0.2659
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 7,
+   "status": "validated",
+   "test": {
+    "origins": 20,
+    "wape": 0.1818,
+    "m0_wape": 0.288,
+    "bias": -0.0954
+   },
+   "all": {
+    "origins": 27,
+    "wape": 0.176,
+    "m0_wape": 0.2666
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 8,
+   "status": "validated",
+   "test": {
+    "origins": 19,
+    "wape": 0.1817,
+    "m0_wape": 0.292,
+    "bias": -0.1055
+   },
+   "all": {
+    "origins": 26,
+    "wape": 0.1911,
+    "m0_wape": 0.2681
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 9,
+   "status": "validated",
+   "test": {
+    "origins": 18,
+    "wape": 0.1873,
+    "m0_wape": 0.2926,
+    "bias": -0.1066
+   },
+   "all": {
+    "origins": 25,
+    "wape": 0.1901,
+    "m0_wape": 0.2697
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 10,
+   "status": "validated",
+   "test": {
+    "origins": 17,
+    "wape": 0.1884,
+    "m0_wape": 0.2888,
+    "bias": -0.1135
+   },
+   "all": {
+    "origins": 24,
+    "wape": 0.1951,
+    "m0_wape": 0.2729
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 11,
+   "status": "validated",
+   "test": {
+    "origins": 16,
+    "wape": 0.1921,
+    "m0_wape": 0.2893,
+    "bias": -0.1194
+   },
+   "all": {
+    "origins": 23,
+    "wape": 0.2029,
+    "m0_wape": 0.2684
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 12,
+   "status": "validated",
+   "test": {
+    "origins": 15,
+    "wape": 0.1947,
+    "m0_wape": 0.2916,
+    "bias": -0.1242
+   },
+   "all": {
+    "origins": 22,
+    "wape": 0.2018,
+    "m0_wape": 0.2778
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 13,
+   "status": "validated",
+   "test": {
+    "origins": 14,
+    "wape": 0.2194,
+    "m0_wape": 0.395,
+    "bias": -0.1251
+   },
+   "all": {
+    "origins": 21,
+    "wape": 0.2141,
+    "m0_wape": 0.3626
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 14,
+   "status": "validated",
+   "test": {
+    "origins": 13,
+    "wape": 0.2256,
+    "m0_wape": 0.3948,
+    "bias": -0.1281
+   },
+   "all": {
+    "origins": 20,
+    "wape": 0.2188,
+    "m0_wape": 0.3631
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 15,
+   "status": "validated",
+   "test": {
+    "origins": 12,
+    "wape": 0.231,
+    "m0_wape": 0.3994,
+    "bias": -0.1369
+   },
+   "all": {
+    "origins": 19,
+    "wape": 0.2157,
+    "m0_wape": 0.3713
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 16,
+   "status": "validated",
+   "test": {
+    "origins": 11,
+    "wape": 0.2497,
+    "m0_wape": 0.3978,
+    "bias": -0.1403
+   },
+   "all": {
+    "origins": 18,
+    "wape": 0.2276,
+    "m0_wape": 0.3767
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 17,
+   "status": "validated",
+   "test": {
+    "origins": 10,
+    "wape": 0.2326,
+    "m0_wape": 0.4195,
+    "bias": -0.1663
+   },
+   "all": {
+    "origins": 17,
+    "wape": 0.2158,
+    "m0_wape": 0.382
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 18,
+   "status": "validated",
+   "test": {
+    "origins": 9,
+    "wape": 0.2157,
+    "m0_wape": 0.4348,
+    "bias": -0.195
+   },
+   "all": {
+    "origins": 16,
+    "wape": 0.2147,
+    "m0_wape": 0.3904
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 19,
+   "status": "indicative",
+   "test": {
+    "origins": 8,
+    "wape": 0.2276,
+    "m0_wape": 0.4493,
+    "bias": -0.2025
+   },
+   "all": {
+    "origins": 15,
+    "wape": 0.2189,
+    "m0_wape": 0.389
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 20,
+   "status": "indicative",
+   "test": {
+    "origins": 7,
+    "wape": 0.225,
+    "m0_wape": 0.4729,
+    "bias": -0.225
+   },
+   "all": {
+    "origins": 14,
+    "wape": 0.216,
+    "m0_wape": 0.395
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 21,
+   "status": "indicative",
+   "test": {
+    "origins": 6,
+    "wape": 0.2266,
+    "m0_wape": 0.5363,
+    "bias": -0.2266
+   },
+   "all": {
+    "origins": 13,
+    "wape": 0.2235,
+    "m0_wape": 0.3948
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 22,
+   "status": "indicative",
+   "test": {
+    "origins": 5,
+    "wape": 0.2244,
+    "m0_wape": 0.5148,
+    "bias": -0.2244
+   },
+   "all": {
+    "origins": 12,
+    "wape": 0.2203,
+    "m0_wape": 0.3994
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 23,
+   "status": "indicative",
+   "test": {
+    "origins": 4,
+    "wape": 0.2389,
+    "m0_wape": 0.5096,
+    "bias": -0.2389
+   },
+   "all": {
+    "origins": 11,
+    "wape": 0.2249,
+    "m0_wape": 0.3978
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 24,
+   "status": "indicative",
+   "test": {
+    "origins": 3,
+    "wape": 0.2316,
+    "m0_wape": 0.4916,
+    "bias": -0.2316
+   },
+   "all": {
+    "origins": 10,
+    "wape": 0.1847,
+    "m0_wape": 0.4195
+   },
+   "car_private_beats_m0": true
+  },
+  {
+   "h": 25,
+   "status": "indicative",
+   "test": {
+    "origins": 2,
+    "wape": 0.1817,
+    "m0_wape": 0.5812,
+    "bias": -0.1817
+   },
+   "all": {
+    "origins": 9,
+    "wape": 0.1635,
+    "m0_wape": 0.5195
+   },
+   "car_private_beats_m0": false
+  },
+  {
+   "h": 26,
+   "status": "indicative",
+   "test": {
+    "origins": 1,
+    "wape": 0.1872,
+    "m0_wape": 0.5806,
+    "bias": -0.1872
+   },
+   "all": {
+    "origins": 8,
+    "wape": 0.1632,
+    "m0_wape": 0.5256
+   },
+   "car_private_beats_m0": false
+  },
+  {
+   "h": 27,
+   "status": "insufficient",
+   "test": null,
+   "all": {
+    "origins": 7,
+    "wape": 0.1391,
+    "m0_wape": 0.5401
+   },
+   "car_private_beats_m0": false
+  },
+  {
+   "h": 28,
+   "status": "insufficient",
+   "test": null,
+   "all": {
+    "origins": 6,
+    "wape": 0.1218,
+    "m0_wape": 0.5476
+   },
+   "car_private_beats_m0": false
+  },
+  {
+   "h": 29,
+   "status": "insufficient",
+   "test": null,
+   "all": {
+    "origins": 5,
+    "wape": 0.1311,
+    "m0_wape": 0.544
+   },
+   "car_private_beats_m0": false
+  },
+  {
+   "h": 30,
+   "status": "insufficient",
+   "test": null,
+   "all": {
+    "origins": 4,
+    "wape": 0.1516,
+    "m0_wape": 0.6101
+   },
+   "car_private_beats_m0": false
+  },
+  {
+   "h": 31,
+   "status": "insufficient",
+   "test": null,
+   "all": {
+    "origins": 3,
+    "wape": 0.1676,
+    "m0_wape": 0.5913
+   },
+   "car_private_beats_m0": false
+  },
+  {
+   "h": 32,
+   "status": "insufficient",
+   "test": null,
+   "all": {
+    "origins": 2,
+    "wape": 0.1261,
+    "m0_wape": 0.5812
+   },
+   "car_private_beats_m0": false
+  },
+  {
+   "h": 33,
+   "status": "insufficient",
+   "test": null,
+   "all": {
+    "origins": 1,
+    "wape": 0.1448,
+    "m0_wape": 0.5806
+   },
+   "car_private_beats_m0": false
+  },
+  {
+   "h": 34,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 35,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 36,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 37,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 38,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 39,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 40,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 41,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 42,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 43,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 44,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 45,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 46,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 47,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 48,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 49,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 50,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 51,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 52,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 53,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 54,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 55,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 56,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 57,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 58,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 59,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  },
+  {
+   "h": 60,
+   "status": "unvalidated",
+   "test": null,
+   "all": null,
+   "car_private_beats_m0": null
+  }
+ ]
+}

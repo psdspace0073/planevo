@@ -1,0 +1,1180 @@
+{
+ "status": "provisional; independent validation pending",
+ "annual_p50": {
+  "statewide": {
+   "model": "ENS(M2+M5)",
+   "observed_2025": 203698.0,
+   "before": {
+    "2026": 311750,
+    "2027": 347898,
+    "2028": 405392,
+    "2029": 472717,
+    "2030": 557568
+   },
+   "after": {
+    "2026": 311750,
+    "2027": 346662,
+    "2028": 396140,
+    "2029": 443929,
+    "2030": 489673
+   }
+  },
+  "two_wheeler": {
+   "model": "ENS(M5+M2)",
+   "observed_2025": 163857.0,
+   "before": {
+    "2026": 244997,
+    "2027": 261802,
+    "2028": 286930,
+    "2029": 302019,
+    "2030": 302311
+   },
+   "after": {
+    "2026": 244997,
+    "2027": 262573,
+    "2028": 292706,
+    "2029": 319994,
+    "2030": 344704
+   }
+  },
+  "two_wheeler_hire": {
+   "model": "ENS(M5+M0)",
+   "observed_2025": 6936.0,
+   "before": {
+    "2026": 19018,
+    "2027": 18388,
+    "2028": 20217,
+    "2029": 21996,
+    "2030": 23694
+   },
+   "after": {
+    "2026": 19018,
+    "2027": 18392,
+    "2028": 20254,
+    "2029": 22112,
+    "2030": 23966
+   }
+  },
+  "e_auto": {
+   "model": "ENS(M5+M3)",
+   "observed_2025": 7284.0,
+   "before": {
+    "2026": 10911,
+    "2027": 16265,
+    "2028": 24501,
+    "2029": 37685,
+    "2030": 59286
+   },
+   "after": {
+    "2026": 10911,
+    "2027": 15776,
+    "2028": 20611,
+    "2029": 25446,
+    "2030": 30280
+   }
+  },
+  "e_rickshaw": {
+   "model": "ENS(M2+M0)",
+   "observed_2025": 338.0,
+   "before": {
+    "2026": 586,
+    "2027": 790,
+    "2028": 813,
+    "2029": 826,
+    "2030": 832
+   },
+   "after": {
+    "2026": 586,
+    "2027": 790,
+    "2028": 813,
+    "2029": 826,
+    "2030": 833
+   }
+  },
+  "three_wheeler_goods": {
+   "model": "M4",
+   "observed_2025": 2767.0,
+   "before": {
+    "2026": 1344,
+    "2027": 1618,
+    "2028": 744,
+    "2029": 310,
+    "2030": 123
+   },
+   "after": {
+    "2026": 1344,
+    "2027": 1618,
+    "2028": 744,
+    "2029": 311,
+    "2030": 124
+   }
+  },
+  "car_private": {
+   "model": "ENS(M3+M5)",
+   "observed_2025": 19568.0,
+   "before": {
+    "2026": 31156,
+    "2027": 45017,
+    "2028": 67910,
+    "2029": 104603,
+    "2030": 164743
+   },
+   "after": {
+    "2026": 31156,
+    "2027": 43495,
+    "2028": 56734,
+    "2029": 69963,
+    "2030": 83186
+   }
+  },
+  "car_cab": {
+   "model": "M4",
+   "observed_2025": 1606.0,
+   "before": {
+    "2026": 1539,
+    "2027": 1164,
+    "2028": 379,
+    "2029": 113,
+    "2030": 31
+   },
+   "after": {
+    "2026": 1539,
+    "2027": 1164,
+    "2028": 380,
+    "2029": 114,
+    "2030": 33
+   }
+  },
+  "bus": {
+   "model": "ENS(M4+M0)",
+   "observed_2025": 447.0,
+   "before": {
+    "2026": 112,
+    "2027": 174,
+    "2028": 88,
+    "2029": 55,
+    "2030": 43
+   },
+   "after": {
+    "2026": 112,
+    "2027": 174,
+    "2028": 88,
+    "2029": 55,
+    "2030": 43
+   }
+  },
+  "goods": {
+   "model": "ENS(M5+M2)",
+   "observed_2025": 857.0,
+   "before": {
+    "2026": 1583,
+    "2027": 2462,
+    "2028": 3590,
+    "2029": 4891,
+    "2030": 6284
+   },
+   "after": {
+    "2026": 1583,
+    "2027": 2462,
+    "2028": 3590,
+    "2029": 4891,
+    "2030": 6286
+   }
+  },
+  "other": {
+   "model": "M0",
+   "observed_2025": 38.0,
+   "before": {
+    "2026": 502,
+    "2027": 220,
+    "2028": 220,
+    "2029": 219,
+    "2030": 218
+   },
+   "after": {
+    "2026": 502,
+    "2027": 220,
+    "2028": 220,
+    "2029": 220,
+    "2030": 220
+   }
+  }
+ },
+ "retrospective_already_examined_months": {
+  "car_private": {
+   "12": {
+    "origins": 22,
+    "before": {
+     "wape": 0.26,
+     "bias": 0.082
+    },
+    "after": {
+     "wape": 0.26,
+     "bias": 0.082
+    },
+    "repeat_last_year": {
+     "wape": 0.39,
+     "bias": -0.388
+    }
+   },
+   "18": {
+    "origins": 16,
+    "before": {
+     "wape": 0.378,
+     "bias": 0.283
+    },
+    "after": {
+     "wape": 0.23,
+     "bias": 0.026
+    },
+    "repeat_last_year": {
+     "wape": 0.607,
+     "bias": -0.607
+    }
+   },
+   "24": {
+    "origins": 10,
+    "before": {
+     "wape": 0.586,
+     "bias": 0.586
+    },
+    "after": {
+     "wape": 0.242,
+     "bias": 0.201
+    },
+    "repeat_last_year": {
+     "wape": 0.642,
+     "bias": -0.642
+    }
+   },
+   "30": {
+    "origins": 4,
+    "before": {
+     "wape": 2.184,
+     "bias": 2.184
+    },
+    "after": {
+     "wape": 0.361,
+     "bias": 0.361
+    },
+    "repeat_last_year": {
+     "wape": 0.624,
+     "bias": -0.624
+    }
+   },
+   "33": {
+    "origins": 1,
+    "before": {
+     "wape": 3.088,
+     "bias": 3.088
+    },
+    "after": {
+     "wape": 0.57,
+     "bias": 0.57
+    },
+    "repeat_last_year": {
+     "wape": 0.697,
+     "bias": -0.697
+    }
+   }
+  },
+  "e_auto": {
+   "12": {
+    "origins": 22,
+    "before": {
+     "wape": 0.194,
+     "bias": -0.018
+    },
+    "after": {
+     "wape": 0.194,
+     "bias": -0.018
+    },
+    "repeat_last_year": {
+     "wape": 0.352,
+     "bias": -0.305
+    }
+   },
+   "18": {
+    "origins": 16,
+    "before": {
+     "wape": 0.181,
+     "bias": -0.058
+    },
+    "after": {
+     "wape": 0.221,
+     "bias": -0.167
+    },
+    "repeat_last_year": {
+     "wape": 0.584,
+     "bias": -0.584
+    }
+   },
+   "24": {
+    "origins": 10,
+    "before": {
+     "wape": 0.226,
+     "bias": -0.142
+    },
+    "after": {
+     "wape": 0.275,
+     "bias": -0.235
+    },
+    "repeat_last_year": {
+     "wape": 0.547,
+     "bias": -0.547
+    }
+   },
+   "30": {
+    "origins": 4,
+    "before": {
+     "wape": 0.326,
+     "bias": -0.314
+    },
+    "after": {
+     "wape": 0.48,
+     "bias": -0.48
+    },
+    "repeat_last_year": {
+     "wape": 0.785,
+     "bias": -0.785
+    }
+   },
+   "33": {
+    "origins": 1,
+    "before": {
+     "wape": 0.475,
+     "bias": -0.475
+    },
+    "after": {
+     "wape": 0.559,
+     "bias": -0.559
+    },
+    "repeat_last_year": {
+     "wape": 0.801,
+     "bias": -0.801
+    }
+   }
+  }
+ },
+ "diagnosis": {
+  "car_private": {
+   "m3_fitted_growth_per_year": 1.698,
+   "observed_annual": {
+    "2022": 3428.0,
+    "2023": 9337.0,
+    "2024": 11189.0,
+    "2025": 19568.0,
+    "2026": 22161.0
+   },
+   "component_2030_registrations": {
+    "M3 compounding": 279613,
+    "M3 corrected": 115222,
+    "M5 linear": 51620,
+    "M2 damped (not used here)": 66965
+   }
+  },
+  "e_auto": {
+   "m3_fitted_growth_per_year": 1.701,
+   "observed_annual": {
+    "2022": 1432.0,
+    "2023": 2201.0,
+    "2024": 5139.0,
+    "2025": 7284.0,
+    "2026": 7853.0
+   },
+   "component_2030_registrations": {
+    "M3 compounding": 99451,
+    "M3 corrected": 41286,
+    "M5 linear": 19329,
+    "M2 damped (not used here)": 19677
+   }
+  }
+ },
+ "plausibility_all_fuel_market": {
+  "car_private": {
+   "all_fuel_registrations_2025": 297741,
+   "ev_share_2025": 0.0657,
+   "share_2030_if_market_stays_at_2025_size": {
+    "before": 0.5533,
+    "after": 0.2794
+   },
+   "note": "check only; not used to choose or tune the method"
+  },
+  "e_auto": {
+   "all_fuel_registrations_2025": 59289,
+   "ev_share_2025": 0.1229,
+   "share_2030_if_market_stays_at_2025_size": {
+    "before": 0.9999,
+    "after": 0.5107
+   },
+   "note": "check only; not used to choose or tune the method"
+  }
+ },
+ "downstream_numeric_changes": {
+  "engine_summary": {
+   "changed": 127,
+   "of": 794,
+   "changes": {
+    "forecast.cumulative_2027_12.p10": [
+     1223361.0,
+     1222322.0
+    ],
+    "forecast.cumulative_2027_12.p50": [
+     1291068.0,
+     1289833.0
+    ],
+    "forecast.cumulative_2027_12.p90": [
+     1468363.0,
+     1466615.0
+    ],
+    "forecast.cumulative_2030_12.p10": [
+     2431552.0,
+     2341363.0
+    ],
+    "forecast.cumulative_2030_12.p50": [
+     2726746.0,
+     2619575.0
+    ],
+    "forecast.cumulative_2030_12.p90": [
+     3499722.0,
+     3348084.0
+    ],
+    "forecast.monthly.69.p10": [
+     23573.1,
+     23267.2
+    ],
+    "forecast.monthly.69.p50": [
+     32902.9,
+     32475.9
+    ],
+    "forecast.monthly.69.p90": [
+     55508.4,
+     54788.1
+    ],
+    "forecast.monthly.70.p10": [
+     22825.7,
+     22517.8
+    ],
+    "forecast.monthly.70.p50": [
+     31859.6,
+     31430.0
+    ],
+    "forecast.monthly.70.p90": [
+     53748.5,
+     53023.6
+    ],
+    "forecast.monthly.71.p10": [
+     20310.2,
+     20038.8
+    ],
+    "forecast.monthly.71.p50": [
+     28348.6,
+     27969.8
+    ],
+    "forecast.monthly.71.p90": [
+     47825.3,
+     47186.2
+    ],
+    "forecast.monthly.72.p10": [
+     21528.5,
+     21228.8
+    ],
+    "forecast.monthly.72.p50": [
+     30049.1,
+     29630.8
+    ],
+    "forecast.monthly.72.p90": [
+     50694.1,
+     49988.4
+    ],
+    "forecast.monthly.73.p10": [
+     20940.8,
+     20662.8
+    ],
+    "forecast.monthly.73.p50": [
+     29228.8,
+     28840.7
+    ],
+    "forecast.monthly.73.p90": [
+     49310.2,
+     48655.4
+    ],
+    "forecast.monthly.74.p10": [
+     26443.5,
+     26047.1
+    ],
+    "forecast.monthly.74.p50": [
+     36909.4,
+     36356.0
+    ],
+    "forecast.monthly.74.p90": [
+     62267.6,
+     61334.1
+    ],
+    "forecast.monthly.75.p10": [
+     22971.8,
+     22618.6
+    ],
+    "forecast.monthly.75.p50": [
+     32063.6,
+     31570.6
+    ],
+    "forecast.monthly.75.p90": [
+     54092.6,
+     53260.9
+    ],
+    "forecast.monthly.76.p10": [
+     23224.6,
+     22885.5
+    ],
+    "forecast.monthly.76.p50": [
+     32416.4,
+     31943.2
+    ],
+    "forecast.monthly.76.p90": [
+     54687.8,
+     53889.4
+    ],
+    "forecast.monthly.77.p10": [
+     23708.4,
+     23313.3
+    ],
+    "forecast.monthly.77.p50": [
+     33091.8,
+     32540.2
+    ],
+    "forecast.monthly.77.p90": [
+     55827.1,
+     54896.6
+    ],
+    "forecast.monthly.78.p10": [
+     24135.9,
+     23703.8
+    ],
+    "forecast.monthly.78.p50": [
+     33688.5,
+     33085.4
+    ],
+    "forecast.monthly.78.p90": [
+     56833.8,
+     55816.4
+    ],
+    "forecast.monthly.79.p10": [
+     24671.1,
+     24239.0
+    ],
+    "forecast.monthly.79.p50": [
+     34435.5,
+     33832.4
+    ],
+    "forecast.monthly.79.p90": [
+     58094.1,
+     57076.5
+    ],
+    "forecast.monthly.80.p10": [
+     25050.0,
+     24621.5
+    ],
+    "forecast.monthly.80.p50": [
+     34964.3,
+     34366.2
+    ],
+    "forecast.monthly.80.p90": [
+     58986.1,
+     57977.1
+    ],
+    "requirements.car_family.central_low.energy_unit_sum_2030_12": [
+     60,
+     18
+    ],
+    "requirements.car_family.central_low.energy_additional_car_chargers_2030_12": [
+     60,
+     18
+    ],
+    "requirements.car_family.central_low.additional_chargers_by_class_2027_12.lev_12kW": [
+     12353,
+     12355
+    ],
+    "requirements.car_family.central_low.additional_chargers_by_class_2030_12.lev_12kW": [
+     26481,
+     26610
+    ],
+    "requirements.car_family.base.energy_statewide_net_2027_12": [
+     138,
+     113
+    ],
+    "requirements.car_family.base.energy_statewide_net_2030_12": [
+     5639,
+     3536
+    ],
+    "requirements.car_family.base.energy_unit_sum_2027_12": [
+     412,
+     392
+    ],
+    "requirements.car_family.base.energy_unit_sum_2030_12": [
+     5648,
+     3572
+    ],
+    "requirements.car_family.base.energy_additional_car_chargers_2027_12": [
+     412,
+     392
+    ],
+    "requirements.car_family.base.energy_additional_car_chargers_2030_12": [
+     5648,
+     3572
+    ],
+    "requirements.car_family.base.requirement_2030_12": [
+     5648,
+     3572
+    ],
+    "requirements.car_family.base.additional_chargers_by_class_2027_12.dc_car_60kW": [
+     138,
+     113
+    ],
+    "requirements.car_family.base.additional_chargers_by_class_2027_12.ac_car_7.4kW_equivalent": [
+     1038,
+     850
+    ],
+    "requirements.car_family.base.additional_chargers_by_class_2027_12.lev_12kW": [
+     109259,
+     109312
+    ],
+    "requirements.car_family.base.additional_chargers_by_class_2030_12.dc_car_60kW": [
+     5639,
+     3536
+    ],
+    "requirements.car_family.base.additional_chargers_by_class_2030_12.ac_car_7.4kW_equivalent": [
+     42691,
+     26766
+    ],
+    "requirements.car_family.base.additional_chargers_by_class_2030_12.lev_12kW": [
+     211265,
+     215766
+    ],
+    "requirements.car_family.central_high.energy_statewide_net_2027_12": [
+     3433,
+     3362
+    ],
+    "requirements.car_family.central_high.energy_statewide_net_2030_12": [
+     19185,
+     13166
+    ],
+    "requirements.car_family.central_high.energy_unit_sum_2027_12": [
+     3396,
+     3326
+    ],
+    "requirements.car_family.central_high.energy_unit_sum_2030_12": [
+     19135,
+     13114
+    ],
+    "requirements.car_family.central_high.energy_additional_car_chargers_2027_12": [
+     3396,
+     3326
+    ],
+    "requirements.car_family.central_high.energy_additional_car_chargers_2030_12": [
+     19135,
+     13114
+    ],
+    "requirements.car_family.central_high.requirement_2030_12": [
+     19135,
+     13114
+    ],
+    "requirements.car_family.central_high.additional_chargers_by_class_2027_12.dc_car_60kW": [
+     3433,
+     3362
+    ],
+    "requirements.car_family.central_high.additional_chargers_by_class_2027_12.ac_car_7.4kW_equivalent": [
+     25959,
+     25422
+    ],
+    "requirements.car_family.central_high.additional_chargers_by_class_2027_12.lev_12kW": [
+     497267,
+     497561
+    ],
+    "requirements.car_family.central_high.additional_chargers_by_class_2030_12.dc_car_60kW": [
+     19185,
+     13166
+    ],
+    "requirements.car_family.central_high.additional_chargers_by_class_2030_12.ac_car_7.4kW_equivalent": [
+     145272,
+     99676
+    ],
+    "requirements.car_family.central_high.additional_chargers_by_class_2030_12.lev_12kW": [
+     1273073,
+     1298104
+    ],
+    "requirements.car_family.stress_low.energy_unit_sum_2030_12": [
+     3,
+     0
+    ],
+    "requirements.car_family.stress_low.energy_additional_car_chargers_2030_12": [
+     3,
+     0
+    ],
+    "requirements.car_family.stress_low.additional_chargers_by_class_2027_12.lev_12kW": [
+     1343,
+     1345
+    ],
+    "requirements.car_family.stress_low.additional_chargers_by_class_2030_12.lev_12kW": [
+     7054,
+     7257
+    ],
+    "requirements.car_family.stress_high.energy_statewide_net_2027_12": [
+     13158,
+     12963
+    ],
+    "requirements.car_family.stress_high.energy_statewide_net_2030_12": [
+     56477,
+     39933
+    ],
+    "requirements.car_family.stress_high.energy_unit_sum_2027_12": [
+     12992,
+     12794
+    ],
+    "requirements.car_family.stress_high.energy_unit_sum_2030_12": [
+     56313,
+     39765
+    ],
+    "requirements.car_family.stress_high.energy_additional_car_chargers_2027_12": [
+     12992,
+     12794
+    ],
+    "requirements.car_family.stress_high.energy_additional_car_chargers_2030_12": [
+     56313,
+     39765
+    ],
+    "requirements.car_family.stress_high.requirement_2027_12": [
+     12992,
+     12794
+    ],
+    "requirements.car_family.stress_high.requirement_2030_12": [
+     56313,
+     39765
+    ],
+    "requirements.car_family.stress_high.additional_chargers_by_class_2027_12.dc_car_60kW": [
+     13158,
+     12963
+    ],
+    "requirements.car_family.stress_high.additional_chargers_by_class_2027_12.ac_car_7.4kW_equivalent": [
+     99359,
+     97880
+    ],
+    "requirements.car_family.stress_high.additional_chargers_by_class_2027_12.lev_12kW": [
+     1164336,
+     1164802
+    ],
+    "requirements.car_family.stress_high.additional_chargers_by_class_2030_12.dc_car_60kW": [
+     56477,
+     39933
+    ],
+    "requirements.car_family.stress_high.additional_chargers_by_class_2030_12.ac_car_7.4kW_equivalent": [
+     427482,
+     302151
+    ],
+    "requirements.car_family.stress_high.additional_chargers_by_class_2030_12.lev_12kW": [
+     3048015,
+     3086403
+    ],
+    "requirements.top_tornado_car.0.at_low": [
+     1678,
+     1640
+    ],
+    "requirements.top_tornado_car.0.base": [
+     138,
+     113
+    ],
+    "requirements.top_tornado_car.0.swing": [
+     1678,
+     1640
+    ],
+    "requirements.top_tornado_car.1.at_low": [
+     138,
+     113
+    ],
+    "requirements.top_tornado_car.1.at_high": [
+     1618,
+     1576
+    ],
+    "requirements.top_tornado_car.1.base": [
+     138,
+     113
+    ],
+    "requirements.top_tornado_car.1.swing": [
+     1480,
+     1463
+    ],
+    "requirements.top_tornado_car.2.at_high": [
+     759,
+     726
+    ],
+    "requirements.top_tornado_car.2.base": [
+     138,
+     113
+    ],
+    "requirements.top_tornado_car.2.swing": [
+     759,
+     726
+    ],
+    "additional_chargers_by_class_base.energy_statewide_net_2027_12": [
+     138,
+     113
+    ],
+    "additional_chargers_by_class_base.energy_statewide_net_2030_12": [
+     5639,
+     3536
+    ],
+    "additional_chargers_by_class_base.energy_unit_sum_2027_12": [
+     412,
+     392
+    ],
+    "additional_chargers_by_class_base.energy_unit_sum_2030_12": [
+     5648,
+     3572
+    ],
+    "additional_chargers_by_class_base.energy_additional_car_chargers_2027_12": [
+     412,
+     392
+    ],
+    "additional_chargers_by_class_base.energy_additional_car_chargers_2030_12": [
+     5648,
+     3572
+    ],
+    "additional_chargers_by_class_base.requirement_2030_12": [
+     5648,
+     3572
+    ],
+    "additional_chargers_by_class_base.additional_chargers_by_class_2027_12.dc_car_60kW": [
+     138,
+     113
+    ],
+    "additional_chargers_by_class_base.additional_chargers_by_class_2027_12.ac_car_7.4kW_equivalent": [
+     1038,
+     850
+    ],
+    "additional_chargers_by_class_base.additional_chargers_by_class_2027_12.lev_12kW": [
+     109259,
+     109312
+    ],
+    "additional_chargers_by_class_base.additional_chargers_by_class_2030_12.dc_car_60kW": [
+     5639,
+     3536
+    ],
+    "additional_chargers_by_class_base.additional_chargers_by_class_2030_12.ac_car_7.4kW_equivalent": [
+     42691,
+     26766
+    ],
+    "additional_chargers_by_class_base.additional_chargers_by_class_2030_12.lev_12kW": [
+     211265,
+     215766
+    ],
+    "scenario_variable_runs_2027.0.car": [
+     138,
+     113
+    ],
+    "scenario_variable_runs_2027.0.lev": [
+     109259,
+     109312
+    ],
+    "scenario_variable_runs_2027.1.lev": [
+     102140,
+     102183
+    ],
+    "scenario_variable_runs_2027.2.car": [
+     315,
+     285
+    ],
+    "scenario_variable_runs_2027.2.lev": [
+     116377,
+     116441
+    ],
+    "scenario_variable_runs_2027.3.lev": [
+     100167,
+     100214
+    ],
+    "scenario_variable_runs_2027.4.car": [
+     516,
+     487
+    ],
+    "scenario_variable_runs_2027.4.lev": [
+     127442,
+     127508
+    ],
+    "scenario_variable_runs_2027.5.car": [
+     1678,
+     1640
+    ],
+    "scenario_variable_runs_2027.5.lev": [
+     168061,
+     168143
+    ],
+    "scenario_variable_runs_2027.6.lev": [
+     102123,
+     102173
+    ],
+    "scenario_variable_runs_2027.7.car": [
+     46,
+     21
+    ],
+    "scenario_variable_runs_2027.7.lev": [
+     108519,
+     108572
+    ],
+    "status_legend.scenario_unvalidated": [
+     "beyond the validated forecast horizon",
+     "beyond the validated forecast horizon. Private-car and e-auto forecasts beyond 12 months, and every result derived from them, are provisional: independent validation is pending."
+    ]
+   }
+  },
+  "requirements": {
+   "changed": 606,
+   "of": 4467,
+   "changes": {
+    "energy_requirement.2027-12.central_low.fleet_proxy.two_wheeler": [
+     1007705.0,
+     1008293.0
+    ],
+    "energy_requirement.2027-12.central_low.fleet_proxy.two_wheeler_hire": [
+     45439.0,
+     45441.0
+    ],
+    "energy_requirement.2027-12.central_low.fleet_proxy.e_auto": [
+     38760.0,
+     38419.0
+    ],
+    "energy_requirement.2027-12.central_low.fleet_proxy.car_private": [
+     108202.0,
+     107175.0
+    ],
+    "energy_requirement.2027-12.central_low.car.demand_kwh_day": [
+     217231.8,
+     215256.9
+    ],
+    "energy_requirement.2027-12.central_low.car.allocated_capacity_kwh_day": [
+     953279.3,
+     953276.6
+    ],
+    "energy_requirement.2027-12.central_low.car.residual_kwh_day": [
+     -736047.5,
+     -738019.7
+    ],
+    "energy_requirement.2027-12.central_low.car.demand_to_capacity": [
+     0.228,
+     0.226
+    ],
+    "energy_requirement.2027-12.central_low.car.measures.nameplate_kwh_day": [
+     2086713.7,
+     2086708.0
+    ],
+    "energy_requirement.2027-12.central_low.car.measures.operational_kwh_day": [
+     1329653.9,
+     1329650.4
+    ],
+    "energy_requirement.2027-12.central_low.car.measures.practical_kwh_day": [
+     953279.3,
+     953276.6
+    ],
+    "energy_requirement.2027-12.central_low.car.measures.estimated_throughput_kwh_day": [
+     41525.6,
+     41525.5
+    ],
+    "energy_requirement.2027-12.central_low.car.measures.implied_utilisation_of_nameplate": [
+     0.1041,
+     0.1032
+    ],
+    "energy_requirement.2027-12.central_low.car.measures.implied_occupancy_of_operational": [
+     0.1634,
+     0.1619
+    ],
+    "energy_requirement.2027-12.central_low.car.measures.demand_to_estimated_throughput": [
+     5.231,
+     5.184
+    ],
+    "energy_requirement.2027-12.central_low.car.measures.additional_chargers_before_viability_floor": [
+     227,
+     211
+    ],
+    "energy_requirement.2027-12.central_low.lev.demand_kwh_day": [
+     399627.7,
+     399670.2
+    ],
+    "energy_requirement.2027-12.central_low.lev.allocated_capacity_kwh_day": [
+     146853.8,
+     146856.5
+    ],
+    "energy_requirement.2027-12.central_low.lev.residual_kwh_day": [
+     252773.9,
+     252813.7
+    ],
+    "energy_requirement.2027-12.central_low.lev.additional_chargers": [
+     12353,
+     12355
+    ],
+    "energy_requirement.2027-12.central_low.lev.additional_chargers_by_class.lev_12kW": [
+     12353,
+     12355
+    ],
+    "energy_requirement.2027-12.central_low.lev.demand_to_capacity": [
+     2.721,
+     2.722
+    ],
+    "energy_requirement.2027-12.central_low.lev.measures.nameplate_kwh_day": [
+     483573.5,
+     483579.2
+    ],
+    "energy_requirement.2027-12.central_low.lev.measures.operational_kwh_day": [
+     307454.1,
+     307457.6
+    ],
+    "energy_requirement.2027-12.central_low.lev.measures.practical_kwh_day": [
+     146853.8,
+     146856.5
+    ],
+    "energy_requirement.2027-12.central_low.lev.measures.estimated_throughput_kwh_day": [
+     9623.1,
+     9623.2
+    ],
+    "energy_requirement.2027-12.central_low.lev.measures.implied_utilisation_of_nameplate": [
+     0.8264,
+     0.8265
+    ],
+    "energy_requirement.2027-12.central_low.lev.measures.implied_occupancy_of_operational": [
+     1.2998,
+     1.2999
+    ],
+    "energy_requirement.2027-12.central_low.lev.measures.demand_to_estimated_throughput": [
+     41.528,
+     41.532
+    ],
+    "energy_requirement.2027-12.central_low.lev.measures.additional_chargers_before_viability_floor": [
+     13738,
+     13740
+    ],
+    "energy_requirement.2027-12.base.fleet_proxy.two_wheeler": [
+     1085014.0,
+     1085785.0
+    ],
+    "energy_requirement.2027-12.base.fleet_proxy.two_wheeler_hire": [
+     59981.0,
+     59986.0
+    ],
+    "energy_requirement.2027-12.base.fleet_proxy.e_auto": [
+     44624.0,
+     44135.0
+    ],
+    "energy_requirement.2027-12.base.fleet_proxy.car_private": [
+     125806.0,
+     124283.0
+    ],
+    "energy_requirement.2027-12.base.car.demand_kwh_day": [
+     252217.0,
+     249288.3
+    ],
+    "energy_requirement.2027-12.base.car.allocated_capacity_kwh_day": [
+     235716.0,
+     235765.4
+    ],
+    "energy_requirement.2027-12.base.car.residual_kwh_day": [
+     16501.0,
+     13522.9
+    ],
+    "energy_requirement.2027-12.base.car.new_charger_kwh_day": [
+     120.31,
+     120.34
+    ],
+    "energy_requirement.2027-12.base.car.additional_chargers": [
+     138,
+     113
+    ],
+    "energy_requirement.2027-12.base.car.additional_chargers_by_class.dc_car_60kW": [
+     138,
+     113
+    ],
+    "energy_requirement.2027-12.base.car.additional_chargers_by_class.ac_car_7.4kW_equivalent": [
+     1038,
+     850
+    ],
+    "energy_requirement.2027-12.base.car.demand_to_capacity": [
+     1.07,
+     1.057
+    ],
+    "energy_requirement.2027-12.base.car.measures.operational_kwh_day": [
+     432471.0,
+     432557.3
+    ],
+    "energy_requirement.2027-12.base.car.measures.practical_kwh_day": [
+     235716.0,
+     235765.4
+    ],
+    "energy_requirement.2027-12.base.car.measures.implied_utilisation_of_nameplate": [
+     0.1672,
+     0.1652
+    ],
+    "energy_requirement.2027-12.base.car.measures.implied_occupancy_of_operational": [
+     0.5832,
+     0.5763
+    ],
+    "energy_requirement.2027-12.base.car.measures.demand_to_estimated_throughput": [
+     8.4,
+     8.303
+    ],
+    "energy_requirement.2027-12.base.car.measures.additional_chargers_before_viability_floor": [
+     898,
+     875
+    ],
+    "energy_requirement.2027-12.base.lev.demand_kwh_day": [
+     440320.7,
+     440358.5
+    ],
+    "energy_requirement.2027-12.base.lev.allocated_capacity_kwh_day": [
+     24607.1,
+     24597.9
+    ],
+    "energy_requirement.2027-12.base.lev.residual_kwh_day": [
+     415713.5,
+     415760.6
+    ],
+    "energy_requirement.2027-12.base.lev.additional_chargers": [
+     109259,
+     109312
+    ],
+    "energy_requirement.2027-12.base.lev.additional_chargers_by_class.lev_12kW": [
+     109259,
+     109312
+    ],
+    "energy_requirement.2027-12.base.lev.demand_to_capacity": [
+     17.894,
+     17.902
+    ],
+    "energy_requirement.2027-12.base.lev.measures.operational_kwh_day": [
+     74712.8,
+     74684.8
+    ],
+    "energy_requirement.2027-12.base.lev.measures.practical_kwh_day": [
+     24607.1,
+     24597.9
+    ],
+    "energy_requirement.2027-12.base.lev.measures.implied_utilisation_of_nameplate": [
+     1.1611,
+     1.1612
+    ],
+    "energy_requirement.2027-12.base.lev.measures.implied_occupancy_of_operational": [
+     5.8935,
+     5.8962
+    ],
+    "energy_requirement.2027-12.base.lev.measures.demand_to_estimated_throughput": [
+     58.347,
+     58.352
+    ],
+    "energy_requirement.2027-12.base.lev.measures.additional_chargers_before_viability_floor": [
+     15670,
+     15672
+    ]
+   }
+  },
+  "decision_support": {
+   "changed": 0,
+   "of": 4808,
+   "changes": {}
+  }
+ }
+}

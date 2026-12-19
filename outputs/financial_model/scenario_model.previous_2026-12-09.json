@@ -1,0 +1,1811 @@
+{
+  "break_even_definition": "Operating utilisation at which modeled annual revenue covers electricity purchase, maintenance, software and land lease, before CAPEX/financing/taxes.",
+  "common_defaults": {
+    "annual_land_lease_inr": 300000,
+    "annual_maintenance_rate_of_hardware": 0.05,
+    "annual_software_cost_inr": 60000,
+    "assumption_class": "illustrative_user_editable",
+    "operating_days_per_year": 330,
+    "source": "Not sourced in this project; editable placeholder for calculator demonstration only."
+  },
+  "configurations": {
+    "ac_2port": {
+      "assumption_class": "illustrative_user_editable",
+      "charger_ports": [
+        {
+          "count": 2,
+          "rated_kw_each": 7.4,
+          "type": "AC"
+        }
+      ],
+      "civil_installation_cost_inr": 200000,
+      "connection_upgrade_cost_inr": 250000,
+      "hardware_cost_inr": 350000,
+      "id": "ac_2port",
+      "name": "AC · 2 × 7.4 kW ports",
+      "rated_power_kw": 14.8,
+      "source": "Not sourced in this project; editable placeholder for calculator demonstration only."
+    },
+    "dc_1port": {
+      "assumption_class": "illustrative_user_editable",
+      "charger_ports": [
+        {
+          "count": 1,
+          "rated_kw_each": 60.0,
+          "type": "DC"
+        }
+      ],
+      "civil_installation_cost_inr": 500000,
+      "connection_upgrade_cost_inr": 1500000,
+      "hardware_cost_inr": 2500000,
+      "id": "dc_1port",
+      "name": "DC · 1 × 60 kW port",
+      "rated_power_kw": 60.0,
+      "source": "Not sourced in this project; editable placeholder for calculator demonstration only."
+    },
+    "mixed_ac_dc": {
+      "assumption_class": "illustrative_user_editable",
+      "charger_ports": [
+        {
+          "count": 2,
+          "rated_kw_each": 7.4,
+          "type": "AC"
+        },
+        {
+          "count": 1,
+          "rated_kw_each": 60.0,
+          "type": "DC"
+        }
+      ],
+      "civil_installation_cost_inr": 700000,
+      "connection_upgrade_cost_inr": 1750000,
+      "hardware_cost_inr": 2850000,
+      "id": "mixed_ac_dc",
+      "name": "Mixed · 2 × 7.4 kW AC + 1 × 60 kW DC",
+      "rated_power_kw": 74.8,
+      "source": "Not sourced in this project; editable placeholder for calculator demonstration only."
+    }
+  },
+  "currency": "INR",
+  "default_configuration_id": "mixed_ac_dc",
+  "exclusions": [
+    "Taxes, GST treatment and tax credits.",
+    "Financing, interest, depreciation, working capital and discount rate.",
+    "Demand charges, time-of-use pricing, payment fees, downtime, queues and billing losses.",
+    "Grid feasibility, connection quotations, upstream upgrades beyond the editable placeholder, and permitting delays.",
+    "Land acquisition; the illustrative annual lease placeholder is not a local quote.",
+    "Charger replacement, residual value, project lifecycle degradation and maintenance contract quotations.",
+    "Any Karnataka-specific validation of charger configuration, cost, tariff, utilisation or revenue assumptions."
+  ],
+  "formula_definitions": {
+    "annual_electricity_cost_inr": "Annual energy delivered × electricity purchase tariff per kWh.",
+    "annual_energy_kwh": "Total assumed rated kW × 24 hours/day × operating days/year × utilisation rate.",
+    "annual_maintenance_inr": "Scenario-adjusted hardware CAPEX × annual maintenance rate.",
+    "annual_operating_margin_inr": "Gross charging revenue − annual OPEX.",
+    "annual_opex_inr": "Electricity cost + maintenance + software + annual land lease.",
+    "annual_revenue_inr": "Annual energy delivered × charging tariff per kWh.",
+    "break_even_utilisation_rate": "(Annual lease + software + maintenance) / (rated kW × 24 × operating days × (charging tariff − purchase tariff)); null if tariff spread is nonpositive.",
+    "hardware_capex": "Configuration hardware cost × scenario capital cost multiplier.",
+    "initial_capex": "(Hardware + civil/installation + connection/upgrade cost) × scenario capital cost multiplier.",
+    "simple_payback_years": "Initial CAPEX / annual operating margin, only when annual operating margin is positive."
+  },
+  "input_register": [
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "ac_2port",
+      "geography": null,
+      "input": "rated_power_kw",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "kW",
+      "value": 14.8
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "ac_2port",
+      "geography": null,
+      "input": "hardware_cost_inr",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR",
+      "value": 350000
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "ac_2port",
+      "geography": null,
+      "input": "civil_installation_cost_inr",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR",
+      "value": 200000
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "ac_2port",
+      "geography": null,
+      "input": "connection_upgrade_cost_inr",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR",
+      "value": 250000
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "dc_1port",
+      "geography": null,
+      "input": "rated_power_kw",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "kW",
+      "value": 60.0
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "dc_1port",
+      "geography": null,
+      "input": "hardware_cost_inr",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR",
+      "value": 2500000
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "dc_1port",
+      "geography": null,
+      "input": "civil_installation_cost_inr",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR",
+      "value": 500000
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "dc_1port",
+      "geography": null,
+      "input": "connection_upgrade_cost_inr",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR",
+      "value": 1500000
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "mixed_ac_dc",
+      "geography": null,
+      "input": "rated_power_kw",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "kW",
+      "value": 74.8
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "mixed_ac_dc",
+      "geography": null,
+      "input": "hardware_cost_inr",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR",
+      "value": 2850000
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "mixed_ac_dc",
+      "geography": null,
+      "input": "civil_installation_cost_inr",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR",
+      "value": 700000
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": "mixed_ac_dc",
+      "geography": null,
+      "input": "connection_upgrade_cost_inr",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR",
+      "value": 1750000
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": null,
+      "geography": null,
+      "input": "operating_days_per_year",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "days/year",
+      "value": 330
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": null,
+      "geography": null,
+      "input": "annual_land_lease_inr",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR/year",
+      "value": 300000
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": null,
+      "geography": null,
+      "input": "annual_software_cost_inr",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR/year",
+      "value": 60000
+    },
+    {
+      "classification": "illustrative_user_editable",
+      "configuration_id": null,
+      "geography": null,
+      "input": "annual_maintenance_rate_of_hardware",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "rate",
+      "value": 0.05
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "utilisation_rate",
+      "scenario_id": "conservative",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "fraction",
+      "value": 0.08
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "capital_cost_multiplier",
+      "scenario_id": "conservative",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "multiplier",
+      "value": 1.25
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "electricity_purchase_tariff_inr_per_kwh",
+      "scenario_id": "conservative",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR/kWh",
+      "value": 10.0
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "charging_tariff_inr_per_kwh",
+      "scenario_id": "conservative",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR/kWh",
+      "value": 15.0
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "utilisation_rate",
+      "scenario_id": "base",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "fraction",
+      "value": 0.16
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "capital_cost_multiplier",
+      "scenario_id": "base",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "multiplier",
+      "value": 1.0
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "electricity_purchase_tariff_inr_per_kwh",
+      "scenario_id": "base",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR/kWh",
+      "value": 9.0
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "charging_tariff_inr_per_kwh",
+      "scenario_id": "base",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR/kWh",
+      "value": 17.0
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "utilisation_rate",
+      "scenario_id": "optimistic",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "fraction",
+      "value": 0.24
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "capital_cost_multiplier",
+      "scenario_id": "optimistic",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "multiplier",
+      "value": 0.9
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "electricity_purchase_tariff_inr_per_kwh",
+      "scenario_id": "optimistic",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR/kWh",
+      "value": 8.0
+    },
+    {
+      "classification": "illustrative_scenario",
+      "configuration_id": null,
+      "geography": null,
+      "input": "charging_tariff_inr_per_kwh",
+      "scenario_id": "optimistic",
+      "source_date": null,
+      "source_reference": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "unit": "INR/kWh",
+      "value": 19.0
+    }
+  ],
+  "model_status": "illustrative_only_not_bankable",
+  "operating_margin_definition": "Revenue minus modeled OPEX only; not net income or profitability.",
+  "revenue_definition": "Gross charging revenue before any excluded fees, taxes, financing or loss adjustments.",
+  "scenario_results_by_configuration": {
+    "ac_2port": {
+      "base": {
+        "calculation_status": "illustrative_only_not_bankable",
+        "financial_metrics": {
+          "annual_energy_delivered_kwh": 18754.56,
+          "annual_operating_margin_inr": -227463.52,
+          "annual_opex_breakdown_inr": {
+            "electricity_purchase": 168791.04,
+            "land_lease": 300000.0,
+            "maintenance": 17500.0,
+            "software": 60000.0
+          },
+          "annual_opex_inr": 546291.04,
+          "annual_revenue_inr": 318827.52,
+          "break_even_status": "operating break-even before CAPEX",
+          "break_even_utilisation_rate_before_capex": 0.402569,
+          "capex_breakdown_inr": {
+            "civil_installation": 200000.0,
+            "connection_upgrade": 250000.0,
+            "hardware": 350000.0
+          },
+          "capital_cost_multiplier_assumed": 1.0,
+          "charging_tariff_inr_per_kwh_assumed": 17.0,
+          "electricity_purchase_tariff_inr_per_kwh_assumed": 9.0,
+          "initial_capex_inr": 800000.0,
+          "payback_status": "not calculated: annual operating margin is not positive",
+          "rated_power_kw_assumed": 14.8,
+          "simple_payback_years": null,
+          "utilisation_rate_assumed": 0.16
+        },
+        "interpretation": "Illustrative arithmetic under editable assumptions only; not a forecast, profitability finding, commercial-viability claim, or bankable estimate.",
+        "missing_inputs": [],
+        "scenario_id": "base"
+      },
+      "conservative": {
+        "calculation_status": "illustrative_only_not_bankable",
+        "financial_metrics": {
+          "annual_energy_delivered_kwh": 9377.28,
+          "annual_operating_margin_inr": -334988.6,
+          "annual_opex_breakdown_inr": {
+            "electricity_purchase": 93772.8,
+            "land_lease": 300000.0,
+            "maintenance": 21875.0,
+            "software": 60000.0
+          },
+          "annual_opex_inr": 475647.8,
+          "annual_revenue_inr": 140659.2,
+          "break_even_status": "operating break-even before CAPEX",
+          "break_even_utilisation_rate_before_capex": 0.651575,
+          "capex_breakdown_inr": {
+            "civil_installation": 250000.0,
+            "connection_upgrade": 312500.0,
+            "hardware": 437500.0
+          },
+          "capital_cost_multiplier_assumed": 1.25,
+          "charging_tariff_inr_per_kwh_assumed": 15.0,
+          "electricity_purchase_tariff_inr_per_kwh_assumed": 10.0,
+          "initial_capex_inr": 1000000.0,
+          "payback_status": "not calculated: annual operating margin is not positive",
+          "rated_power_kw_assumed": 14.8,
+          "simple_payback_years": null,
+          "utilisation_rate_assumed": 0.08
+        },
+        "interpretation": "Illustrative arithmetic under editable assumptions only; not a forecast, profitability finding, commercial-viability claim, or bankable estimate.",
+        "missing_inputs": [],
+        "scenario_id": "conservative"
+      },
+      "optimistic": {
+        "calculation_status": "illustrative_only_not_bankable",
+        "financial_metrics": {
+          "annual_energy_delivered_kwh": 28131.84,
+          "annual_operating_margin_inr": -66299.76,
+          "annual_opex_breakdown_inr": {
+            "electricity_purchase": 225054.72,
+            "land_lease": 300000.0,
+            "maintenance": 15750.0,
+            "software": 60000.0
+          },
+          "annual_opex_inr": 600804.72,
+          "annual_revenue_inr": 534504.96,
+          "break_even_status": "operating break-even before CAPEX",
+          "break_even_utilisation_rate_before_capex": 0.29142,
+          "capex_breakdown_inr": {
+            "civil_installation": 180000.0,
+            "connection_upgrade": 225000.0,
+            "hardware": 315000.0
+          },
+          "capital_cost_multiplier_assumed": 0.9,
+          "charging_tariff_inr_per_kwh_assumed": 19.0,
+          "electricity_purchase_tariff_inr_per_kwh_assumed": 8.0,
+          "initial_capex_inr": 720000.0,
+          "payback_status": "not calculated: annual operating margin is not positive",
+          "rated_power_kw_assumed": 14.8,
+          "simple_payback_years": null,
+          "utilisation_rate_assumed": 0.24
+        },
+        "interpretation": "Illustrative arithmetic under editable assumptions only; not a forecast, profitability finding, commercial-viability claim, or bankable estimate.",
+        "missing_inputs": [],
+        "scenario_id": "optimistic"
+      }
+    },
+    "dc_1port": {
+      "base": {
+        "calculation_status": "illustrative_only_not_bankable",
+        "financial_metrics": {
+          "annual_energy_delivered_kwh": 76032.0,
+          "annual_operating_margin_inr": 123256.0,
+          "annual_opex_breakdown_inr": {
+            "electricity_purchase": 684288.0,
+            "land_lease": 300000.0,
+            "maintenance": 125000.0,
+            "software": 60000.0
+          },
+          "annual_opex_inr": 1169288.0,
+          "annual_revenue_inr": 1292544.0,
+          "break_even_status": "operating break-even before CAPEX",
+          "break_even_utilisation_rate_before_capex": 0.127578,
+          "capex_breakdown_inr": {
+            "civil_installation": 500000.0,
+            "connection_upgrade": 1500000.0,
+            "hardware": 2500000.0
+          },
+          "capital_cost_multiplier_assumed": 1.0,
+          "charging_tariff_inr_per_kwh_assumed": 17.0,
+          "electricity_purchase_tariff_inr_per_kwh_assumed": 9.0,
+          "initial_capex_inr": 4500000.0,
+          "payback_status": "calculated from positive illustrative operating margin",
+          "rated_power_kw_assumed": 60.0,
+          "simple_payback_years": 36.51,
+          "utilisation_rate_assumed": 0.16
+        },
+        "interpretation": "Illustrative arithmetic under editable assumptions only; not a forecast, profitability finding, commercial-viability claim, or bankable estimate.",
+        "missing_inputs": [],
+        "scenario_id": "base"
+      },
+      "conservative": {
+        "calculation_status": "illustrative_only_not_bankable",
+        "financial_metrics": {
+          "annual_energy_delivered_kwh": 38016.0,
+          "annual_operating_margin_inr": -326170.0,
+          "annual_opex_breakdown_inr": {
+            "electricity_purchase": 380160.0,
+            "land_lease": 300000.0,
+            "maintenance": 156250.0,
+            "software": 60000.0
+          },
+          "annual_opex_inr": 896410.0,
+          "annual_revenue_inr": 570240.0,
+          "break_even_status": "operating break-even before CAPEX",
+          "break_even_utilisation_rate_before_capex": 0.217277,
+          "capex_breakdown_inr": {
+            "civil_installation": 625000.0,
+            "connection_upgrade": 1875000.0,
+            "hardware": 3125000.0
+          },
+          "capital_cost_multiplier_assumed": 1.25,
+          "charging_tariff_inr_per_kwh_assumed": 15.0,
+          "electricity_purchase_tariff_inr_per_kwh_assumed": 10.0,
+          "initial_capex_inr": 5625000.0,
+          "payback_status": "not calculated: annual operating margin is not positive",
+          "rated_power_kw_assumed": 60.0,
+          "simple_payback_years": null,
+          "utilisation_rate_assumed": 0.08
+        },
+        "interpretation": "Illustrative arithmetic under editable assumptions only; not a forecast, profitability finding, commercial-viability claim, or bankable estimate.",
+        "missing_inputs": [],
+        "scenario_id": "conservative"
+      },
+      "optimistic": {
+        "calculation_status": "illustrative_only_not_bankable",
+        "financial_metrics": {
+          "annual_energy_delivered_kwh": 114048.0,
+          "annual_operating_margin_inr": 782028.0,
+          "annual_opex_breakdown_inr": {
+            "electricity_purchase": 912384.0,
+            "land_lease": 300000.0,
+            "maintenance": 112500.0,
+            "software": 60000.0
+          },
+          "annual_opex_inr": 1384884.0,
+          "annual_revenue_inr": 2166912.0,
+          "break_even_status": "operating break-even before CAPEX",
+          "break_even_utilisation_rate_before_capex": 0.090393,
+          "capex_breakdown_inr": {
+            "civil_installation": 450000.0,
+            "connection_upgrade": 1350000.0,
+            "hardware": 2250000.0
+          },
+          "capital_cost_multiplier_assumed": 0.9,
+          "charging_tariff_inr_per_kwh_assumed": 19.0,
+          "electricity_purchase_tariff_inr_per_kwh_assumed": 8.0,
+          "initial_capex_inr": 4050000.0,
+          "payback_status": "calculated from positive illustrative operating margin",
+          "rated_power_kw_assumed": 60.0,
+          "simple_payback_years": 5.18,
+          "utilisation_rate_assumed": 0.24
+        },
+        "interpretation": "Illustrative arithmetic under editable assumptions only; not a forecast, profitability finding, commercial-viability claim, or bankable estimate.",
+        "missing_inputs": [],
+        "scenario_id": "optimistic"
+      }
+    },
+    "mixed_ac_dc": {
+      "base": {
+        "calculation_status": "illustrative_only_not_bankable",
+        "financial_metrics": {
+          "annual_energy_delivered_kwh": 94786.56,
+          "annual_operating_margin_inr": 255792.48,
+          "annual_opex_breakdown_inr": {
+            "electricity_purchase": 853079.04,
+            "land_lease": 300000.0,
+            "maintenance": 142500.0,
+            "software": 60000.0
+          },
+          "annual_opex_inr": 1355579.04,
+          "annual_revenue_inr": 1611371.52,
+          "break_even_status": "operating break-even before CAPEX",
+          "break_even_utilisation_rate_before_capex": 0.106028,
+          "capex_breakdown_inr": {
+            "civil_installation": 700000.0,
+            "connection_upgrade": 1750000.0,
+            "hardware": 2850000.0
+          },
+          "capital_cost_multiplier_assumed": 1.0,
+          "charging_tariff_inr_per_kwh_assumed": 17.0,
+          "electricity_purchase_tariff_inr_per_kwh_assumed": 9.0,
+          "initial_capex_inr": 5300000.0,
+          "payback_status": "calculated from positive illustrative operating margin",
+          "rated_power_kw_assumed": 74.8,
+          "simple_payback_years": 20.72,
+          "utilisation_rate_assumed": 0.16
+        },
+        "interpretation": "Illustrative arithmetic under editable assumptions only; not a forecast, profitability finding, commercial-viability claim, or bankable estimate.",
+        "missing_inputs": [],
+        "scenario_id": "base"
+      },
+      "conservative": {
+        "calculation_status": "illustrative_only_not_bankable",
+        "financial_metrics": {
+          "annual_energy_delivered_kwh": 47393.28,
+          "annual_operating_margin_inr": -301158.6,
+          "annual_opex_breakdown_inr": {
+            "electricity_purchase": 473932.8,
+            "land_lease": 300000.0,
+            "maintenance": 178125.0,
+            "software": 60000.0
+          },
+          "annual_opex_inr": 1012057.8,
+          "annual_revenue_inr": 710899.2,
+          "break_even_status": "operating break-even before CAPEX",
+          "break_even_utilisation_rate_before_capex": 0.181671,
+          "capex_breakdown_inr": {
+            "civil_installation": 875000.0,
+            "connection_upgrade": 2187500.0,
+            "hardware": 3562500.0
+          },
+          "capital_cost_multiplier_assumed": 1.25,
+          "charging_tariff_inr_per_kwh_assumed": 15.0,
+          "electricity_purchase_tariff_inr_per_kwh_assumed": 10.0,
+          "initial_capex_inr": 6625000.0,
+          "payback_status": "not calculated: annual operating margin is not positive",
+          "rated_power_kw_assumed": 74.8,
+          "simple_payback_years": null,
+          "utilisation_rate_assumed": 0.08
+        },
+        "interpretation": "Illustrative arithmetic under editable assumptions only; not a forecast, profitability finding, commercial-viability claim, or bankable estimate.",
+        "missing_inputs": [],
+        "scenario_id": "conservative"
+      },
+      "optimistic": {
+        "calculation_status": "illustrative_only_not_bankable",
+        "financial_metrics": {
+          "annual_energy_delivered_kwh": 142179.84,
+          "annual_operating_margin_inr": 1075728.24,
+          "annual_opex_breakdown_inr": {
+            "electricity_purchase": 1137438.72,
+            "land_lease": 300000.0,
+            "maintenance": 128250.0,
+            "software": 60000.0
+          },
+          "annual_opex_inr": 1625688.72,
+          "annual_revenue_inr": 2701416.96,
+          "break_even_status": "operating break-even before CAPEX",
+          "break_even_utilisation_rate_before_capex": 0.074924,
+          "capex_breakdown_inr": {
+            "civil_installation": 630000.0,
+            "connection_upgrade": 1575000.0,
+            "hardware": 2565000.0
+          },
+          "capital_cost_multiplier_assumed": 0.9,
+          "charging_tariff_inr_per_kwh_assumed": 19.0,
+          "electricity_purchase_tariff_inr_per_kwh_assumed": 8.0,
+          "initial_capex_inr": 4770000.0,
+          "payback_status": "calculated from positive illustrative operating margin",
+          "rated_power_kw_assumed": 74.8,
+          "simple_payback_years": 4.43,
+          "utilisation_rate_assumed": 0.24
+        },
+        "interpretation": "Illustrative arithmetic under editable assumptions only; not a forecast, profitability finding, commercial-viability claim, or bankable estimate.",
+        "missing_inputs": [],
+        "scenario_id": "optimistic"
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "assumption_class": "illustrative_scenario",
+      "capital_cost_multiplier": 1.25,
+      "charging_tariff_inr_per_kwh": 15.0,
+      "electricity_purchase_tariff_inr_per_kwh": 10.0,
+      "id": "conservative",
+      "label": "Conservative",
+      "source": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "utilisation_rate": 0.08
+    },
+    {
+      "assumption_class": "illustrative_scenario",
+      "capital_cost_multiplier": 1.0,
+      "charging_tariff_inr_per_kwh": 17.0,
+      "electricity_purchase_tariff_inr_per_kwh": 9.0,
+      "id": "base",
+      "label": "Base",
+      "source": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "utilisation_rate": 0.16
+    },
+    {
+      "assumption_class": "illustrative_scenario",
+      "capital_cost_multiplier": 0.9,
+      "charging_tariff_inr_per_kwh": 19.0,
+      "electricity_purchase_tariff_inr_per_kwh": 8.0,
+      "id": "optimistic",
+      "label": "Optimistic",
+      "source": "Not sourced in this project; editable placeholder for calculator demonstration only.",
+      "utilisation_rate": 0.24
+    }
+  ],
+  "schema_version": 1,
+  "sensitivity_by_configuration_and_scenario": {
+    "ac_2port": {
+      "base": {
+        "capital_cost_multiplier": [
+          {
+            "annual_operating_margin_inr": -223963.52,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -225713.52,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -227463.52,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -229213.52,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -230963.52,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "charging_tariff": [
+          {
+            "annual_operating_margin_inr": -291229.02,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -259346.27,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -227463.52,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -195580.77,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -163698.02,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "electricity_purchase_tariff": [
+          {
+            "annual_operating_margin_inr": -193705.31,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -210584.42,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -227463.52,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -244342.62,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -261221.73,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "scenario_id": "base",
+        "utilisation": [
+          {
+            "annual_operating_margin_inr": -330613.6,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.05
+          },
+          {
+            "annual_operating_margin_inr": -283727.2,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.1
+          },
+          {
+            "annual_operating_margin_inr": -236840.8,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.15
+          },
+          {
+            "annual_operating_margin_inr": -189954.4,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.2
+          },
+          {
+            "annual_operating_margin_inr": -143068.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.25
+          },
+          {
+            "annual_operating_margin_inr": -96181.6,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.3
+          }
+        ]
+      },
+      "conservative": {
+        "capital_cost_multiplier": [
+          {
+            "annual_operating_margin_inr": -330613.6,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -332801.1,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -334988.6,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -337176.1,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -339363.6,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "charging_tariff": [
+          {
+            "annual_operating_margin_inr": -363120.44,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -349054.52,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -334988.6,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -320922.68,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -306856.76,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "electricity_purchase_tariff": [
+          {
+            "annual_operating_margin_inr": -316234.04,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -325611.32,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -334988.6,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -344365.88,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -353743.16,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "scenario_id": "conservative",
+        "utilisation": [
+          {
+            "annual_operating_margin_inr": -352571.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.05
+          },
+          {
+            "annual_operating_margin_inr": -323267.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.1
+          },
+          {
+            "annual_operating_margin_inr": -293963.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.15
+          },
+          {
+            "annual_operating_margin_inr": -264659.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.2
+          },
+          {
+            "annual_operating_margin_inr": -235355.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.25
+          },
+          {
+            "annual_operating_margin_inr": -206051.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.3
+          }
+        ]
+      },
+      "optimistic": {
+        "capital_cost_multiplier": [
+          {
+            "annual_operating_margin_inr": -63149.76,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -64724.76,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -66299.76,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -67874.76,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -69449.76,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "charging_tariff": [
+          {
+            "annual_operating_margin_inr": -173200.75,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -119750.26,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -66299.76,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -12849.26,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": 40601.23,
+            "multiplier": 1.2,
+            "simple_payback_years": 17.73
+          }
+        ],
+        "electricity_purchase_tariff": [
+          {
+            "annual_operating_margin_inr": -21288.82,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -43794.29,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -66299.76,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -88805.23,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -111310.7,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "scenario_id": "optimistic",
+        "utilisation": [
+          {
+            "annual_operating_margin_inr": -311281.2,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.05
+          },
+          {
+            "annual_operating_margin_inr": -246812.4,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.1
+          },
+          {
+            "annual_operating_margin_inr": -182343.6,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.15
+          },
+          {
+            "annual_operating_margin_inr": -117874.8,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.2
+          },
+          {
+            "annual_operating_margin_inr": -53406.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.25
+          },
+          {
+            "annual_operating_margin_inr": 11062.8,
+            "simple_payback_years": 65.08,
+            "utilisation_rate": 0.3
+          }
+        ]
+      }
+    },
+    "dc_1port": {
+      "base": {
+        "capital_cost_multiplier": [
+          {
+            "annual_operating_margin_inr": 148256.0,
+            "multiplier": 0.8,
+            "simple_payback_years": 24.28
+          },
+          {
+            "annual_operating_margin_inr": 135756.0,
+            "multiplier": 0.9,
+            "simple_payback_years": 29.83
+          },
+          {
+            "annual_operating_margin_inr": 123256.0,
+            "multiplier": 1.0,
+            "simple_payback_years": 36.51
+          },
+          {
+            "annual_operating_margin_inr": 110756.0,
+            "multiplier": 1.1,
+            "simple_payback_years": 44.69
+          },
+          {
+            "annual_operating_margin_inr": 98256.0,
+            "multiplier": 1.2,
+            "simple_payback_years": 54.96
+          }
+        ],
+        "charging_tariff": [
+          {
+            "annual_operating_margin_inr": -135252.8,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -5998.4,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": 123256.0,
+            "multiplier": 1.0,
+            "simple_payback_years": 36.51
+          },
+          {
+            "annual_operating_margin_inr": 252510.4,
+            "multiplier": 1.1,
+            "simple_payback_years": 17.82
+          },
+          {
+            "annual_operating_margin_inr": 381764.8,
+            "multiplier": 1.2,
+            "simple_payback_years": 11.79
+          }
+        ],
+        "electricity_purchase_tariff": [
+          {
+            "annual_operating_margin_inr": 260113.6,
+            "multiplier": 0.8,
+            "simple_payback_years": 17.3
+          },
+          {
+            "annual_operating_margin_inr": 191684.8,
+            "multiplier": 0.9,
+            "simple_payback_years": 23.48
+          },
+          {
+            "annual_operating_margin_inr": 123256.0,
+            "multiplier": 1.0,
+            "simple_payback_years": 36.51
+          },
+          {
+            "annual_operating_margin_inr": 54827.2,
+            "multiplier": 1.1,
+            "simple_payback_years": 82.08
+          },
+          {
+            "annual_operating_margin_inr": -13601.6,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "scenario_id": "base",
+        "utilisation": [
+          {
+            "annual_operating_margin_inr": -294920.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.05
+          },
+          {
+            "annual_operating_margin_inr": -104840.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.1
+          },
+          {
+            "annual_operating_margin_inr": 85240.0,
+            "simple_payback_years": 52.79,
+            "utilisation_rate": 0.15
+          },
+          {
+            "annual_operating_margin_inr": 275320.0,
+            "simple_payback_years": 16.34,
+            "utilisation_rate": 0.2
+          },
+          {
+            "annual_operating_margin_inr": 465400.0,
+            "simple_payback_years": 9.67,
+            "utilisation_rate": 0.25
+          },
+          {
+            "annual_operating_margin_inr": 655480.0,
+            "simple_payback_years": 6.87,
+            "utilisation_rate": 0.3
+          }
+        ]
+      },
+      "conservative": {
+        "capital_cost_multiplier": [
+          {
+            "annual_operating_margin_inr": -294920.0,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -310545.0,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -326170.0,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -341795.0,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -357420.0,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "charging_tariff": [
+          {
+            "annual_operating_margin_inr": -440218.0,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -383194.0,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -326170.0,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -269146.0,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -212122.0,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "electricity_purchase_tariff": [
+          {
+            "annual_operating_margin_inr": -250138.0,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -288154.0,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -326170.0,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -364186.0,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -402202.0,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "scenario_id": "conservative",
+        "utilisation": [
+          {
+            "annual_operating_margin_inr": -397450.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.05
+          },
+          {
+            "annual_operating_margin_inr": -278650.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.1
+          },
+          {
+            "annual_operating_margin_inr": -159850.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.15
+          },
+          {
+            "annual_operating_margin_inr": -41050.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.2
+          },
+          {
+            "annual_operating_margin_inr": 77750.0,
+            "simple_payback_years": 72.35,
+            "utilisation_rate": 0.25
+          },
+          {
+            "annual_operating_margin_inr": 196550.0,
+            "simple_payback_years": 28.62,
+            "utilisation_rate": 0.3
+          }
+        ]
+      },
+      "optimistic": {
+        "capital_cost_multiplier": [
+          {
+            "annual_operating_margin_inr": 804528.0,
+            "multiplier": 0.8,
+            "simple_payback_years": 4.03
+          },
+          {
+            "annual_operating_margin_inr": 793278.0,
+            "multiplier": 0.9,
+            "simple_payback_years": 4.59
+          },
+          {
+            "annual_operating_margin_inr": 782028.0,
+            "multiplier": 1.0,
+            "simple_payback_years": 5.18
+          },
+          {
+            "annual_operating_margin_inr": 770778.0,
+            "multiplier": 1.1,
+            "simple_payback_years": 5.78
+          },
+          {
+            "annual_operating_margin_inr": 759528.0,
+            "multiplier": 1.2,
+            "simple_payback_years": 6.4
+          }
+        ],
+        "charging_tariff": [
+          {
+            "annual_operating_margin_inr": 348645.6,
+            "multiplier": 0.8,
+            "simple_payback_years": 11.62
+          },
+          {
+            "annual_operating_margin_inr": 565336.8,
+            "multiplier": 0.9,
+            "simple_payback_years": 7.16
+          },
+          {
+            "annual_operating_margin_inr": 782028.0,
+            "multiplier": 1.0,
+            "simple_payback_years": 5.18
+          },
+          {
+            "annual_operating_margin_inr": 998719.2,
+            "multiplier": 1.1,
+            "simple_payback_years": 4.06
+          },
+          {
+            "annual_operating_margin_inr": 1215410.4,
+            "multiplier": 1.2,
+            "simple_payback_years": 3.33
+          }
+        ],
+        "electricity_purchase_tariff": [
+          {
+            "annual_operating_margin_inr": 964504.8,
+            "multiplier": 0.8,
+            "simple_payback_years": 4.2
+          },
+          {
+            "annual_operating_margin_inr": 873266.4,
+            "multiplier": 0.9,
+            "simple_payback_years": 4.64
+          },
+          {
+            "annual_operating_margin_inr": 782028.0,
+            "multiplier": 1.0,
+            "simple_payback_years": 5.18
+          },
+          {
+            "annual_operating_margin_inr": 690789.6,
+            "multiplier": 1.1,
+            "simple_payback_years": 5.86
+          },
+          {
+            "annual_operating_margin_inr": 599551.2,
+            "multiplier": 1.2,
+            "simple_payback_years": 6.76
+          }
+        ],
+        "scenario_id": "optimistic",
+        "utilisation": [
+          {
+            "annual_operating_margin_inr": -211140.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.05
+          },
+          {
+            "annual_operating_margin_inr": 50220.0,
+            "simple_payback_years": 80.65,
+            "utilisation_rate": 0.1
+          },
+          {
+            "annual_operating_margin_inr": 311580.0,
+            "simple_payback_years": 13.0,
+            "utilisation_rate": 0.15
+          },
+          {
+            "annual_operating_margin_inr": 572940.0,
+            "simple_payback_years": 7.07,
+            "utilisation_rate": 0.2
+          },
+          {
+            "annual_operating_margin_inr": 834300.0,
+            "simple_payback_years": 4.85,
+            "utilisation_rate": 0.25
+          },
+          {
+            "annual_operating_margin_inr": 1095660.0,
+            "simple_payback_years": 3.7,
+            "utilisation_rate": 0.3
+          }
+        ]
+      }
+    },
+    "mixed_ac_dc": {
+      "base": {
+        "capital_cost_multiplier": [
+          {
+            "annual_operating_margin_inr": 284292.48,
+            "multiplier": 0.8,
+            "simple_payback_years": 14.91
+          },
+          {
+            "annual_operating_margin_inr": 270042.48,
+            "multiplier": 0.9,
+            "simple_payback_years": 17.66
+          },
+          {
+            "annual_operating_margin_inr": 255792.48,
+            "multiplier": 1.0,
+            "simple_payback_years": 20.72
+          },
+          {
+            "annual_operating_margin_inr": 241542.48,
+            "multiplier": 1.1,
+            "simple_payback_years": 24.14
+          },
+          {
+            "annual_operating_margin_inr": 227292.48,
+            "multiplier": 1.2,
+            "simple_payback_years": 27.98
+          }
+        ],
+        "charging_tariff": [
+          {
+            "annual_operating_margin_inr": -66481.82,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": 94655.33,
+            "multiplier": 0.9,
+            "simple_payback_years": 55.99
+          },
+          {
+            "annual_operating_margin_inr": 255792.48,
+            "multiplier": 1.0,
+            "simple_payback_years": 20.72
+          },
+          {
+            "annual_operating_margin_inr": 416929.63,
+            "multiplier": 1.1,
+            "simple_payback_years": 12.71
+          },
+          {
+            "annual_operating_margin_inr": 578066.78,
+            "multiplier": 1.2,
+            "simple_payback_years": 9.17
+          }
+        ],
+        "electricity_purchase_tariff": [
+          {
+            "annual_operating_margin_inr": 426408.29,
+            "multiplier": 0.8,
+            "simple_payback_years": 12.43
+          },
+          {
+            "annual_operating_margin_inr": 341100.38,
+            "multiplier": 0.9,
+            "simple_payback_years": 15.54
+          },
+          {
+            "annual_operating_margin_inr": 255792.48,
+            "multiplier": 1.0,
+            "simple_payback_years": 20.72
+          },
+          {
+            "annual_operating_margin_inr": 170484.58,
+            "multiplier": 1.1,
+            "simple_payback_years": 31.09
+          },
+          {
+            "annual_operating_margin_inr": 85176.67,
+            "multiplier": 1.2,
+            "simple_payback_years": 62.22
+          }
+        ],
+        "scenario_id": "base",
+        "utilisation": [
+          {
+            "annual_operating_margin_inr": -265533.6,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.05
+          },
+          {
+            "annual_operating_margin_inr": -28567.2,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.1
+          },
+          {
+            "annual_operating_margin_inr": 208399.2,
+            "simple_payback_years": 25.43,
+            "utilisation_rate": 0.15
+          },
+          {
+            "annual_operating_margin_inr": 445365.6,
+            "simple_payback_years": 11.9,
+            "utilisation_rate": 0.2
+          },
+          {
+            "annual_operating_margin_inr": 682332.0,
+            "simple_payback_years": 7.77,
+            "utilisation_rate": 0.25
+          },
+          {
+            "annual_operating_margin_inr": 919298.4,
+            "simple_payback_years": 5.77,
+            "utilisation_rate": 0.3
+          }
+        ]
+      },
+      "conservative": {
+        "capital_cost_multiplier": [
+          {
+            "annual_operating_margin_inr": -265533.6,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -283346.1,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -301158.6,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -318971.1,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -336783.6,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "charging_tariff": [
+          {
+            "annual_operating_margin_inr": -443338.44,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -372248.52,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -301158.6,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -230068.68,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -158978.76,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "electricity_purchase_tariff": [
+          {
+            "annual_operating_margin_inr": -206372.04,
+            "multiplier": 0.8,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -253765.32,
+            "multiplier": 0.9,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -301158.6,
+            "multiplier": 1.0,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -348551.88,
+            "multiplier": 1.1,
+            "simple_payback_years": null
+          },
+          {
+            "annual_operating_margin_inr": -395945.16,
+            "multiplier": 1.2,
+            "simple_payback_years": null
+          }
+        ],
+        "scenario_id": "conservative",
+        "utilisation": [
+          {
+            "annual_operating_margin_inr": -390021.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.05
+          },
+          {
+            "annual_operating_margin_inr": -241917.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.1
+          },
+          {
+            "annual_operating_margin_inr": -93813.0,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.15
+          },
+          {
+            "annual_operating_margin_inr": 54291.0,
+            "simple_payback_years": 122.03,
+            "utilisation_rate": 0.2
+          },
+          {
+            "annual_operating_margin_inr": 202395.0,
+            "simple_payback_years": 32.73,
+            "utilisation_rate": 0.25
+          },
+          {
+            "annual_operating_margin_inr": 350499.0,
+            "simple_payback_years": 18.9,
+            "utilisation_rate": 0.3
+          }
+        ]
+      },
+      "optimistic": {
+        "capital_cost_multiplier": [
+          {
+            "annual_operating_margin_inr": 1101378.24,
+            "multiplier": 0.8,
+            "simple_payback_years": 3.46
+          },
+          {
+            "annual_operating_margin_inr": 1088553.24,
+            "multiplier": 0.9,
+            "simple_payback_years": 3.94
+          },
+          {
+            "annual_operating_margin_inr": 1075728.24,
+            "multiplier": 1.0,
+            "simple_payback_years": 4.43
+          },
+          {
+            "annual_operating_margin_inr": 1062903.24,
+            "multiplier": 1.1,
+            "simple_payback_years": 4.94
+          },
+          {
+            "annual_operating_margin_inr": 1050078.24,
+            "multiplier": 1.2,
+            "simple_payback_years": 5.45
+          }
+        ],
+        "charging_tariff": [
+          {
+            "annual_operating_margin_inr": 535444.85,
+            "multiplier": 0.8,
+            "simple_payback_years": 8.91
+          },
+          {
+            "annual_operating_margin_inr": 805586.54,
+            "multiplier": 0.9,
+            "simple_payback_years": 5.92
+          },
+          {
+            "annual_operating_margin_inr": 1075728.24,
+            "multiplier": 1.0,
+            "simple_payback_years": 4.43
+          },
+          {
+            "annual_operating_margin_inr": 1345869.94,
+            "multiplier": 1.1,
+            "simple_payback_years": 3.54
+          },
+          {
+            "annual_operating_margin_inr": 1616011.63,
+            "multiplier": 1.2,
+            "simple_payback_years": 2.95
+          }
+        ],
+        "electricity_purchase_tariff": [
+          {
+            "annual_operating_margin_inr": 1303215.98,
+            "multiplier": 0.8,
+            "simple_payback_years": 3.66
+          },
+          {
+            "annual_operating_margin_inr": 1189472.11,
+            "multiplier": 0.9,
+            "simple_payback_years": 4.01
+          },
+          {
+            "annual_operating_margin_inr": 1075728.24,
+            "multiplier": 1.0,
+            "simple_payback_years": 4.43
+          },
+          {
+            "annual_operating_margin_inr": 961984.37,
+            "multiplier": 1.1,
+            "simple_payback_years": 4.96
+          },
+          {
+            "annual_operating_margin_inr": 848240.5,
+            "multiplier": 1.2,
+            "simple_payback_years": 5.62
+          }
+        ],
+        "scenario_id": "optimistic",
+        "utilisation": [
+          {
+            "annual_operating_margin_inr": -162421.2,
+            "simple_payback_years": null,
+            "utilisation_rate": 0.05
+          },
+          {
+            "annual_operating_margin_inr": 163407.6,
+            "simple_payback_years": 29.19,
+            "utilisation_rate": 0.1
+          },
+          {
+            "annual_operating_margin_inr": 489236.4,
+            "simple_payback_years": 9.75,
+            "utilisation_rate": 0.15
+          },
+          {
+            "annual_operating_margin_inr": 815065.2,
+            "simple_payback_years": 5.85,
+            "utilisation_rate": 0.2
+          },
+          {
+            "annual_operating_margin_inr": 1140894.0,
+            "simple_payback_years": 4.18,
+            "utilisation_rate": 0.25
+          },
+          {
+            "annual_operating_margin_inr": 1466722.8,
+            "simple_payback_years": 3.25,
+            "utilisation_rate": 0.3
+          }
+        ]
+      }
+    }
+  },
+  "sensitivity_factor_sets": {
+    "capital_cost_multipliers": [
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2
+    ],
+    "charging_tariff_multipliers": [
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2
+    ],
+    "electricity_purchase_tariff_multipliers": [
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2
+    ],
+    "utilisation_rates": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ]
+  },
+  "warning": "No verified local cost, tariff, utilisation or site inputs are available in the project. Every numeric default is illustrative and editable. Do not treat results as a forecast, market quote, profitability finding, or bankable estimate."
+}

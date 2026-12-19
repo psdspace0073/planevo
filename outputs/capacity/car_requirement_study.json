@@ -1,0 +1,216 @@
+{
+ "title": "Car charger requirement sensitivity (issue F)",
+ "built_by": "PYTHONPATH=src python -m evinfra.prediction.car_requirement_study",
+ "horizon": "2027-12",
+ "formula": "energy requirement = sum over units of ceil(max(0, D_u - Q_u) / q_new) (statewide net: one residual for the state): D = public car energy demand, Q = practical capacity of listed compatible chargers (central listings), q_new = practical kWh/day of one new 60 kW gun",
+ "factors": {
+  "fleet_quantile": "modelled forecast P10 / P50 / P90 (forecast.interval)",
+  "km_per_day": "surveyed (S38, Bengaluru)",
+  "kwh_per_km": "certified (S40 WLTP); high = previous assumption",
+  "public_share": "surveyed main location (S38), not metered energy",
+  "vehicle_power": "survey-derived (S38 Table 6)",
+  "service_standard": "assumption (busy-hour P(wait) 0.2 / 0.3 / 0.5)",
+  "hours_per_day": "assumption (12 / 18 / 24 h, unsourced)",
+  "availability": "reported operating shares (S49, S50)"
+ },
+ "engine_base": {
+  "energy_requirement": 392.0,
+  "energy_requirement_statewide_net": 113.0,
+  "demand_kwh_day": 249288.3,
+  "practical_capacity_kwh_day": 235765.4,
+  "residual_share_of_demand": 0.0542
+ },
+ "one_at_a_time": [
+  {
+   "factor": "kwh_per_km",
+   "basis": "certified (S40 WLTP); high = previous assumption",
+   "at_low": 392.0,
+   "at_base": 392.0,
+   "at_high": 1705.0,
+   "swing": 1313.0
+  },
+  {
+   "factor": "availability",
+   "basis": "reported operating shares (S49, S50)",
+   "at_low": 1320.0,
+   "at_base": 392.0,
+   "at_high": 319.0,
+   "swing": 1001.0
+  },
+  {
+   "factor": "km_per_day",
+   "basis": "surveyed (S38, Bengaluru)",
+   "at_low": 67.0,
+   "at_base": 392.0,
+   "at_high": 919.0,
+   "swing": 852.0
+  },
+  {
+   "factor": "service_standard",
+   "basis": "assumption (busy-hour P(wait) 0.2 / 0.3 / 0.5)",
+   "at_low": 865.0,
+   "at_base": 392.0,
+   "at_high": 60.0,
+   "swing": 805.0
+  },
+  {
+   "factor": "public_share",
+   "basis": "surveyed main location (S38), not metered energy",
+   "at_low": 97.0,
+   "at_base": 392.0,
+   "at_high": 850.0,
+   "swing": 753.0
+  },
+  {
+   "factor": "fleet_quantile",
+   "basis": "modelled forecast P10 / P50 / P90 (forecast.interval)",
+   "at_low": 160.0,
+   "at_base": 392.0,
+   "at_high": 576.0,
+   "swing": 416.0
+  },
+  {
+   "factor": "vehicle_power",
+   "basis": "survey-derived (S38 Table 6)",
+   "at_low": 392.0,
+   "at_base": 392.0,
+   "at_high": 16.0,
+   "swing": 376.0
+  },
+  {
+   "factor": "hours_per_day",
+   "basis": "assumption (12 / 18 / 24 h, unsourced)",
+   "at_low": 562.0,
+   "at_base": 392.0,
+   "at_high": 392.0,
+   "swing": 170.0
+  }
+ ],
+ "full_factorial_all_factors": {
+  "min": 0.0,
+  "p10": 6.0,
+  "p50": 407.0,
+  "p90": 2825.0,
+  "max": 12237.0,
+  "share_zero": 0.0384,
+  "runs": 6561
+ },
+ "full_factorial_statewide_net_all_factors": {
+  "min": 0.0,
+  "p10": 0.0,
+  "p50": 138.0,
+  "p90": 2789.0,
+  "max": 12401.0,
+  "share_zero": 0.4544,
+  "runs": 6561
+ },
+ "aggregation": "engine figure = sum of unit shortfalls (energy.requirement_aggregation = unit_sum); statewide_net (previous) reported beside it",
+ "full_factorial_evidence_factors_only": {
+  "min": 0.0,
+  "p10": 12.0,
+  "p50": 412.0,
+  "p90": 2522.0,
+  "max": 7718.0,
+  "share_zero": 0.0137,
+  "runs": 729,
+  "held_at_base": [
+   "service_standard",
+   "hours_per_day"
+  ]
+ },
+ "variance_shares_all_factors": {
+  "fleet_quantile": {
+   "first_order": 0.0183,
+   "total_effect": 0.0383
+  },
+  "km_per_day": {
+   "first_order": 0.104,
+   "total_effect": 0.2033
+  },
+  "kwh_per_km": {
+   "first_order": 0.145,
+   "total_effect": 0.2643
+  },
+  "public_share": {
+   "first_order": 0.0675,
+   "total_effect": 0.1333
+  },
+  "vehicle_power": {
+   "first_order": 0.1459,
+   "total_effect": 0.2998
+  },
+  "service_standard": {
+   "first_order": 0.1084,
+   "total_effect": 0.2376
+  },
+  "hours_per_day": {
+   "first_order": 0.0014,
+   "total_effect": 0.0021
+  },
+  "availability": {
+   "first_order": 0.092,
+   "total_effect": 0.175
+  }
+ },
+ "variance_shares_evidence_factors": {
+  "fleet_quantile": {
+   "first_order": 0.0236,
+   "total_effect": 0.0446
+  },
+  "km_per_day": {
+   "first_order": 0.1336,
+   "total_effect": 0.235
+  },
+  "kwh_per_km": {
+   "first_order": 0.189,
+   "total_effect": 0.3087
+  },
+  "public_share": {
+   "first_order": 0.0873,
+   "total_effect": 0.1555
+  },
+  "vehicle_power": {
+   "first_order": 0.1802,
+   "total_effect": 0.3345
+  },
+  "availability": {
+   "first_order": 0.1201,
+   "total_effect": 0.2048
+  }
+ },
+ "demand_vs_capacity_contribution": {
+  "demand_side_factors": [
+   "fleet_quantile",
+   "km_per_day",
+   "kwh_per_km",
+   "public_share"
+  ],
+  "capacity_side_factors": [
+   "vehicle_power",
+   "service_standard",
+   "hours_per_day",
+   "availability"
+  ],
+  "demand_kwh_day_range": [
+   115988.0,
+   786915.5
+  ],
+  "capacity_kwh_day_range": [
+   117627.0,
+   690267.0
+  ]
+ },
+ "norm_requirement_sites_by_scenario": {
+  "central_low": 1413,
+  "base": 1942,
+  "central_high": 3495,
+  "stress_low": 1413,
+  "stress_high": 3495
+ },
+ "norm_note": "coverage-norm requirement (corridor DC + urban cells, requirements.json requirement_car_family); independent of every factor above",
+ "finding": "The energy-based car requirement (sum of unit shortfalls) at 2027-12 ranges 0-12237 chargers over the full factorial (P10-P90 6-2825; 4% of runs need none); with assumptions held at base and only evidence-backed factors varied, 0-7718 (P10-P90 12-2522). Largest total-effect shares: vehicle_power 0.2998, kwh_per_km 0.2643, service_standard 0.2376. The base value is one point of a wide, skewed distribution: report the range and its drivers beside the norm requirement, which does not depend on any of these factors.",
+ "engine_stamp": {
+  "config_sha256": "2edac04b6353dcd6d1c9e7ef607535e7606f9b7152745cf4de977fda33312fc1",
+  "engine_code_sha256": "6c662e641cd5b2365d2ee2e079242fe7d73994efc19bd6b45dc9502621b14084"
+ }
+}

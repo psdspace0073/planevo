@@ -1,0 +1,326 @@
+{
+ "before": {
+  "sites": 622,
+  "new_sites": 588,
+  "back_ups": 34,
+  "eligible_candidates": 4369,
+  "public_inr_lakh": 4997.8,
+  "operator_inr_lakh": 4253.9,
+  "category_a": 67,
+  "category_b": 79,
+  "category_c": 476,
+  "category_a_subsidy_share": 0.195,
+  "people_newly_in_reach": 7744759,
+  "settlements": 3501,
+  "highway_km_closed": 7565,
+  "town_squares": 345,
+  "objective": 1.1702
+ },
+ "after": {
+  "sites": 610,
+  "new_sites": 579,
+  "back_ups": 31,
+  "eligible_candidates": 3048,
+  "public_inr_lakh": 4995.8,
+  "operator_inr_lakh": 4077.5,
+  "category_a": 64,
+  "category_b": 102,
+  "category_c": 444,
+  "category_a_subsidy_share": 0.187,
+  "people_newly_in_reach": 7572395,
+  "settlements": 3478,
+  "highway_km_closed": 7276,
+  "town_squares": 309,
+  "objective": 1.0821
+ },
+ "kept": 504,
+ "left_the_plan": 118,
+ "why_they_left": {
+  "unconfirmed: access_not_recorded": 83,
+  "excluded: police": 19,
+  "excluded: private": 3,
+  "displaced": 2,
+  "unconfirmed: private_business": 5,
+  "unconfirmed: emergency_compound": 5,
+  "excluded: campus": 1
+ },
+ "joined_the_plan": 106,
+ "premises": {
+  "eligible: open_by_nature": 2666,
+  "eligible: access_recorded": 374,
+  "eligible: government_office": 531,
+  "eligible: public_parking": 35,
+  "unconfirmed: access_not_recorded": 748,
+  "excluded: police": 334,
+  "unconfirmed: emergency_compound": 57,
+  "unconfirmed: private_business": 138,
+  "excluded: private": 23,
+  "excluded: campus": 15,
+  "excluded: defence": 4,
+  "excluded: prison": 2,
+  "unconfirmed: operational_land": 186
+ },
+ "districts": [
+  {
+   "unit": "Bagalkote",
+   "sites_before": 19,
+   "sites_after": 17,
+   "lakh_before": 125.6,
+   "lakh_after": 112.4,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Bengaluru Urban",
+   "sites_before": 73,
+   "sites_after": 72,
+   "lakh_before": 530.2,
+   "lakh_after": 543.9,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Bengaluru Rural",
+   "sites_before": 8,
+   "sites_after": 8,
+   "lakh_before": 66.1,
+   "lakh_after": 66.1,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Belagavi",
+   "sites_before": 32,
+   "sites_after": 28,
+   "lakh_before": 264.5,
+   "lakh_after": 215.1,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Ballari + Vijayanagar",
+   "sites_before": 23,
+   "sites_after": 25,
+   "lakh_before": 196.2,
+   "lakh_after": 218.2,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Bidar",
+   "sites_before": 13,
+   "sites_after": 11,
+   "lakh_before": 101.8,
+   "lakh_after": 80.7,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Vijayapura",
+   "sites_before": 17,
+   "sites_after": 18,
+   "lakh_before": 112.4,
+   "lakh_after": 123.4,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Chamarajanagara",
+   "sites_before": 10,
+   "sites_after": 10,
+   "lakh_before": 74.1,
+   "lakh_after": 74.1,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Chikkamagaluru",
+   "sites_before": 20,
+   "sites_after": 21,
+   "lakh_before": 162.2,
+   "lakh_after": 168.8,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Chitradurga",
+   "sites_before": 15,
+   "sites_after": 15,
+   "lakh_before": 115.9,
+   "lakh_after": 120.3,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Dakshina Kannada",
+   "sites_before": 28,
+   "sites_after": 26,
+   "lakh_before": 213.4,
+   "lakh_after": 216,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Davangere",
+   "sites_before": 14,
+   "sites_after": 15,
+   "lakh_before": 130.4,
+   "lakh_after": 133.5,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Dharwad",
+   "sites_before": 28,
+   "sites_after": 27,
+   "lakh_before": 261.8,
+   "lakh_after": 255.2,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Gadag",
+   "sites_before": 11,
+   "sites_after": 10,
+   "lakh_before": 113.3,
+   "lakh_after": 98.7,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Kalaburagi",
+   "sites_before": 32,
+   "sites_after": 31,
+   "lakh_before": 244.2,
+   "lakh_after": 237.6,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Hassan",
+   "sites_before": 32,
+   "sites_after": 29,
+   "lakh_before": 275,
+   "lakh_after": 239.3,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Haveri",
+   "sites_before": 7,
+   "sites_after": 8,
+   "lakh_before": 46.3,
+   "lakh_after": 52.9,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Kodagu",
+   "sites_before": 10,
+   "sites_after": 9,
+   "lakh_before": 79.3,
+   "lakh_after": 72.7,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Kolar + Chikkaballapura",
+   "sites_before": 17,
+   "sites_after": 19,
+   "lakh_before": 124.7,
+   "lakh_after": 153.8,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Koppal",
+   "sites_before": 12,
+   "sites_after": 13,
+   "lakh_before": 91.7,
+   "lakh_after": 107.1,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Mandya",
+   "sites_before": 12,
+   "sites_after": 15,
+   "lakh_before": 79.3,
+   "lakh_after": 111.5,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Mysuru",
+   "sites_before": 63,
+   "sites_after": 64,
+   "lakh_before": 540.8,
+   "lakh_after": 570.3,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Raichur",
+   "sites_before": 13,
+   "sites_after": 13,
+   "lakh_before": 110.6,
+   "lakh_after": 110.6,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Shivamogga",
+   "sites_before": 18,
+   "sites_after": 12,
+   "lakh_before": 160.4,
+   "lakh_after": 104.9,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Tumakuru",
+   "sites_before": 23,
+   "sites_after": 26,
+   "lakh_before": 201.4,
+   "lakh_after": 230.1,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Udupi",
+   "sites_before": 21,
+   "sites_after": 21,
+   "lakh_before": 180.3,
+   "lakh_after": 189.1,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Uttara Kannada",
+   "sites_before": 28,
+   "sites_after": 25,
+   "lakh_before": 209.8,
+   "lakh_after": 210.3,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Ramanagara",
+   "sites_before": 11,
+   "sites_after": 10,
+   "lakh_before": 77.1,
+   "lakh_after": 78.5,
+   "state_changed": false,
+   "planning_date_changed": false
+  },
+  {
+   "unit": "Yadgir",
+   "sites_before": 11,
+   "sites_after": 11,
+   "lakh_before": 96.5,
+   "lakh_after": 88.6,
+   "state_changed": false,
+   "planning_date_changed": false
+  }
+ ]
+}

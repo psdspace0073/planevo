@@ -1,0 +1,2017 @@
+{
+ "title": "Demand evidence (S46) vs previous assumptions",
+ "method": "    PYTHONPATH=src python -m evinfra.prediction.demand_evidence_comparison            # writes outputs/demand/...     PYTHONPATH=src python -m evinfra.prediction.demand_evidence_comparison --check    # compare, write nothing     PYTHONPATH=src python -m evinfra.prediction.demand_evidence_comparison --force    # replace a differing file",
+ "runs": {
+  "previous": {
+   "energy.parameter_set": "assumption",
+   "energy.fleet_basis": "since_2022"
+  },
+  "fleet_only": {
+   "energy.parameter_set": "assumption",
+   "energy.fleet_basis": "registered_stock"
+  },
+  "factors_only": {
+   "energy.parameter_set": "evidence",
+   "energy.fleet_basis": "since_2022"
+  },
+  "evidence": {
+   "energy.parameter_set": "evidence",
+   "energy.fleet_basis": "registered_stock"
+  }
+ },
+ "registrations_unchanged": true,
+ "statewide": {
+  "previous": {
+   "2026-09": {
+    "fleet_by_segment": {
+     "two_wheeler": 713749.0,
+     "two_wheeler_hire": 32898.0,
+     "e_auto": 23909.0,
+     "e_rickshaw": 2506.0,
+     "three_wheeler_goods": 10706.0,
+     "car_private": 65683.0,
+     "car_cab": 9104.0,
+     "bus": 2002.0,
+     "goods": 2657.0,
+     "other": 550.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 225667.6,
+     "lev": 203250.1
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 34483.6,
+     "car_cab": 191184.0,
+     "two_wheeler": 37471.8,
+     "two_wheeler_hire": 41451.5,
+     "e_auto": 124326.8
+    },
+    "additional_chargers": {
+     "car": 0,
+     "lev": 25553
+    }
+   },
+   "2027-12": {
+    "fleet_by_segment": {
+     "two_wheeler": 1037837.0,
+     "two_wheeler_hire": 54502.0,
+     "e_auto": 43232.0,
+     "e_rickshaw": 3503.0,
+     "three_wheeler_goods": 12904.0,
+     "car_private": 119695.0,
+     "car_cab": 10734.0,
+     "bus": 2217.0,
+     "goods": 5631.0,
+     "other": 814.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 288253.9,
+     "lev": 347965.4
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 62839.9,
+     "car_cab": 225414.0,
+     "two_wheeler": 54486.4,
+     "two_wheeler_hire": 68672.5,
+     "e_auto": 224806.4
+    },
+    "additional_chargers": {
+     "car": 0,
+     "lev": 46118
+    }
+   },
+   "2030-12": {
+    "fleet_by_segment": {
+     "two_wheeler": 1929096.0,
+     "two_wheeler_hire": 120410.0,
+     "e_auto": 164705.0,
+     "e_rickshaw": 5974.0,
+     "three_wheeler_goods": 14081.0,
+     "car_private": 456952.0,
+     "car_cab": 11258.0,
+     "bus": 2403.0,
+     "goods": 20396.0,
+     "other": 1471.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 476317.8,
+     "lev": 1109460.1
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 239899.8,
+     "car_cab": 236418.0,
+     "two_wheeler": 101277.5,
+     "two_wheeler_hire": 151716.6,
+     "e_auto": 856466.0
+    },
+    "additional_chargers": {
+     "car": 1146,
+     "lev": 135115
+    }
+   }
+  },
+  "fleet_only": {
+   "2026-09": {
+    "fleet_by_segment": {
+     "two_wheeler": 760926.0,
+     "two_wheeler_hire": 38377.0,
+     "e_auto": 25301.0,
+     "e_rickshaw": 3182.0,
+     "three_wheeler_goods": 12046.0,
+     "car_private": 71794.0,
+     "car_cab": 10127.0,
+     "bus": 2034.0,
+     "goods": 2756.0,
+     "other": 573.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 250358.9,
+     "lev": 219868.8
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 37691.8,
+     "car_cab": 212667.0,
+     "two_wheeler": 39948.6,
+     "two_wheeler_hire": 48355.0,
+     "e_auto": 131565.2
+    },
+    "additional_chargers": {
+     "car": 0,
+     "lev": 28717
+    }
+   },
+   "2027-12": {
+    "fleet_by_segment": {
+     "two_wheeler": 1085014.0,
+     "two_wheeler_hire": 59981.0,
+     "e_auto": 44624.0,
+     "e_rickshaw": 4179.0,
+     "three_wheeler_goods": 14244.0,
+     "car_private": 125806.0,
+     "car_cab": 11757.0,
+     "bus": 2249.0,
+     "goods": 5730.0,
+     "other": 837.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 312945.1,
+     "lev": 364584.1
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 66048.2,
+     "car_cab": 246897.0,
+     "two_wheeler": 56963.2,
+     "two_wheeler_hire": 75576.1,
+     "e_auto": 232044.8
+    },
+    "additional_chargers": {
+     "car": 0,
+     "lev": 49283
+    }
+   },
+   "2030-12": {
+    "fleet_by_segment": {
+     "two_wheeler": 1976273.0,
+     "two_wheeler_hire": 125889.0,
+     "e_auto": 166097.0,
+     "e_rickshaw": 6650.0,
+     "three_wheeler_goods": 15421.0,
+     "car_private": 463063.0,
+     "car_cab": 12281.0,
+     "bus": 2435.0,
+     "goods": 20495.0,
+     "other": 1494.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 501009.1,
+     "lev": 1126078.9
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 243108.1,
+     "car_cab": 257901.0,
+     "two_wheeler": 103754.3,
+     "two_wheeler_hire": 158620.1,
+     "e_auto": 863704.4
+    },
+    "additional_chargers": {
+     "car": 1267,
+     "lev": 138280
+    }
+   }
+  },
+  "factors_only": {
+   "2026-09": {
+    "fleet_by_segment": {
+     "two_wheeler": 713749.0,
+     "two_wheeler_hire": 32898.0,
+     "e_auto": 23909.0,
+     "e_rickshaw": 2506.0,
+     "three_wheeler_goods": 10706.0,
+     "car_private": 65683.0,
+     "car_cab": 9104.0,
+     "bus": 2002.0,
+     "goods": 2657.0,
+     "other": 550.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 134278.4,
+     "lev": 281941.7
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 126307.7,
+     "car_cab": 7970.7,
+     "two_wheeler": 244865.6,
+     "two_wheeler_hire": 25802.6,
+     "e_auto": 11273.5
+    },
+    "additional_chargers": {
+     "car": 0,
+     "lev": 68044
+    }
+   },
+   "2027-12": {
+    "fleet_by_segment": {
+     "two_wheeler": 1037837.0,
+     "two_wheeler_hire": 54502.0,
+     "e_auto": 43232.0,
+     "e_rickshaw": 3503.0,
+     "three_wheeler_goods": 12904.0,
+     "car_private": 119695.0,
+     "car_cab": 10734.0,
+     "bus": 2217.0,
+     "goods": 5631.0,
+     "other": 814.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 239570.0,
+     "lev": 419182.0
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 230172.1,
+     "car_cab": 9397.8,
+     "two_wheeler": 356050.4,
+     "two_wheeler_hire": 42747.0,
+     "e_auto": 20384.6
+    },
+    "additional_chargers": {
+     "car": 34,
+     "lev": 103637
+    }
+   },
+   "2030-12": {
+    "fleet_by_segment": {
+     "two_wheeler": 1929096.0,
+     "two_wheeler_hire": 120410.0,
+     "e_auto": 164705.0,
+     "e_rickshaw": 5974.0,
+     "three_wheeler_goods": 14081.0,
+     "car_private": 456952.0,
+     "car_cab": 11258.0,
+     "bus": 2403.0,
+     "goods": 20396.0,
+     "other": 1471.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 888570.1,
+     "lev": 833915.5
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 878713.5,
+     "car_cab": 9856.6,
+     "two_wheeler": 661814.3,
+     "two_wheeler_hire": 94440.0,
+     "e_auto": 77661.2
+    },
+    "additional_chargers": {
+     "car": 5535,
+     "lev": 205644
+    }
+   }
+  },
+  "evidence": {
+   "2026-09": {
+    "fleet_by_segment": {
+     "two_wheeler": 760926.0,
+     "two_wheeler_hire": 38377.0,
+     "e_auto": 25301.0,
+     "e_rickshaw": 3182.0,
+     "three_wheeler_goods": 12046.0,
+     "car_private": 71794.0,
+     "car_cab": 10127.0,
+     "bus": 2034.0,
+     "goods": 2756.0,
+     "other": 573.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 146925.4,
+     "lev": 303080.3
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 138059.0,
+     "car_cab": 8866.4,
+     "two_wheeler": 261050.6,
+     "two_wheeler_hire": 30099.8,
+     "e_auto": 11929.9
+    },
+    "additional_chargers": {
+     "car": 0,
+     "lev": 73666
+    }
+   },
+   "2027-12": {
+    "fleet_by_segment": {
+     "two_wheeler": 1085014.0,
+     "two_wheeler_hire": 59981.0,
+     "e_auto": 44624.0,
+     "e_rickshaw": 4179.0,
+     "three_wheeler_goods": 14244.0,
+     "car_private": 125806.0,
+     "car_cab": 11757.0,
+     "bus": 2249.0,
+     "goods": 5730.0,
+     "other": 837.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 252217.0,
+     "lev": 440320.7
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 241923.5,
+     "car_cab": 10293.5,
+     "two_wheeler": 372235.4,
+     "two_wheeler_hire": 47044.3,
+     "e_auto": 21041.0
+    },
+    "additional_chargers": {
+     "car": 138,
+     "lev": 109259
+    }
+   },
+   "2030-12": {
+    "fleet_by_segment": {
+     "two_wheeler": 1976273.0,
+     "two_wheeler_hire": 125889.0,
+     "e_auto": 166097.0,
+     "e_rickshaw": 6650.0,
+     "three_wheeler_goods": 15421.0,
+     "car_private": 463063.0,
+     "car_cab": 12281.0,
+     "bus": 2435.0,
+     "goods": 20495.0,
+     "other": 1494.0
+    },
+    "demand_kwh_day_by_family": {
+     "car": 901217.1,
+     "lev": 855054.1
+    },
+    "demand_kwh_day_by_segment": {
+     "car_private": 890464.9,
+     "car_cab": 10752.3,
+     "two_wheeler": 677999.3,
+     "two_wheeler_hire": 98737.3,
+     "e_auto": 78317.6
+    },
+    "additional_chargers": {
+     "car": 5639,
+     "lev": 211265
+    }
+   }
+  }
+ },
+ "requirement_car_family_base": {
+  "previous": {
+   "energy_aggregation": "unit_sum",
+   "energy_statewide_net_2027_12": 0,
+   "energy_statewide_net_2030_12": 1146,
+   "energy_unit_sum_2027_12": 192,
+   "energy_unit_sum_2030_12": 1388,
+   "units_short_car_2027_12": 1,
+   "norm_sites_corridor_plus_urban": 1942,
+   "energy_additional_car_chargers_2027_12": 192,
+   "energy_additional_car_chargers_2030_12": 1388,
+   "requirement_2027_12": 1942,
+   "requirement_2030_12": 1942,
+   "binding_2027_12": "norm",
+   "binding_2030_12": "norm",
+   "additional_chargers_by_class_2027_12": {
+    "dc_car_60kW": 0,
+    "ac_car_7.4kW_equivalent": 0,
+    "lev_12kW": 46118
+   },
+   "additional_chargers_by_class_2030_12": {
+    "dc_car_60kW": 1146,
+    "ac_car_7.4kW_equivalent": 8440,
+    "lev_12kW": 135115
+   }
+  },
+  "fleet_only": {
+   "energy_aggregation": "unit_sum",
+   "energy_statewide_net_2027_12": 0,
+   "energy_statewide_net_2030_12": 1267,
+   "energy_unit_sum_2027_12": 298,
+   "energy_unit_sum_2030_12": 1498,
+   "units_short_car_2027_12": 1,
+   "norm_sites_corridor_plus_urban": 1942,
+   "energy_additional_car_chargers_2027_12": 298,
+   "energy_additional_car_chargers_2030_12": 1498,
+   "requirement_2027_12": 1942,
+   "requirement_2030_12": 1942,
+   "binding_2027_12": "norm",
+   "binding_2030_12": "norm",
+   "additional_chargers_by_class_2027_12": {
+    "dc_car_60kW": 0,
+    "ac_car_7.4kW_equivalent": 0,
+    "lev_12kW": 49283
+   },
+   "additional_chargers_by_class_2030_12": {
+    "dc_car_60kW": 1267,
+    "ac_car_7.4kW_equivalent": 9319,
+    "lev_12kW": 138280
+   }
+  },
+  "factors_only": {
+   "energy_aggregation": "unit_sum",
+   "energy_statewide_net_2027_12": 34,
+   "energy_statewide_net_2030_12": 5535,
+   "energy_unit_sum_2027_12": 341,
+   "energy_unit_sum_2030_12": 5576,
+   "units_short_car_2027_12": 6,
+   "norm_sites_corridor_plus_urban": 1942,
+   "energy_additional_car_chargers_2027_12": 341,
+   "energy_additional_car_chargers_2030_12": 5576,
+   "requirement_2027_12": 1942,
+   "requirement_2030_12": 5576,
+   "binding_2027_12": "norm",
+   "binding_2030_12": "energy",
+   "additional_chargers_by_class_2027_12": {
+    "dc_car_60kW": 34,
+    "ac_car_7.4kW_equivalent": 253,
+    "lev_12kW": 103637
+   },
+   "additional_chargers_by_class_2030_12": {
+    "dc_car_60kW": 5535,
+    "ac_car_7.4kW_equivalent": 41908,
+    "lev_12kW": 205644
+   }
+  },
+  "evidence": {
+   "energy_aggregation": "unit_sum",
+   "energy_statewide_net_2027_12": 138,
+   "energy_statewide_net_2030_12": 5639,
+   "energy_unit_sum_2027_12": 412,
+   "energy_unit_sum_2030_12": 5648,
+   "units_short_car_2027_12": 6,
+   "norm_sites_corridor_plus_urban": 1942,
+   "energy_additional_car_chargers_2027_12": 412,
+   "energy_additional_car_chargers_2030_12": 5648,
+   "requirement_2027_12": 1942,
+   "requirement_2030_12": 5648,
+   "binding_2027_12": "norm",
+   "binding_2030_12": "energy",
+   "additional_chargers_by_class_2027_12": {
+    "dc_car_60kW": 138,
+    "ac_car_7.4kW_equivalent": 1038,
+    "lev_12kW": 109259
+   },
+   "additional_chargers_by_class_2030_12": {
+    "dc_car_60kW": 5639,
+    "ac_car_7.4kW_equivalent": 42691,
+    "lev_12kW": 211265
+   }
+  }
+ },
+ "attribution_observed_fleet": [
+  {
+   "step": "previous engine (assumptions, fleet since 2022)",
+   "car": 225667.6,
+   "lev": 203250.1
+  },
+  {
+   "step": "+ fleet: registered stock (pre-2022 added)",
+   "car": 250358.9,
+   "lev": 219868.8
+  },
+  {
+   "step": "+ daily km: surveyed (S38)",
+   "car": 148838.0,
+   "lev": 153689.4
+  },
+  {
+   "step": "+ kWh/km: certified, maker-weighted (S39/S40)",
+   "car": 102276.2,
+   "lev": 135738.9
+  },
+  {
+   "step": "+ public share: surveyed (S38)",
+   "car": 146925.4,
+   "lev": 303080.3
+  }
+ ],
+ "units": {
+  "summary": {
+   "car": {
+    "spearman_unit_demand": 0.99064039408867,
+    "top_unit_previous": "525",
+    "top_unit_evidence": "525",
+    "region_state_changes": 3,
+    "capacity_gap_changes": 8
+   },
+   "lev": {
+    "spearman_unit_demand": 0.677832512315271,
+    "top_unit_previous": "525",
+    "top_unit_evidence": "525",
+    "region_state_changes": 16,
+    "capacity_gap_changes": 1
+   }
+  },
+  "rows": [
+   {
+    "unit_key": "524",
+    "name": "Bagalkote",
+    "demand_kwh_day_previous": {
+     "car": 130.2,
+     "lev": 400.3
+    },
+    "demand_kwh_day_evidence": {
+     "car": 410.5,
+     "lev": 2445.4
+    },
+    "fleet_previous": 7103.0,
+    "fleet_evidence": 7410.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Emerging shortage"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2029-12",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "525",
+    "name": "Bengaluru Urban",
+    "demand_kwh_day_previous": {
+     "car": 211594.4,
+     "lev": 95819.2
+    },
+    "demand_kwh_day_evidence": {
+     "car": 101295.3,
+     "lev": 166919.1
+    },
+    "fleet_previous": 471668.0,
+    "fleet_evidence": 507888.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Emerging shortage"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Emerging shortage"
+    },
+    "capacity_gap_previous": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "2027-03",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2027-07",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "526",
+    "name": "Bengaluru Rural",
+    "demand_kwh_day_previous": {
+     "car": 1650.6,
+     "lev": 832.1
+    },
+    "demand_kwh_day_evidence": {
+     "car": 2561.0,
+     "lev": 4165.9
+    },
+    "fleet_previous": 14026.0,
+    "fleet_evidence": 14462.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Emerging shortage"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Critical shortage"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2028-10",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "527",
+    "name": "Belagavi",
+    "demand_kwh_day_previous": {
+     "car": 589.1,
+     "lev": 2259.0
+    },
+    "demand_kwh_day_evidence": {
+     "car": 2135.4,
+     "lev": 12114.5
+    },
+    "fleet_previous": 35553.0,
+    "fleet_evidence": 36647.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Emerging shortage"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2029-07",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "528;738",
+    "name": "Ballari + Vijayanagar",
+    "demand_kwh_day_previous": {
+     "car": 339.2,
+     "lev": 3229.9
+    },
+    "demand_kwh_day_evidence": {
+     "car": 1113.2,
+     "lev": 4026.6
+    },
+    "fleet_previous": 11942.0,
+    "fleet_evidence": 12311.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2028-07",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "529",
+    "name": "Bidar",
+    "demand_kwh_day_previous": {
+     "car": 137.0,
+     "lev": 5294.3
+    },
+    "demand_kwh_day_evidence": {
+     "car": 275.7,
+     "lev": 1664.7
+    },
+    "fleet_previous": 4725.0,
+    "fleet_evidence": 4752.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "530",
+    "name": "Vijayapura",
+    "demand_kwh_day_previous": {
+     "car": 222.6,
+     "lev": 9755.0
+    },
+    "demand_kwh_day_evidence": {
+     "car": 754.5,
+     "lev": 4055.5
+    },
+    "fleet_previous": 11579.0,
+    "fleet_evidence": 11699.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2029-05",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "531",
+    "name": "Chamarajanagara",
+    "demand_kwh_day_previous": {
+     "car": 44.6,
+     "lev": 212.6
+    },
+    "demand_kwh_day_evidence": {
+     "car": 168.2,
+     "lev": 1065.9
+    },
+    "fleet_previous": 3019.0,
+    "fleet_evidence": 3252.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Critical shortage"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2030-04",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "532",
+    "name": "Chikkamagaluru",
+    "demand_kwh_day_previous": {
+     "car": 318.2,
+     "lev": 1410.1
+    },
+    "demand_kwh_day_evidence": {
+     "car": 1184.6,
+     "lev": 2670.2
+    },
+    "fleet_previous": 7886.0,
+    "fleet_evidence": 8352.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Emerging shortage"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "2029-06",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2026-12",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "533",
+    "name": "Chitradurga",
+    "demand_kwh_day_previous": {
+     "car": 152.2,
+     "lev": 1155.5
+    },
+    "demand_kwh_day_evidence": {
+     "car": 485.5,
+     "lev": 2847.0
+    },
+    "fleet_previous": 7714.0,
+    "fleet_evidence": 8540.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Critical shortage"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "534",
+    "name": "Dakshina Kannada",
+    "demand_kwh_day_previous": {
+     "car": 2647.1,
+     "lev": 26297.2
+    },
+    "demand_kwh_day_evidence": {
+     "car": 7813.3,
+     "lev": 10076.7
+    },
+    "fleet_previous": 29730.0,
+    "fleet_evidence": 31880.0,
+    "region_state_previous": {
+     "car": "Busy, served",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Existing shortage",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "verify first (short in CENTRAL and LOW only)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "2029-03",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "already short at 2026-09",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "535",
+    "name": "Davangere",
+    "demand_kwh_day_previous": {
+     "car": 398.5,
+     "lev": 1807.3
+    },
+    "demand_kwh_day_evidence": {
+     "car": 1250.6,
+     "lev": 4830.5
+    },
+    "fleet_previous": 14275.0,
+    "fleet_evidence": 14770.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2028-05",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "536",
+    "name": "Dharwad",
+    "demand_kwh_day_previous": {
+     "car": 563.3,
+     "lev": 9569.4
+    },
+    "demand_kwh_day_evidence": {
+     "car": 2121.9,
+     "lev": 8886.5
+    },
+    "fleet_previous": 25501.0,
+    "fleet_evidence": 26704.0,
+    "region_state_previous": {
+     "car": "Busy, served",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Busy, served",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2028-12",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "537",
+    "name": "Gadag",
+    "demand_kwh_day_previous": {
+     "car": 50.9,
+     "lev": 320.1
+    },
+    "demand_kwh_day_evidence": {
+     "car": 194.2,
+     "lev": 1303.8
+    },
+    "fleet_previous": 3784.0,
+    "fleet_evidence": 3935.0,
+    "region_state_previous": {
+     "car": "Low priority",
+     "lev": "Existing shortage"
+    },
+    "region_state_evidence": {
+     "car": "Low priority",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2028-11",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "538",
+    "name": "Kalaburagi",
+    "demand_kwh_day_previous": {
+     "car": 232.1,
+     "lev": 17824.8
+    },
+    "demand_kwh_day_evidence": {
+     "car": 779.7,
+     "lev": 4856.0
+    },
+    "fleet_previous": 12980.0,
+    "fleet_evidence": 13595.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2028-02",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "539",
+    "name": "Hassan",
+    "demand_kwh_day_previous": {
+     "car": 391.1,
+     "lev": 3651.7
+    },
+    "demand_kwh_day_evidence": {
+     "car": 1288.1,
+     "lev": 6140.5
+    },
+    "fleet_previous": 17795.0,
+    "fleet_evidence": 18602.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2029-03",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "540",
+    "name": "Haveri",
+    "demand_kwh_day_previous": {
+     "car": 89.2,
+     "lev": 464.6
+    },
+    "demand_kwh_day_evidence": {
+     "car": 334.6,
+     "lev": 2025.2
+    },
+    "fleet_previous": 5541.0,
+    "fleet_evidence": 6140.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Emerging shortage"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2030-08",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "541",
+    "name": "Kodagu",
+    "demand_kwh_day_previous": {
+     "car": 304.0,
+     "lev": 2036.7
+    },
+    "demand_kwh_day_evidence": {
+     "car": 844.7,
+     "lev": 719.7
+    },
+    "fleet_previous": 2385.0,
+    "fleet_evidence": 2434.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2029-12",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "542;630",
+    "name": "Kolar + Chikkaballapura",
+    "demand_kwh_day_previous": {
+     "car": 438.4,
+     "lev": 1916.5
+    },
+    "demand_kwh_day_evidence": {
+     "car": 1406.4,
+     "lev": 6929.0
+    },
+    "fleet_previous": 20410.0,
+    "fleet_evidence": 21009.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Critical shortage"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2029-01",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "543",
+    "name": "Koppal",
+    "demand_kwh_day_previous": {
+     "car": 80.8,
+     "lev": 219.8
+    },
+    "demand_kwh_day_evidence": {
+     "car": 220.1,
+     "lev": 1120.3
+    },
+    "fleet_previous": 3347.0,
+    "fleet_evidence": 3406.0,
+    "region_state_previous": {
+     "car": "Low priority",
+     "lev": "Possible mismatch"
+    },
+    "region_state_evidence": {
+     "car": "Low priority",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2030-01",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "544",
+    "name": "Mandya",
+    "demand_kwh_day_previous": {
+     "car": 292.9,
+     "lev": 1199.4
+    },
+    "demand_kwh_day_evidence": {
+     "car": 869.9,
+     "lev": 6199.3
+    },
+    "fleet_previous": 16915.0,
+    "fleet_evidence": 18937.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Critical shortage"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2029-09",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "545",
+    "name": "Mysuru",
+    "demand_kwh_day_previous": {
+     "car": 1827.0,
+     "lev": 3868.8
+    },
+    "demand_kwh_day_evidence": {
+     "car": 5969.3,
+     "lev": 16528.7
+    },
+    "fleet_previous": 49852.0,
+    "fleet_evidence": 51555.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "2029-11",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2027-01",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "546",
+    "name": "Raichur",
+    "demand_kwh_day_previous": {
+     "car": 133.4,
+     "lev": 812.5
+    },
+    "demand_kwh_day_evidence": {
+     "car": 416.2,
+     "lev": 2390.9
+    },
+    "fleet_previous": 6925.0,
+    "fleet_evidence": 7209.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Critical shortage"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2028-03",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "547",
+    "name": "Shivamogga",
+    "demand_kwh_day_previous": {
+     "car": 687.2,
+     "lev": 2987.8
+    },
+    "demand_kwh_day_evidence": {
+     "car": 2173.5,
+     "lev": 5495.0
+    },
+    "fleet_previous": 16656.0,
+    "fleet_evidence": 17257.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Critical shortage",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "short in all scenarios (short even with HIGH capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "2028-02",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "already short at 2026-09",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "548",
+    "name": "Tumakuru",
+    "demand_kwh_day_previous": {
+     "car": 808.0,
+     "lev": 2879.2
+    },
+    "demand_kwh_day_evidence": {
+     "car": 2775.4,
+     "lev": 10207.8
+    },
+    "fleet_previous": 29411.0,
+    "fleet_evidence": 31264.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Critical shortage"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2028-03",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "549",
+    "name": "Udupi",
+    "demand_kwh_day_previous": {
+     "car": 1163.9,
+     "lev": 4078.6
+    },
+    "demand_kwh_day_evidence": {
+     "car": 3448.8,
+     "lev": 4216.3
+    },
+    "fleet_previous": 12958.0,
+    "fleet_evidence": 13914.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "region_state_evidence": {
+     "car": "Critical shortage",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "at risk (short only in LOW capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "short in all scenarios (short even with HIGH capacity)",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "2028-06",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "already short at 2026-09",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "550",
+    "name": "Uttara Kannada",
+    "demand_kwh_day_previous": {
+     "car": 160.1,
+     "lev": 1903.4
+    },
+    "demand_kwh_day_evidence": {
+     "car": 606.6,
+     "lev": 3579.4
+    },
+    "fleet_previous": 9850.0,
+    "fleet_evidence": 10707.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Critical shortage"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2030-04",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "631",
+    "name": "Ramanagara",
+    "demand_kwh_day_previous": {
+     "car": 138.6,
+     "lev": 740.0
+    },
+    "demand_kwh_day_evidence": {
+     "car": 532.7,
+     "lev": 2972.4
+    },
+    "fleet_previous": 8530.0,
+    "fleet_evidence": 8975.0,
+    "region_state_previous": {
+     "car": "Growth zone",
+     "lev": "Emerging shortage"
+    },
+    "region_state_evidence": {
+     "car": "Growth zone",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "verify first (short in CENTRAL and LOW only)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    }
+   },
+   {
+    "unit_key": "635",
+    "name": "Yadgir",
+    "demand_kwh_day_previous": {
+     "car": 83.0,
+     "lev": 304.4
+    },
+    "demand_kwh_day_evidence": {
+     "car": 151.7,
+     "lev": 599.7
+    },
+    "fleet_previous": 1704.0,
+    "fleet_evidence": 1857.0,
+    "region_state_previous": {
+     "car": "Imminent risk",
+     "lev": "Emerging shortage"
+    },
+    "region_state_evidence": {
+     "car": "Imminent risk",
+     "lev": "Unknown (listed inventory cannot carry demand)"
+    },
+    "capacity_gap_previous": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "capacity_gap_evidence": {
+     "car": "sufficient in all scenarios",
+     "lev": "short in all scenarios (short even with HIGH capacity)"
+    },
+    "shortage_central_previous": {
+     "car": "not before 2030-12",
+     "lev": "already short at 2026-09"
+    },
+    "shortage_central_evidence": {
+     "car": "2028-04",
+     "lev": "already short at 2026-09"
+    }
+   }
+  ],
+  "region_state_counts": {
+   "previous": {
+    "car": {
+     "Growth zone": 13,
+     "Imminent risk": 12,
+     "Busy, served": 2,
+     "Low priority": 2
+    },
+    "lev": {
+     "Emerging shortage": 8,
+     "Unknown (listed inventory cannot carry demand)": 12,
+     "Critical shortage": 7,
+     "Existing shortage": 1,
+     "Possible mismatch": 1
+    }
+   },
+   "evidence": {
+    "car": {
+     "Growth zone": 13,
+     "Imminent risk": 10,
+     "Existing shortage": 1,
+     "Busy, served": 1,
+     "Low priority": 2,
+     "Critical shortage": 2
+    },
+    "lev": {
+     "Unknown (listed inventory cannot carry demand)": 27,
+     "Emerging shortage": 1,
+     "Critical shortage": 1
+    }
+   }
+  },
+  "capacity_gap_counts": {
+   "previous": {
+    "car": {
+     "sufficient in all scenarios": 27,
+     "at risk (short only in LOW capacity)": 2
+    },
+    "lev": {
+     "short in all scenarios (short even with HIGH capacity)": 28,
+     "verify first (short in CENTRAL and LOW only)": 1
+    }
+   },
+   "evidence": {
+    "car": {
+     "sufficient in all scenarios": 20,
+     "at risk (short only in LOW capacity)": 6,
+     "verify first (short in CENTRAL and LOW only)": 1,
+     "short in all scenarios (short even with HIGH capacity)": 2
+    },
+    "lev": {
+     "short in all scenarios (short even with HIGH capacity)": 29
+    }
+   }
+  }
+ },
+ "planner": {
+  "efficiency": {
+   "sites": {
+    "previous": 620,
+    "fleet_only": 620,
+    "factors_only": 620,
+    "evidence": 620
+   },
+   "jaccard_vs_previous": {
+    "previous": 1.0,
+    "fleet_only": 1.0,
+    "factors_only": 1.0,
+    "evidence": 1.0
+   },
+   "measures": {
+    "previous": {
+     "sites": 620,
+     "public_cost_inr_lakh": 4996.533,
+     "objective": 1.17531,
+     "corridor_gap_km_closed": 7576.3,
+     "corridor_gap_share_closed": 0.423,
+     "urban_gap_cells_covered": 350,
+     "urban_gap_share_covered": 0.6061,
+     "underserved_settlements_reached": 3482,
+     "underserved_towns_cities_reached": 54,
+     "settlement_weight_share_reached": 0.3233,
+     "public_cost_per_settlement_reached": 1.435,
+     "sites_within_1km_of_grade_A_listing": 16,
+     "categories": {
+      "A": 67,
+      "B": 83,
+      "C": 470
+     },
+     "category_cap": {
+      "category_A_subsidy": 974.8969,
+      "total_subsidy": 4996.5329,
+      "category_A_share": 0.1951,
+      "cap": 0.2,
+      "within_cap": true
+     },
+     "access_demand_weighted_km_before": 3.933,
+     "access_demand_weighted_km_after": 3.3579
+    },
+    "evidence": {
+     "sites": 620,
+     "public_cost_inr_lakh": 4996.533,
+     "objective": 1.17531,
+     "corridor_gap_km_closed": 7576.3,
+     "corridor_gap_share_closed": 0.423,
+     "urban_gap_cells_covered": 350,
+     "urban_gap_share_covered": 0.6061,
+     "underserved_settlements_reached": 3482,
+     "underserved_towns_cities_reached": 54,
+     "settlement_weight_share_reached": 0.3233,
+     "public_cost_per_settlement_reached": 1.435,
+     "sites_within_1km_of_grade_A_listing": 16,
+     "categories": {
+      "A": 67,
+      "B": 83,
+      "C": 470
+     },
+     "category_cap": {
+      "category_A_subsidy": 974.8969,
+      "total_subsidy": 4996.5329,
+      "category_A_share": 0.1951,
+      "cap": 0.2,
+      "within_cap": true
+     },
+     "access_demand_weighted_km_before": 3.933,
+     "access_demand_weighted_km_after": 3.3579
+    }
+   }
+  },
+  "equity": {
+   "sites": {
+    "previous": 623,
+    "fleet_only": 623,
+    "factors_only": 623,
+    "evidence": 623
+   },
+   "jaccard_vs_previous": {
+    "previous": 1.0,
+    "fleet_only": 1.0,
+    "factors_only": 1.0,
+    "evidence": 1.0
+   },
+   "measures": {
+    "previous": {
+     "sites": 623,
+     "public_cost_inr_lakh": 4997.908,
+     "objective": 1.346317,
+     "corridor_gap_km_closed": 7580.9,
+     "corridor_gap_share_closed": 0.4233,
+     "urban_gap_cells_covered": 342,
+     "urban_gap_share_covered": 0.599,
+     "underserved_settlements_reached": 4001,
+     "underserved_towns_cities_reached": 54,
+     "settlement_weight_share_reached": 0.3241,
+     "public_cost_per_settlement_reached": 1.249,
+     "sites_within_1km_of_grade_A_listing": 18,
+     "categories": {
+      "A": 68,
+      "B": 77,
+      "C": 478
+     },
+     "category_cap": {
+      "category_A_subsidy": 989.4476,
+      "total_subsidy": 4997.9076,
+      "category_A_share": 0.198,
+      "cap": 0.2,
+      "within_cap": true
+     }
+    },
+    "evidence": {
+     "sites": 623,
+     "public_cost_inr_lakh": 4997.908,
+     "objective": 1.346317,
+     "corridor_gap_km_closed": 7580.9,
+     "corridor_gap_share_closed": 0.4233,
+     "urban_gap_cells_covered": 342,
+     "urban_gap_share_covered": 0.599,
+     "underserved_settlements_reached": 4001,
+     "underserved_towns_cities_reached": 54,
+     "settlement_weight_share_reached": 0.3241,
+     "public_cost_per_settlement_reached": 1.249,
+     "sites_within_1km_of_grade_A_listing": 18,
+     "categories": {
+      "A": 68,
+      "B": 77,
+      "C": 478
+     },
+     "category_cap": {
+      "category_A_subsidy": 989.4476,
+      "total_subsidy": 4997.9076,
+      "category_A_share": 0.198,
+      "cap": 0.2,
+      "within_cap": true
+     }
+    }
+   }
+  }
+ },
+ "tornado_evidence": {
+  "car_2027_12": [
+   {
+    "parameter": "capacity_scenario (evidence weight x availability)",
+    "at_low": 1678,
+    "at_high": 0,
+    "base": 138,
+    "swing": 1678
+   },
+   {
+    "parameter": "kwh_per_km.car_private",
+    "at_low": 138,
+    "at_high": 1618,
+    "base": 138,
+    "swing": 1480
+   },
+   {
+    "parameter": "km_per_day.car_private",
+    "at_low": 0,
+    "at_high": 759,
+    "base": 138,
+    "swing": 759
+   },
+   {
+    "parameter": "capacity_model.service",
+    "at_low": 700,
+    "at_high": 0,
+    "base": 138,
+    "swing": 700
+   },
+   {
+    "parameter": "public_share.car_private",
+    "at_low": 0,
+    "at_high": 597,
+    "base": 138,
+    "swing": 597
+   },
+   {
+    "parameter": "hours_per_day",
+    "at_low": 314,
+    "at_high": 138,
+    "base": 138,
+    "swing": 176
+   },
+   {
+    "parameter": "capacity_model.power",
+    "at_low": 138,
+    "at_high": 0,
+    "base": 138,
+    "swing": 138
+   },
+   {
+    "parameter": "public_share.car_cab",
+    "at_low": 105,
+    "at_high": 216,
+    "base": 138,
+    "swing": 111
+   },
+   {
+    "parameter": "kwh_per_km.car_cab",
+    "at_low": 138,
+    "at_high": 175,
+    "base": 138,
+    "swing": 37
+   },
+   {
+    "parameter": "km_per_day.car_cab",
+    "at_low": 130,
+    "at_high": 146,
+    "base": 138,
+    "swing": 16
+   }
+  ],
+  "lev_2027_12": [
+   {
+    "parameter": "capacity_model.power",
+    "at_low": 146171,
+    "at_high": 30978,
+    "base": 109259,
+    "swing": 115193
+   },
+   {
+    "parameter": "capacity_model.service",
+    "at_low": 165984,
+    "at_high": 63912,
+    "base": 109259,
+    "swing": 102072
+   },
+   {
+    "parameter": "km_per_day.two_wheeler",
+    "at_low": 72237,
+    "at_high": 146280,
+    "base": 109259,
+    "swing": 74043
+   },
+   {
+    "parameter": "capacity_scenario (evidence weight x availability)",
+    "at_low": 168061,
+    "at_high": 102123,
+    "base": 109259,
+    "swing": 65938
+   },
+   {
+    "parameter": "kwh_per_km.two_wheeler",
+    "at_low": 89948,
+    "at_high": 146041,
+    "base": 109259,
+    "swing": 56093
+   },
+   {
+    "parameter": "public_share.two_wheeler",
+    "at_low": 93291,
+    "at_high": 125949,
+    "base": 109259,
+    "swing": 32658
+   },
+   {
+    "parameter": "public_share.two_wheeler_hire",
+    "at_low": 104525,
+    "at_high": 114660,
+    "base": 109259,
+    "swing": 10135
+   },
+   {
+    "parameter": "kwh_per_km.two_wheeler_hire",
+    "at_low": 107829,
+    "at_high": 115398,
+    "base": 109259,
+    "swing": 7569
+   },
+   {
+    "parameter": "km_per_day.two_wheeler_hire",
+    "at_low": 106305,
+    "at_high": 112212,
+    "base": 109259,
+    "swing": 5907
+   },
+   {
+    "parameter": "public_share.e_auto",
+    "at_low": 108049,
+    "at_high": 112428,
+    "base": 109259,
+    "swing": 4379
+   },
+   {
+    "parameter": "kwh_per_km.e_auto",
+    "at_low": 109018,
+    "at_high": 110051,
+    "base": 109259,
+    "swing": 1033
+   },
+   {
+    "parameter": "km_per_day.e_auto",
+    "at_low": 108944,
+    "at_high": 109573,
+    "base": 109259,
+    "swing": 629
+   },
+   {
+    "parameter": "hours_per_day",
+    "at_low": 109493,
+    "at_high": 109259,
+    "base": 109259,
+    "swing": 234
+   }
+  ]
+ },
+ "fleet_basis": {
+  "value": "registered_stock",
+  "registered_before_2022_by_segment": {
+   "bus": 32.0,
+   "car_cab": 1023.0,
+   "car_private": 6111.0,
+   "e_auto": 1392.0,
+   "e_rickshaw": 676.0,
+   "goods": 99.0,
+   "other": 23.0,
+   "three_wheeler_goods": 1340.0,
+   "two_wheeler": 47177.0,
+   "two_wheeler_hire": 5479.0
+  },
+  "registered_before_2022_attributed_to_units": 55699.0,
+  "note": "registered_stock = all BEV registrations on VAHAN (2003 onward) without retirement: registered, not active (deregistrations by fuel are not published; demand.retirement remains the survival scenario). since_2022 = the previous proxy."
+ },
+ "engine_stamp": {
+  "config_sha256": "6147bd0a82a00a20a907469467f4508ff5e811b6280e43be36ebba3f5937bae3",
+  "engine_code_sha256": "1216a70a1478ca14f6d2eb09b3ab91d289e919059563760e1318f4e58e6af3f1"
+ }
+}

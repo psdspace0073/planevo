@@ -1,0 +1,89 @@
+{
+  "candidate_count": 1,
+  "candidate_zones": [
+    {
+      "candidate_generation_method": "Select a Census 2011 district only when the checksum-verified Day 3 coverage result has zero assigned S13 OCM and S11 OSM records. Preserve its actual boundary polygon as an investigation zone; create no centroid or point site.",
+      "candidate_id": "KA-INVESTIGATE-CENSUS2011-561",
+      "candidate_name": "Gadag Census 2011 district investigation zone",
+      "candidate_type": "evidence_verification_zone",
+      "census_2011_district_code": "561",
+      "confidence": {
+        "actual_infrastructure_shortage": "Not assessed; current evidence is insufficient.",
+        "snapshot_record_absence": "High for the checksum-verified selected files and point-in-polygon method."
+      },
+      "data_limitations": [
+        "No records in these source snapshots does not mean no chargers exist and is not a confirmed infrastructure shortage.",
+        "OCM and OSM are not complete or independently field-verified inventories; mapped counts are not unique physical stations.",
+        "Boundary vintage is Census 2011; it is not a current district boundary or parcel geometry.",
+        "No RTO-to-district join or EV-demand measure is applied.",
+        "No traffic, land availability, permits, grid headroom, utilization, or site cost evidence is available."
+      ],
+      "district_name_2011": "Gadag",
+      "evidence_supporting_consideration": [
+        "No OCM record assigned in the coverage_analysis.json snapshot (count 0).",
+        "No OSM record assigned in the coverage_analysis.json snapshot (count 0).",
+        "The Day 3 spatial assignment reuses the existing map builder's point-in-polygon matching against Census 2011 district geometry."
+      ],
+      "field_verification_requirements": [
+        "Reconcile with current official and local charger inventories, then conduct field checks.",
+        "Confirm public access, operating state, connectors, rated power, and actual availability at any site found.",
+        "Obtain parcel availability, ownership, permitting and lease information before proposing a site.",
+        "Obtain utility-confirmed connection capacity, upgrade scope and cost; OSM power features are not a grid-feasibility check.",
+        "Collect common-geography demand, traffic/access and charging-utilization evidence before adequacy assessment."
+      ],
+      "geographic_unit": "Census 2011 district polygon; not a current district or site parcel",
+      "geometry_feature_id": "561",
+      "investment_priority": null,
+      "known_infrastructure_nearby": "No S13/S11 records are assigned inside this polygon in the selected snapshots. Proximity outside the boundary, completeness of either source, and operational status are not assessed.",
+      "latitude": null,
+      "lgd_name_reference": "Gadag",
+      "longitude": null,
+      "point_coordinates_available": false,
+      "priority_label": "Investigate source coverage first",
+      "supporting_datasets": [
+        "outputs/gap_analysis/coverage_analysis.json",
+        "data/interim/S13_ocm_karnataka_poi_flat.csv",
+        "data/processed/S11_karnataka_charger_inventory.csv",
+        "data/reference/district_boundaries/datameet maps master Districts-Census_2011.zip",
+        "data/processed/S09_karnataka_district_indicators.csv"
+      ]
+    }
+  ],
+  "demand_join_applied": false,
+  "demand_join_reason": "S26 is RTO-level; no authoritative RTO geography or resolved RTO-to-district crosswalk is available.",
+  "geography": "Karnataka investigation zones; Census 2011 district polygons",
+  "methodology": {
+    "inputs": [
+      "Day 3 gap analysis output",
+      "S13 OCM",
+      "S11 OSM",
+      "Census 2011 district polygons",
+      "S09 district-name cross-reference"
+    ],
+    "limitations": [
+      "The method identifies a source-coverage gap, not an infrastructure gap or investment need.",
+      "It omits demand, traffic, access, grid, land, permitting, cost and operation dimensions.",
+      "No candidate point coordinates are generated; zone geometry is the historical district polygon."
+    ],
+    "method": "Promote only district polygons with zero S13 and zero S11 assigned records in the Day 3 coverage snapshot to an evidence-verification zone."
+  },
+  "provenance": {
+    "builder": "src/site_selection/build_candidates.py",
+    "day3_coverage_sha256": "15d47925d42a452b0ed4360e7530f198f3d55e2c103c33dd9f68147bc3702be3",
+    "map_builder_inputs_sha256": {
+      "data/interim/S13_ocm_excluded_outside_karnataka.csv": "fe37d70368080614eb5708865024659dd575d15fd999959cb8596250d6288c73",
+      "data/interim/S13_ocm_karnataka_connections_flat.csv": "b528b481e9ce03116c7296182be72f085eb556acc86c5c4638e84da3c0fb6a64",
+      "data/interim/S13_ocm_karnataka_poi_flat.csv": "f0d258d1a0a4e8b7f9cac443c6666b39e92f488a04c2fbb3984c2f846420a811",
+      "data/processed/S09_karnataka_district_indicators.csv": "ec4175a1eb76edd50f625ff56536749cde747da8cc62a5478790021b49b47b81",
+      "data/processed/S11_karnataka_charger_inventory.csv": "7638a54e33e79da6ec05d558d0e58db1e5c96f433a1fe3db5826ca110fb13130",
+      "data/processed/S23_karnataka_boundary_osm_admin.geojson": "bdb22d364c64a5f6f7487e50647be61a97a68c59ae89c16b150ee19a7c1c2759",
+      "data/raw/S13_ocm_karnataka_poi_polygon_2026-11-29.json": "a8f77469ce997e64dfec058ae9bd50edbe5963ba9dd77ad39396eb1f159cbddd",
+      "data/reference/district_boundaries/datameet maps master Districts-Census_2011.zip": "a5c3c7d308ae8d60232d3aa0904c3a4d5cec0774a71ba5f2158997af746e3d25"
+    }
+  },
+  "schema_version": 1,
+  "score_interpretation": "No numerical priority score or probability of success is calculated.",
+  "selection_type": "Qualitative evidence-verification shortlist; not numerical site ranking or investment recommendation.",
+  "weight_sensitivity": "Not applicable: available indicators do not support a defensible numerical investment score. No weights or ranking sensitivity are fabricated.",
+  "weights": null
+}

@@ -1,0 +1,2018 @@
+{
+  "comparisons_omitted": [
+    {
+      "charger_source": "This export (S13 and S11, district-assigned records)",
+      "comparison": "EV registrations by district versus chargers by district",
+      "reason": "S26 is RTO-level. No authoritative RTO boundary or resolved RTO-to-district mapping is present; an inferred join or ratio would be unsupported.",
+      "registration_source": "outputs/web/observed_demand.json (S26/S24, 67 RTOs)"
+    },
+    {
+      "comparison": "District demand versus unique operational charger capacity",
+      "reason": "No common geographic unit, confirmed unique-site inventory, verified operating status, or consistent power/capacity measure is available."
+    }
+  ],
+  "concentration": {
+    "caveat": "Concentration of mapped source records only; overlapping records are retained and the inventory may be incomplete.",
+    "denominators": {
+      "OCM": 385,
+      "OSM": 67
+    },
+    "method": "Sort Census 2011 districts by source-specific assigned record count; share denominator is records assigned to a district.",
+    "top_districts_by_source": {
+      "OCM": [
+        {
+          "census_2011_district_code": "572",
+          "census_2011_district_name": "Bangalore",
+          "record_count": 162,
+          "share_of_district_assigned_records": 0.42077922077922075
+        },
+        {
+          "census_2011_district_code": "577",
+          "census_2011_district_name": "Mysore",
+          "record_count": 26,
+          "share_of_district_assigned_records": 0.06753246753246753
+        },
+        {
+          "census_2011_district_code": "575",
+          "census_2011_district_name": "Dakshina Kannada",
+          "record_count": 24,
+          "share_of_district_assigned_records": 0.06233766233766234
+        },
+        {
+          "census_2011_district_code": "555",
+          "census_2011_district_name": "Belgaum",
+          "record_count": 17,
+          "share_of_district_assigned_records": 0.04415584415584416
+        },
+        {
+          "census_2011_district_code": "569",
+          "census_2011_district_name": "Udupi",
+          "record_count": 14,
+          "share_of_district_assigned_records": 0.03636363636363636
+        }
+      ],
+      "OSM": [
+        {
+          "census_2011_district_code": "572",
+          "census_2011_district_name": "Bangalore",
+          "record_count": 55,
+          "share_of_district_assigned_records": 0.8208955223880597
+        },
+        {
+          "census_2011_district_code": "557",
+          "census_2011_district_name": "Bijapur",
+          "record_count": 2,
+          "share_of_district_assigned_records": 0.029850746268656716
+        },
+        {
+          "census_2011_district_code": "583",
+          "census_2011_district_name": "Bangalore Rural",
+          "record_count": 1,
+          "share_of_district_assigned_records": 0.014925373134328358
+        },
+        {
+          "census_2011_district_code": "555",
+          "census_2011_district_name": "Belgaum",
+          "record_count": 1,
+          "share_of_district_assigned_records": 0.014925373134328358
+        },
+        {
+          "census_2011_district_code": "565",
+          "census_2011_district_name": "Bellary",
+          "record_count": 1,
+          "share_of_district_assigned_records": 0.014925373134328358
+        }
+      ]
+    }
+  },
+  "district_quality": {
+    "555": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 17
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 17
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 17
+          }
+        },
+        "record_count": 17
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 1
+      }
+    },
+    "556": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 3
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 3
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 3
+          }
+        },
+        "record_count": 3
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "557": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          }
+        },
+        "record_count": 5
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 2,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 2,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 0.5,
+            "recorded_count": 1
+          }
+        },
+        "record_count": 2
+      }
+    },
+    "558": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 4
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 4
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 4
+          }
+        },
+        "record_count": 4
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "559": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          }
+        },
+        "record_count": 1
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "560": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          }
+        },
+        "record_count": 1
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "562": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 13
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 13
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 13
+          }
+        },
+        "record_count": 13
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 1
+      }
+    },
+    "563": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 10
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 10
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 10
+          }
+        },
+        "record_count": 10
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 1
+      }
+    },
+    "564": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          }
+        },
+        "record_count": 5
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "565": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          }
+        },
+        "record_count": 5
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 1
+      }
+    },
+    "566": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 7
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 7
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 7
+          }
+        },
+        "record_count": 7
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "567": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          }
+        },
+        "record_count": 5
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "568": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          }
+        },
+        "record_count": 1
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "569": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 14
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 14
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 14
+          }
+        },
+        "record_count": 14
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "570": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          }
+        },
+        "record_count": 5
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "571": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 13
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 13
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 13
+          }
+        },
+        "record_count": 13
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "572": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 162
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 0.006172839506172839,
+            "recorded_count": 161
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 162
+          }
+        },
+        "record_count": 162
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 41,
+            "missing_fraction": 0.7454545454545455,
+            "recorded_count": 14
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 41,
+            "missing_fraction": 0.7454545454545455,
+            "recorded_count": 14
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 29,
+            "missing_fraction": 0.5272727272727272,
+            "recorded_count": 26
+          }
+        },
+        "record_count": 55
+      }
+    },
+    "573": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 8
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 8
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 8
+          }
+        },
+        "record_count": 8
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 1
+      }
+    },
+    "574": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 11
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 11
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 11
+          }
+        },
+        "record_count": 11
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "575": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 24
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 24
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 24
+          }
+        },
+        "record_count": 24
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 1
+      }
+    },
+    "576": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 10
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 10
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 10
+          }
+        },
+        "record_count": 10
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "577": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 26
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 26
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 26
+          }
+        },
+        "record_count": 26
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "578": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 5
+          }
+        },
+        "record_count": 5
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "579": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 2
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 2
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 2
+          }
+        },
+        "record_count": 2
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 1
+      }
+    },
+    "580": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 1
+          }
+        },
+        "record_count": 1
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 1
+      }
+    },
+    "581": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 2
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 2
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 2
+          }
+        },
+        "record_count": 2
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "582": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 4
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 4
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 4
+          }
+        },
+        "record_count": 4
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": null,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 0
+      }
+    },
+    "583": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 10
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 10
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 10
+          }
+        },
+        "record_count": 10
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 1
+      }
+    },
+    "584": {
+      "OCM": {
+        "fields": {
+          "connector_records": {
+            "label": "Connector records",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 11
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 11
+          },
+          "reported_status": {
+            "label": "Reported status",
+            "missing_count": 0,
+            "missing_fraction": 0.0,
+            "recorded_count": 11
+          }
+        },
+        "record_count": 11
+      },
+      "OSM": {
+        "fields": {
+          "access": {
+            "label": "Access tag",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "capacity": {
+            "label": "Capacity tag (vehicle places, not kW)",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          },
+          "operator": {
+            "label": "Operator",
+            "missing_count": 1,
+            "missing_fraction": 1.0,
+            "recorded_count": 0
+          }
+        },
+        "record_count": 1
+      }
+    }
+  },
+  "districts": [
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "556",
+      "census_2011_district_name": "Bagalkot",
+      "combined_record_count_not_unique_sites": 3,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Bagalkote",
+      "ocm_record_count": 3,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "572",
+      "census_2011_district_name": "Bangalore",
+      "combined_record_count_not_unique_sites": 217,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Bengaluru Urban",
+      "ocm_record_count": 162,
+      "osm_record_count": 55
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "583",
+      "census_2011_district_name": "Bangalore Rural",
+      "combined_record_count_not_unique_sites": 11,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Bengaluru Rural",
+      "ocm_record_count": 10,
+      "osm_record_count": 1
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "555",
+      "census_2011_district_name": "Belgaum",
+      "combined_record_count_not_unique_sites": 18,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Belagavi",
+      "ocm_record_count": 17,
+      "osm_record_count": 1
+    },
+    {
+      "boundary_note": "Census 2011 values and 2011-boundary OSM counts cover pre-split Ballari, including present-day Vijayanagar. NFHS and Mission Antyodaya rows presumably also cover the combined area.",
+      "census_2011_district_code": "565",
+      "census_2011_district_name": "Bellary",
+      "combined_record_count_not_unique_sites": 6,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Ballari",
+      "ocm_record_count": 5,
+      "osm_record_count": 1
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "558",
+      "census_2011_district_name": "Bidar",
+      "combined_record_count_not_unique_sites": 4,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Bidar",
+      "ocm_record_count": 4,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "557",
+      "census_2011_district_name": "Bijapur",
+      "combined_record_count_not_unique_sites": 7,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Vijayapura",
+      "ocm_record_count": 5,
+      "osm_record_count": 2
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "578",
+      "census_2011_district_name": "Chamrajnagar",
+      "combined_record_count_not_unique_sites": 5,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Chamarajanagara",
+      "ocm_record_count": 5,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "582",
+      "census_2011_district_name": "Chikkaballapura",
+      "combined_record_count_not_unique_sites": 4,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Chikkaballapura",
+      "ocm_record_count": 4,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "570",
+      "census_2011_district_name": "Chikmagalur",
+      "combined_record_count_not_unique_sites": 5,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Chikkamagaluru",
+      "ocm_record_count": 5,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "566",
+      "census_2011_district_name": "Chitradurga",
+      "combined_record_count_not_unique_sites": 7,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Chitradurga",
+      "ocm_record_count": 7,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "575",
+      "census_2011_district_name": "Dakshina Kannada",
+      "combined_record_count_not_unique_sites": 25,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Dakshina Kannada",
+      "ocm_record_count": 24,
+      "osm_record_count": 1
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "567",
+      "census_2011_district_name": "Davanagere",
+      "combined_record_count_not_unique_sites": 5,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Davangere",
+      "ocm_record_count": 5,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "562",
+      "census_2011_district_name": "Dharwad",
+      "combined_record_count_not_unique_sites": 14,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Dharwad",
+      "ocm_record_count": 13,
+      "osm_record_count": 1
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "561",
+      "census_2011_district_name": "Gadag",
+      "combined_record_count_not_unique_sites": 0,
+      "evidence_status": "no_records_in_selected_snapshots",
+      "interpretation": "No OCM/OSM records in these snapshots were assigned here; this is an evidence gap, not proof of no chargers or a confirmed shortage.",
+      "lgd_name_reference": "Gadag",
+      "ocm_record_count": 0,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "579",
+      "census_2011_district_name": "Gulbarga",
+      "combined_record_count_not_unique_sites": 3,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Kalaburagi",
+      "ocm_record_count": 2,
+      "osm_record_count": 1
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "574",
+      "census_2011_district_name": "Hassan",
+      "combined_record_count_not_unique_sites": 11,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Hassan",
+      "ocm_record_count": 11,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "564",
+      "census_2011_district_name": "Haveri",
+      "combined_record_count_not_unique_sites": 5,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Haveri",
+      "ocm_record_count": 5,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "576",
+      "census_2011_district_name": "Kodagu",
+      "combined_record_count_not_unique_sites": 10,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Kodagu",
+      "ocm_record_count": 10,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "581",
+      "census_2011_district_name": "Kolar",
+      "combined_record_count_not_unique_sites": 2,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Kolar",
+      "ocm_record_count": 2,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "560",
+      "census_2011_district_name": "Koppal",
+      "combined_record_count_not_unique_sites": 1,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Koppal",
+      "ocm_record_count": 1,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "573",
+      "census_2011_district_name": "Mandya",
+      "combined_record_count_not_unique_sites": 9,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Mandya",
+      "ocm_record_count": 8,
+      "osm_record_count": 1
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "577",
+      "census_2011_district_name": "Mysore",
+      "combined_record_count_not_unique_sites": 26,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Mysuru",
+      "ocm_record_count": 26,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "559",
+      "census_2011_district_name": "Raichur",
+      "combined_record_count_not_unique_sites": 1,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Raichur",
+      "ocm_record_count": 1,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "Formerly Ramanagara; Census 2011, S06 and S08 use the name Ramanagara.",
+      "census_2011_district_code": "584",
+      "census_2011_district_name": "Ramanagara",
+      "combined_record_count_not_unique_sites": 12,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Ramanagara",
+      "ocm_record_count": 11,
+      "osm_record_count": 1
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "568",
+      "census_2011_district_name": "Shimoga",
+      "combined_record_count_not_unique_sites": 1,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Shivamogga",
+      "ocm_record_count": 1,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "571",
+      "census_2011_district_name": "Tumkur",
+      "combined_record_count_not_unique_sites": 13,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Tumakuru",
+      "ocm_record_count": 13,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "569",
+      "census_2011_district_name": "Udupi",
+      "combined_record_count_not_unique_sites": 14,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Udupi",
+      "ocm_record_count": 14,
+      "osm_record_count": 0
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "563",
+      "census_2011_district_name": "Uttara Kannada",
+      "combined_record_count_not_unique_sites": 11,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Uttara Kannada",
+      "ocm_record_count": 10,
+      "osm_record_count": 1
+    },
+    {
+      "boundary_note": "",
+      "census_2011_district_code": "580",
+      "census_2011_district_name": "Yadgir",
+      "combined_record_count_not_unique_sites": 2,
+      "evidence_status": "records_present_in_selected_snapshots",
+      "interpretation": "At least one source record is spatially assigned here; this does not establish complete or operational coverage.",
+      "lgd_name_reference": "Yadgir",
+      "ocm_record_count": 1,
+      "osm_record_count": 1
+    }
+  ],
+  "geography": "Census 2011 districts and mapped Karnataka charger-record coordinates only",
+  "indicators": [
+    {
+      "assumptions": [
+        "Source table row is the counting unit; no deduplication or cross-source merge."
+      ],
+      "confidence": "High for row counts in these source files; low for real-world inventory completeness.",
+      "definition": "Count of rows in each source layer that pass the existing map builder's Karnataka checks.",
+      "formula": "Number of retained source records, separately for OCM and OSM.",
+      "id": "recorded_source_records",
+      "inputs": [
+        "S13",
+        "S11",
+        "existing checksum-verified map builder"
+      ],
+      "limitations": [
+        "Not unique physical chargers, not an operational count, not a complete inventory."
+      ]
+    },
+    {
+      "assumptions": [
+        "Existing map-builder boundary and point-in-polygon method is reused unchanged."
+      ],
+      "confidence": "Moderate for record-to-2011-polygon attribution; low for current geographic coverage or adequacy conclusions.",
+      "definition": "Whether at least one source record is assigned to a Census 2011 district polygon.",
+      "formula": "Point-in-polygon coordinate match; report source-specific counts and unassigned records.",
+      "id": "district_record_presence",
+      "inputs": [
+        "S13 coordinates",
+        "S11 coordinates",
+        "Census 2011 district polygons"
+      ],
+      "limitations": [
+        "2011 geography; coordinate/boundary uncertainty; presence is not adequacy and absence is not proof of no chargers."
+      ]
+    },
+    {
+      "assumptions": [
+        "OCM and OSM records stay separate.",
+        "Unassigned records are excluded from the denominator and reported separately."
+      ],
+      "confidence": "High for shares among included assigned records; low for interpreting those shares as real-world infrastructure concentration.",
+      "definition": "Relative distribution of district-assigned source records within each source layer.",
+      "formula": "Source-specific district record count / total records from that source assigned to a district polygon.",
+      "id": "source_record_concentration",
+      "inputs": [
+        "S13 coordinates and records",
+        "S11 coordinates and records",
+        "Census 2011 district polygons"
+      ],
+      "limitations": [
+        "The share describes source-record concentration, not demand, need, service coverage, station uniqueness, or sufficiency."
+      ]
+    },
+    {
+      "assumptions": [
+        "Blank source fields are missing/unrecorded, not zero or false."
+      ],
+      "confidence": "High for blank/nonblank counts in the local files.",
+      "definition": "Recorded versus missing selected source attributes within the retained rows.",
+      "formula": "Count nonblank source values and blank values; missing fraction = missing count / source record count.",
+      "id": "source_attribute_completeness",
+      "inputs": [
+        "S13",
+        "S11"
+      ],
+      "limitations": [
+        "Completeness refers only to the fields in these snapshots; populated values are not independently verified."
+      ]
+    },
+    {
+      "assumptions": [
+        "Only records retained by the existing Karnataka map process are counted."
+      ],
+      "confidence": "High for absence in these snapshots; no confidence claim about actual charger absence.",
+      "definition": "District polygons with zero OCM and zero OSM records assigned in the selected snapshots.",
+      "formula": "OCM district count + OSM district count = 0.",
+      "id": "districts_without_selected_source_records",
+      "inputs": [
+        "S13",
+        "S11",
+        "Census 2011 district polygons"
+      ],
+      "limitations": [
+        "Evidence gap requiring verification; not proof of zero operational chargers or a confirmed infrastructure shortage."
+      ]
+    }
+  ],
+  "overview": {
+    "district_names_with_no_records_in_either_snapshot": [
+      "Gadag"
+    ],
+    "district_polygons": 30,
+    "districts_with_no_records_in_either_snapshot": 1,
+    "districts_with_records_in_either_snapshot": 29,
+    "ocm_source_records": 386,
+    "osm_source_records": 67,
+    "unassigned_ocm_records": 1,
+    "unassigned_osm_records": 0
+  },
+  "provenance": {
+    "builder": "src/gap_analysis/build_gap_analysis.py",
+    "input_sha256": {
+      "data/interim/S13_ocm_excluded_outside_karnataka.csv": "fe37d70368080614eb5708865024659dd575d15fd999959cb8596250d6288c73",
+      "data/interim/S13_ocm_karnataka_connections_flat.csv": "b528b481e9ce03116c7296182be72f085eb556acc86c5c4638e84da3c0fb6a64",
+      "data/interim/S13_ocm_karnataka_poi_flat.csv": "f0d258d1a0a4e8b7f9cac443c6666b39e92f488a04c2fbb3984c2f846420a811",
+      "data/processed/S09_karnataka_district_indicators.csv": "ec4175a1eb76edd50f625ff56536749cde747da8cc62a5478790021b49b47b81",
+      "data/processed/S11_karnataka_charger_inventory.csv": "7638a54e33e79da6ec05d558d0e58db1e5c96f433a1fe3db5826ca110fb13130",
+      "data/processed/S23_karnataka_boundary_osm_admin.geojson": "bdb22d364c64a5f6f7487e50647be61a97a68c59ae89c16b150ee19a7c1c2759",
+      "data/raw/S13_ocm_karnataka_poi_polygon_2026-11-29.json": "a8f77469ce997e64dfec058ae9bd50edbe5963ba9dd77ad39396eb1f159cbddd",
+      "data/reference/district_boundaries/datameet maps master Districts-Census_2011.zip": "a5c3c7d308ae8d60232d3aa0904c3a4d5cec0774a71ba5f2158997af746e3d25"
+    }
+  },
+  "rto_demand_reference": {
+    "demand_to_charger_ratio_calculated": false,
+    "district_mapping_applied": false,
+    "geography": "RTO-level registrations are separate from these district-level charger-record summaries; no join is applied.",
+    "path": "outputs/web/observed_demand.json"
+  },
+  "schema_version": 1,
+  "source_quality": {
+    "OCM": {
+      "fields": {
+        "connector_records": {
+          "label": "Connector records present",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "recorded_count": 386
+        },
+        "max_connection_power_kw": {
+          "label": "Maximum connection power (OCM-reported kW)",
+          "missing_count": 2,
+          "missing_fraction": 0.0051813471502590676,
+          "recorded_count": 384
+        },
+        "number_of_points": {
+          "label": "Number of charging points",
+          "missing_count": 4,
+          "missing_fraction": 0.010362694300518135,
+          "recorded_count": 382
+        },
+        "operator": {
+          "label": "Operator",
+          "missing_count": 1,
+          "missing_fraction": 0.0025906735751295338,
+          "recorded_count": 385
+        },
+        "reported_status": {
+          "label": "Reported status (crowd-sourced)",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "recorded_count": 386
+        },
+        "town": {
+          "label": "Town/locality",
+          "missing_count": 7,
+          "missing_fraction": 0.018134715025906734,
+          "recorded_count": 379
+        }
+      },
+      "record_count": 386
+    },
+    "OSM": {
+      "fields": {
+        "access": {
+          "label": "Access tag",
+          "missing_count": 51,
+          "missing_fraction": 0.7611940298507462,
+          "recorded_count": 16
+        },
+        "capacity": {
+          "label": "Capacity tag (vehicle places, not kW)",
+          "missing_count": 50,
+          "missing_fraction": 0.746268656716418,
+          "recorded_count": 17
+        },
+        "operational_status": {
+          "label": "Operational status",
+          "missing_count": 67,
+          "missing_fraction": 1.0,
+          "recorded_count": 0
+        },
+        "operator": {
+          "label": "Operator",
+          "missing_count": 40,
+          "missing_fraction": 0.5970149253731343,
+          "recorded_count": 27
+        },
+        "output": {
+          "label": "Output/power tags",
+          "missing_count": 67,
+          "missing_fraction": 1.0,
+          "recorded_count": 0
+        }
+      },
+      "record_count": 67
+    }
+  },
+  "unassigned_records": {
+    "OCM": [
+      "308716"
+    ],
+    "OSM": []
+  }
+}
