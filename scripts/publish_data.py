@@ -48,6 +48,48 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+PREVIEW_ROWS, PREVIEW_COLS, CELL = 5, 8, 80
+
+
+def _cell(v) -> str:
+    s = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+    return s if len(s) <= CELL else s[: CELL - 1] + "…"
+
+
+def _table(records: list[dict]) -> dict:
+    cols: list[str] = []
+    for r in records:
+        cols += [k for k in r if k not in cols]
+    cols = cols[:PREVIEW_COLS]
+    return {"columns": cols, "rows": [[_cell(r.get(c, "")) for c in cols] for r in records]}
+
+
+def preview(path: Path) -> dict | None:
+    """The first rows of a published file for the site's card preview: a table for CSV, GeoJSON and JSON, lines for text."""
+    ext = path.name.lower()
+    try:
+        if ext.endswith(".csv"):
+            with path.open(encoding="utf-8-sig", newline="") as f:
+                reader = csv.DictReader(f)
+                return _table([row for _, row in zip(range(PREVIEW_ROWS), reader)]) if reader.fieldnames else None
+        if ext.endswith((".json", ".geojson")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and isinstance(data.get("features"), list):
+                return _table([{"geometry": (f.get("geometry") or {}).get("type", ""), **(f.get("properties") or {})} for f in data["features"][:PREVIEW_ROWS]])
+            rows = data if isinstance(data, list) else next((v for v in data.values() if isinstance(v, list) and v and isinstance(v[0], dict)), None)
+            if isinstance(rows, list) and rows and isinstance(rows[0], dict):
+                return _table(rows[:PREVIEW_ROWS])
+            if isinstance(data, dict):  # a summary or manifest: one row per top-level field
+                return {"columns": ["field", "value"], "rows": [[k, _cell(v)] for k, v in list(data.items())[:12]]}
+            return None
+        if ext.endswith((".txt", ".md5", ".poly")):
+            with path.open(encoding="utf-8", errors="replace") as f:
+                return {"lines": [_cell(line.rstrip("\n")) for _, line in zip(range(8), f)]}
+    except (UnicodeDecodeError, json.JSONDecodeError, csv.Error):
+        return None
+    return None  # PDF, raster, PBF, HTML: no preview
+
+
 def gh(*args: str) -> str:
     return subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout
 
@@ -58,14 +100,15 @@ def build_index(rows: list[dict], cfg: dict) -> tuple[dict, list[Path]]:
     for r in rows:
         sid = r["dataset_id"].strip()
         s = sources.setdefault(sid, {"id": sid, "name": r["dataset_name"], "publisher": r["publisher"], "licence": r["license_or_terms"],
-                                     "source_url": r["source_url"], "files": []})
+                                     "source_url": r["source_url"], "format": r["format"], "geography": r["geography"], "period": r["period"],
+                                     "retrieved_at": r["retrieved_at"], "status": r["status"], "limitations": r["limitations"], "files": []})
         pick = chosen.get(sid)
         files = register_files(r["local_filename"]) if pick else []
         if isinstance(pick, list):
             files = [f for f in files if f in pick or f.removesuffix(".manifest.json") in pick]
         for rel in files:
             p = ROOT / rel
-            s["files"].append({"name": p.name, "bytes": p.stat().st_size, "sha256": sha256(p), "url": base + p.name})
+            s["files"].append({"name": p.name, "bytes": p.stat().st_size, "sha256": sha256(p), "url": base + p.name, "preview": preview(p)})
             uploads.append(p)
     names = [p.name for p in uploads]
     dupes = {n for n in names if names.count(n) > 1}

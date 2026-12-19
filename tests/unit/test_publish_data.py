@@ -10,7 +10,8 @@ CFG = {"repo": "owner/repo", "tag": "data-test", "sources": {"T1": True}}
 
 
 def row(sid, files):
-    return {"dataset_id": sid, "dataset_name": f"name {sid}", "publisher": "p", "license_or_terms": "l", "source_url": "https://example.org", "local_filename": files}
+    return {"dataset_id": sid, "dataset_name": f"name {sid}", "publisher": "p", "license_or_terms": "l", "source_url": "https://example.org", "local_filename": files,
+            "format": "", "geography": "", "period": "", "retrieved_at": "", "status": "", "limitations": ""}
 
 
 class PublishDataTests(unittest.TestCase):
@@ -26,6 +27,15 @@ class PublishDataTests(unittest.TestCase):
         self.assertEqual(len(t1["files"][0]["sha256"]), 64)
         self.assertEqual((t2["files"], uploads[0].name), ([], "source_register.csv"))
         self.assertIsNotNone(t2["note"])
+
+    def test_preview_shows_first_rows_or_fields(self):
+        csv_preview = P.preview(P.ROOT / "configs/source_register.csv")
+        self.assertEqual(csv_preview["columns"][0], "dataset_id")
+        self.assertEqual(len(csv_preview["rows"]), P.PREVIEW_ROWS)
+        self.assertLessEqual(len(csv_preview["columns"]), P.PREVIEW_COLS)
+        self.assertTrue(all(len(c) <= P.CELL for r in csv_preview["rows"] for c in r))
+        self.assertEqual(P.preview(P.ROOT / "configs/data_release.json")["columns"], ["field", "value"])
+        self.assertIsNone(P.preview(P.ROOT / "public/images/ev-charging-hero.jpg"))
 
     def test_refuses_duplicate_names_and_unknown_or_empty_sources(self):
         with self.assertRaises(SystemExit):
