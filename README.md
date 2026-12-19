@@ -1,6 +1,6 @@
 # Planevo: EV charging infrastructure planning for Karnataka
 
-**Live demo: https://voltplan-karnataka.vercel.app** (open it and choose *Scenario Workspace*)
+**Live demo: https://planevo-karnataka.vercel.app** (open it and choose *Scenario Workspace*)
 
 Planevo helps a transport department, an ESCOM or a city decide **where public EV chargers should go, how many, by when, and at what cost**. It joins vehicle registrations, charger listings, population, roads, the power grid and land use into one planning engine. You change an assumption, the whole plan recalculates in the browser, and every number on screen can be traced back to the source file it came from.
 
@@ -76,7 +76,7 @@ The full method, assumptions and limits are in [`MODEL_AND_METHODOLOGY.md`](MODE
 
 ## Run it yourself
 
-**Just use it:** open the [live demo](https://voltplan-karnataka.vercel.app).
+**Just use it:** open the [live demo](https://planevo-karnataka.vercel.app).
 
 **Run locally** (Python 3.11+ and nothing else). The repository already contains the engine outputs the site needs:
 
