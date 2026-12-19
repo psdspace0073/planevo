@@ -1,0 +1,1067 @@
+{
+ "release": {
+  "repo": "psdspace0073/planevo",
+  "tag": "data-2026-12-19",
+  "url": "https://github.com/psdspace0073/planevo/releases/tag/data-2026-12-19"
+ },
+ "files": 69,
+ "bytes": 1165266625,
+ "sources": [
+  {
+   "id": "S01",
+   "name": "Karnataka EV registrations by calendar year and fuel (ELECTRIC(BOV), PURE EV), 2022-2026",
+   "publisher": "VAHAN dashboard, Ministry of Road Transport and Highways (MoRTH)",
+   "licence": "NOT RECORDED: VAHAN dashboard terms not checked",
+   "source_url": "https://vahan.parivahan.gov.in/vahan4dashboard/ (dashboard export; exact export path and filter settings not recorded)",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S02",
+   "name": "OSM amenity=charging_station, Karnataka (overpass-turbo GeoJSON export)",
+   "publisher": "OpenStreetMap contributors, via overpass-turbo",
+   "licence": "ODbL 1.0; attribute 'OpenStreetMap contributors'",
+   "source_url": "https://overpass-turbo.eu/ (query text not saved; equivalent query now in src/queries/osm_chargers_ka.overpassql)",
+   "files": [
+    {
+     "name": "S02_osm_karnataka_charging_stations.geojson",
+     "bytes": 28046,
+     "sha256": "51b61fb2f1c14065cf35b3f286a11f55814d41e06c9b64708ce3be1a4202bb93",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S02_osm_karnataka_charging_stations.geojson"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S03",
+   "name": "Annexure: details of state-wise public EV charging stations (EVCS) installed",
+   "publisher": "Press Information Bureau; annexure data 'as per inputs received from Ministry of Power'",
+   "licence": "Government of India publication via PIB; reuse terms not checked",
+   "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc202581598101.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S04",
+   "name": "Census 2011 Table A-1: number of villages, towns, households, population and area (India, states, districts, sub-districts)",
+   "publisher": "Office of the Registrar General & Census Commissioner, India (Census 2011)",
+   "licence": "NOT RECORDED",
+   "source_url": "NOT RECORDED (Census of India A-1 table; exact URL of this workbook unknown)",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S05",
+   "name": "OSM major roads, Karnataka: centre point of each motorway/trunk/primary/secondary way",
+   "publisher": "OpenStreetMap contributors, via overpass-turbo",
+   "licence": "ODbL 1.0; attribute 'OpenStreetMap contributors'",
+   "source_url": "https://overpass-turbo.eu/ (query text not saved)",
+   "files": [
+    {
+     "name": "S05_osm_karnataka_major_roads_centers.geojson",
+     "bytes": 16169981,
+     "sha256": "1c87399e9d7e5656c0f1f80273b5780533849948ef0e78bd5c66c5028a0bb2f1",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S05_osm_karnataka_major_roads_centers.geojson"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S06",
+   "name": "LGD Codes - District LGD Codes",
+   "publisher": "India Data Portal (ISB Bharti Institute); data originates from MoPR Local Government Directory (LGD)",
+   "licence": "ODC-BY (CKAN license_id odc-by); attribute India Data Portal and LGD",
+   "source_url": "https://ckandev.indiadataportal.com/dataset/a7419751-ac37-46ad-b938-638cda7b7b60/resource/19df978a-675e-4ff5-8015-d0e1de447319/download/district-lgd-codes.csv",
+   "files": [
+    {
+     "name": "S06_idp_district_lgd_codes.csv",
+     "bytes": 38940,
+     "sha256": "61687ca0a02fda880e98bd26649360e43bb3c008a58be333c727dc7dd14032ad",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S06_idp_district_lgd_codes.csv"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S07",
+   "name": "National Family Health Survey (NFHS) - District Level NFHS",
+   "publisher": "India Data Portal (ISB Bharti Institute); data originates from National Family Health Survey (MoHFW, IIPS nodal agency)",
+   "licence": "NOT STATED: CKAN package license_id is blank (other India Data Portal packages are ODC-BY). Underlying NFHS is Government of India survey output. Confirm terms before redistribution; attribute IIPS/MoHFW and India Data Portal",
+   "source_url": "https://ckandev.indiadataportal.com/dataset/591d88dd-23f4-4b43-8d65-a5e4bc617293/resource/b8ac1c23-d13f-4a91-aa4c-a056605f9115/download/districtlevel-nfhs.csv",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S08",
+   "name": "Mission Antyodaya - District Level Infrastructure (2020)",
+   "publisher": "India Data Portal (ISB Bharti Institute); data originates from Mission Antyodaya 2020 survey, Department of Rural Development, Ministry of Rural Development",
+   "licence": "ODC-BY (CKAN license_id odc-by); attribute India Data Portal and Ministry of Rural Development (Mission Antyodaya)",
+   "source_url": "https://ckandev.indiadataportal.com/dataset/827d5a47-647f-4c00-8b21-a17ea43ce450/resource/a413187a-63b1-4ad4-95e4-75fba209e4a7/download/district-level-infrastructure.csv",
+   "files": [
+    {
+     "name": "S08_idp_mission_antyodaya_district_infrastructure_2020.csv",
+     "bytes": 251956,
+     "sha256": "a0338e118941c610562f4cb304505b71debb83a4278ea46633a4951320d0960d",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S08_idp_mission_antyodaya_district_infrastructure_2020.csv"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S09",
+   "name": "Karnataka district indicator table (derived)",
+   "publisher": "Derived in this project from S02, S04, S06, S07, S08 and Census 2011 district boundaries (datameet)",
+   "licence": "Derived data; inherits input terms (ODC-BY for S06/S08 via India Data Portal; S07 licence not stated; OSM ODbL for S02; Census 2011 and datameet boundary terms not recorded in manifest)",
+   "source_url": "derived: src/evinfra/analysis/build_district_table.py; inputs S02, S04, S06, S07, S08, data/raw/district_boundaries/datameet maps master Districts-Census_2011.zip",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S10",
+   "name": "OSM amenity=charging_station elements, Karnataka (with element metadata)",
+   "publisher": "OpenStreetMap contributors, via the Overpass API (overpass-api.de)",
+   "licence": "ODbL 1.0; attribute 'OpenStreetMap contributors'",
+   "source_url": "https://overpass-api.de/api/interpreter (POST; query in src/queries/osm_chargers_ka.overpassql, sha256 748b3bb07bbd64545c7d58b5162287676a503f1e1b2335fecb05ebf2a51a76c9)",
+   "files": [
+    {
+     "name": "S10_osm_karnataka_charging_stations_overpass_2026-10-25.json",
+     "bytes": 24994,
+     "sha256": "619cc30e0122f122d4aeadbb2af060aeb53c86d1f47300535f071987be564367",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S10_osm_karnataka_charging_stations_overpass_2026-10-25.json"
+    },
+    {
+     "name": "S10_osm_karnataka_charging_stations_overpass_2026-10-25.json.manifest.json",
+     "bytes": 622,
+     "sha256": "148efc93bed7770816fd3c2df58f2297857b211ebc081accb93b8789963af0c5",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S10_osm_karnataka_charging_stations_overpass_2026-10-25.json.manifest.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S11",
+   "name": "Karnataka charger inventory (derived, provenance-preserving)",
+   "publisher": "Derived in this project from S02, S10, S06 and Census 2011 district boundaries (datameet)",
+   "licence": "Derived from OSM: ODbL 1.0 (share-alike applies to the derived database); attribute 'OpenStreetMap contributors'",
+   "source_url": "derived: src/evinfra/analysis/build_charger_inventory.py",
+   "files": [
+    {
+     "name": "S11_karnataka_charger_inventory.csv",
+     "bytes": 14787,
+     "sha256": "7638a54e33e79da6ec05d558d0e58db1e5c96f433a1fe3db5826ca110fb13130",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S11_karnataka_charger_inventory.csv"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S12",
+   "name": "Karnataka district indicator table joined with charger inventory counts (derived)",
+   "publisher": "Derived in this project from S09 and S11",
+   "licence": "Derived; inherits S09 input terms and ODbL for the OSM-derived columns",
+   "source_url": "derived: src/evinfra/analysis/build_charger_inventory.py",
+   "files": [
+    {
+     "name": "S12_karnataka_district_charger_join.csv",
+     "bytes": 10100,
+     "sha256": "2bbd5c5795cf4c7876b0acd87bd8888fb3919793dfde292b57357c36574d5296",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S12_karnataka_district_charger_join.csv"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S13",
+   "name": "Open Charge Map POI API, India / Karnataka",
+   "publisher": "Open Charge Map",
+   "licence": "NOT CHECKED: licence varies per record and data provider (checklist F-053)",
+   "source_url": "https://api.openchargemap.io/v3/poi/",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S14",
+   "name": "VAHAN Vehicle Registrations",
+   "publisher": "India Data Portal (ISB Bharti Institute); data originates from VAHAN (MoRTH)",
+   "licence": "CKAN license_id 'notspecified'",
+   "source_url": "https://ckandev.indiadataportal.com/api/3/action/package_search?q=vahan (CKAN package; resource URL is blank)",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S15",
+   "name": "EV Public Charging Stations Data till 26th October 2025 (location-wise list)",
+   "publisher": "Bureau of Energy Efficiency (BEE), Ministry of Power (Central Nodal Agency for EV public charging)",
+   "licence": "BEE website Copyright Policy (last updated 17 Jan 2025): material may be reproduced free of charge in any format or media without specific permission, if reproduced accurately, not used in a derogatory manner or misleading context, and the source is prominently acknowledged; does not extend to material identified as third-party copyright. Saved: data/raw/S15_bee_website_copyright_policy_2026-10-26.html (sha256 69c378f85c87d4cb14da5e300f27b7adac7b14068ac8833e4cc3f0a0d79ba552)",
+   "source_url": "https://www.beeindia.gov.in/WriteReadData/RTF1984/EV_PCS_Data_29277.pdf (linked from https://www.beeindia.gov.in/show_content.php?lang=1&level=2&lid=67&ls_id=345)",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S16",
+   "name": "BEE PCS table rows, all states (staging extraction)",
+   "publisher": "Derived in this project from S15",
+   "licence": "Inherits S15 terms (not stated)",
+   "source_url": "derived: src/evinfra/ingestion/extract_bee_pcs.py (pdfplumber 0.11.7, optional extra 'pdf')",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S17",
+   "name": "Electric Vehicle Charging Stations: state-wise EVCS installed during the last 5 years (release ID 2204635)",
+   "publisher": "Press Information Bureau (Ministry of Heavy Industries): Lok Sabha written reply",
+   "licence": "Government of India publication via PIB; reuse terms not checked",
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2204635&reg=3&lang=1",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S18",
+   "name": "Karnataka BEE charger rows with validation flags and district assignment",
+   "publisher": "Derived in this project from S16, S06, S11 and Census 2011 district boundaries (S20)",
+   "licence": "Inherits S15 terms (not stated)",
+   "source_url": "derived: src/evinfra/analysis/build_bee_inventory.py",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S19",
+   "name": "Karnataka BEE candidate physical sites with OSM proximity",
+   "publisher": "Derived in this project from S18 and S11",
+   "licence": "Inherits S15 terms; OSM proximity columns derived from ODbL data",
+   "source_url": "derived: src/evinfra/analysis/build_bee_inventory.py",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S20",
+   "name": "Census 2011 district boundaries (2011_Dist shapefile)",
+   "publisher": "DataMeet community (datameet/maps repository)",
+   "licence": "NOT VERIFIED (checklist assumed CC BY 4.0; confirm on the repository)",
+   "source_url": "https://github.com/datameet/maps (Districts/Census_2011; exact download URL not recorded; file named 'datameet maps master Districts-Census_2011.zip')",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S21",
+   "name": "Karnataka OSM extract (all OSM data clipped to Karnataka) with its cutting polygon",
+   "publisher": "OpenStreetMap France (download.openstreetmap.fr); data (c) OpenStreetMap contributors",
+   "licence": "ODbL 1.0; attribute 'OpenStreetMap contributors'",
+   "source_url": "https://download.openstreetmap.fr/extracts/asia/india/karnataka.osm.pbf (+ .md5, .state.txt); polygon https://download.openstreetmap.fr/polygons/asia/india/karnataka.poly",
+   "files": [
+    {
+     "name": "S21_osmfr_karnataka_2026-10-23.osm.pbf",
+     "bytes": 128840458,
+     "sha256": "2200c07fe2a30eb6fcbe6c78ebc7b009a8d9cff441bc01e142482cb4edce2e9b",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S21_osmfr_karnataka_2026-10-23.osm.pbf"
+    },
+    {
+     "name": "S21_osmfr_karnataka_2026-10-23.osm.pbf.md5",
+     "bytes": 52,
+     "sha256": "ae6e6f964e2a076b668a5599ad7ca2857fc08546cf26051ce31b12daef998dbc",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S21_osmfr_karnataka_2026-10-23.osm.pbf.md5"
+    },
+    {
+     "name": "S21_osmfr_karnataka_2026-10-23.state.txt",
+     "bytes": 56,
+     "sha256": "b926ccc2954a046a503007ef5e407d22bab031703e9fe580fe6dea63554a16a8",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S21_osmfr_karnataka_2026-10-23.state.txt"
+    },
+    {
+     "name": "S21_osmfr_karnataka_2026-10-23.poly",
+     "bytes": 24411,
+     "sha256": "24fee782acb2c128e244564f165bf4283cc4688a9baf4025d50d1072fce02dbf",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S21_osmfr_karnataka_2026-10-23.poly"
+    },
+    {
+     "name": "S21_osmfr_karnataka_2026-10-23.osm.pbf.manifest.json",
+     "bytes": 2730,
+     "sha256": "7d534aa26b0210252f54a58f67d134dde5e4493ae7d6c974d571b95e84821de5",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S21_osmfr_karnataka_2026-10-23.osm.pbf.manifest.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S22",
+   "name": "Karnataka OSM Overpass responses (cross-check only): boundary, fuel",
+   "publisher": "OpenStreetMap contributors, via the Overpass API (overpass-api.de)",
+   "licence": "ODbL 1.0; attribute 'OpenStreetMap contributors'",
+   "source_url": "https://overpass-api.de/api/interpreter (POST; queries src/queries/osm_ka_<layer>.overpassql)",
+   "files": [
+    {
+     "name": "S22_osm_ka_boundary_overpass_2026-10-25.json",
+     "bytes": 1367,
+     "sha256": "5446989bc3ab0353db9d355d01e08076256c592e143ec013ed41bc9e2c214ba2",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S22_osm_ka_boundary_overpass_2026-10-25.json"
+    },
+    {
+     "name": "S22_osm_ka_fuel_overpass_2026-10-25.json",
+     "bytes": 529858,
+     "sha256": "c26b4053094f221f355a2acace4e4df3d1b3e394ef5558bb1bc77566dd35a28a",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S22_osm_ka_fuel_overpass_2026-10-25.json"
+    },
+    {
+     "name": "S22_osm_ka_boundary_overpass_2026-10-25.json.manifest.json",
+     "bytes": 670,
+     "sha256": "ec30bbebe8b3ddc20e9b216298598f1e72c3244f881251dabcfaa60c1e265ac6",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S22_osm_ka_boundary_overpass_2026-10-25.json.manifest.json"
+    },
+    {
+     "name": "S22_osm_ka_fuel_overpass_2026-10-25.json.manifest.json",
+     "bytes": 699,
+     "sha256": "4bbe56b2ec718ac47c32310c501905858a2af2ec75405752ce7083ae7c21b9a6",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S22_osm_ka_fuel_overpass_2026-10-25.json.manifest.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S23",
+   "name": "Karnataka OSM GeoJSON layers and single-feature boundary files",
+   "publisher": "Derived in this project from S21 (with S22 as cross-check)",
+   "licence": "Derived from OSM: ODbL 1.0 (share-alike applies to the derived database); attribute 'OpenStreetMap contributors'",
+   "source_url": "derived: src/evinfra/analysis/build_osm_karnataka_layers.py (reader src/evinfra/ingestion/osm_pbf.py)",
+   "files": [
+    {
+     "name": "S23_karnataka_boundary_osm_admin.geojson",
+     "bytes": 626176,
+     "sha256": "bdb22d364c64a5f6f7487e50647be61a97a68c59ae89c16b150ee19a7c1c2759",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S23_karnataka_boundary_osm_admin.geojson"
+    },
+    {
+     "name": "S23_karnataka_extract_polygon_osmfr.geojson",
+     "bytes": 20976,
+     "sha256": "fab5e93052ffae4106f0ee1738587a60b0418c12890d6acbce5941c8be40659d",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S23_karnataka_extract_polygon_osmfr.geojson"
+    },
+    {
+     "name": "S23_osm_ka_roads_major.geojson",
+     "bytes": 73176267,
+     "sha256": "c5a6efbf1c09ad14a7f248a00d669917a9b933730e76456582725965455e75d9",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S23_osm_ka_roads_major.geojson"
+    },
+    {
+     "name": "S23_osm_ka_power_lines.geojson",
+     "bytes": 3700631,
+     "sha256": "36695cc6b8a05633c237f119d971175b5ec55653d70641605c7f2c57b37623f2",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S23_osm_ka_power_lines.geojson"
+    },
+    {
+     "name": "S23_osm_ka_settlements.geojson",
+     "bytes": 6630454,
+     "sha256": "3120a019741d7ca9547e1e53df6c5b785d79c861b340e3ef32e07dc68401194b",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S23_osm_ka_settlements.geojson"
+    },
+    {
+     "name": "S23_osm_ka_amenities.geojson",
+     "bytes": 13614535,
+     "sha256": "c4c3047c1fe1e7b1ab7cc9f5913f2ec8eaa914d3fc89e3509364c32719231eea",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S23_osm_ka_amenities.geojson"
+    },
+    {
+     "name": "S23_osm_ka_parking.geojson",
+     "bytes": 467717,
+     "sha256": "f334618ea7e76639d4b855fee05d5550464ecc4484b18aa9e599e70bd3897248",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S23_osm_ka_parking.geojson"
+    },
+    {
+     "name": "S23_osm_ka_fuel.geojson",
+     "bytes": 571629,
+     "sha256": "8f3c14bebc08029bb082c255f81ed2db9d5fa86d176bfd7064d84148cc927de9",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S23_osm_ka_fuel.geojson"
+    },
+    {
+     "name": "S23_osm_ka_charging_stations.geojson",
+     "bytes": 16418,
+     "sha256": "b2d2ea9316214fbbf51add5f597c14ea1c4a25163dc1b7a8863502062e30ad03",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S23_osm_ka_charging_stations.geojson"
+    },
+    {
+     "name": "S23_osm_ka_power_points.geojson",
+     "bytes": 2580910,
+     "sha256": "c5a34d2757e27c2a56a9b6fdc0ae7467feb99bd861048190f39ac810d23418e7",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S23_osm_ka_power_points.geojson"
+    },
+    {
+     "name": "S23_summary.json",
+     "bytes": 5464,
+     "sha256": "a714d6359533901bbc2361d75ea6fd165464560073837af9a56af4a1cf163492",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S23_summary.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S24",
+   "name": "Vehicle Registrations - Registrations by Fuel Type (all states, by RTO and month)",
+   "publisher": "India Data Portal (ISB Bharti Institute); data compiled from the VAHAN dashboard (MoRTH)",
+   "licence": "Open Data Commons Attribution License (odc-by); attribute India Data Portal and VAHAN/MoRTH",
+   "source_url": "https://ckandev.indiadataportal.com/dataset/36ea3632-6ec7-43e6-8579-e8c80f7df640/resource/c9d109c7-8190-4a67-8166-0be1487db419/download/vehicle-registrations-by-fuel-type.csv (CKAN package 'vehicle-registrations'; redirects to signed storage on s3.ap-southeast-1.wasabisys.com)",
+   "files": [
+    {
+     "name": "S24_idp_vahan_registrations_by_fuel_type_2026-10-25.csv",
+     "bytes": 43240362,
+     "sha256": "e259f42fb5ff6a5f611a50b73f276856d1ff4970fcfb22fd99a12c1ccd7b199a",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S24_idp_vahan_registrations_by_fuel_type_2026-10-25.csv"
+    },
+    {
+     "name": "S24_idp_vahan_registrations_by_fuel_type_2026-10-25.csv.manifest.json",
+     "bytes": 1127,
+     "sha256": "b9c1fb0d98e4d5bed02780d199d8b0397d592cb6a0eca4ae3e1153d8ecdcbb21",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S24_idp_vahan_registrations_by_fuel_type_2026-10-25.csv.manifest.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S25",
+   "name": "Statement showing motor vehicles registered (monthly): Karnataka State, 42 statements Apr 2023 to Sep 2026",
+   "publisher": "Transport Department, Government of Karnataka",
+   "licence": "Government of Karnataka publication; reuse terms not stated",
+   "source_url": "https://transport.karnataka.gov.in/50/Monthwise%20Vehicle%20Statistics%20Report/en (per-file URLs in manifests and src/evinfra/ingestion/fetch_official_documents.py)",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S26",
+   "name": "Karnataka monthly EV registrations by RTO (derived)",
+   "publisher": "Derived in this project from S24 (cross-checked with S01)",
+   "licence": "Derived from S24: ODC-BY; attribute India Data Portal and VAHAN/MoRTH",
+   "source_url": "derived: src/evinfra/analysis/build_ka_ev_registrations.py",
+   "files": [
+    {
+     "name": "S26_karnataka_ev_registrations_rto_month.csv",
+     "bytes": 205774,
+     "sha256": "0080b51d6f2e70afc00f2dc0d9918f38166de19e4f86bfdf25052cea4af3283c",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S26_karnataka_ev_registrations_rto_month.csv"
+    },
+    {
+     "name": "S26_summary.json",
+     "bytes": 2184,
+     "sha256": "260d1f0f4fd6a596f3ec817307769161ddd4e4888b2b9a0e088c561ecf223f1c",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S26_summary.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S27",
+   "name": "Vehicle Registrations - Registrations by Vehicle Class (all states, by RTO and month)",
+   "publisher": "India Data Portal (ISB Bharti Institute); data compiled from the VAHAN dashboard (MoRTH)",
+   "licence": "Open Data Commons Attribution License (odc-by); attribute India Data Portal and VAHAN/MoRTH",
+   "source_url": "https://ckandev.indiadataportal.com/dataset/36ea3632-6ec7-43e6-8579-e8c80f7df640/resource/cc32d3e2-7ea3-4b6b-94ab-85e57f6a0a3a/download/registrations-by-vehicle-class.csv (CKAN package 'vehicle-registrations'; redirects to s3.ap-southeast-1.wasabisys.com)",
+   "files": [
+    {
+     "name": "S27_idp_vahan_registrations_by_vehicle_class_2026-10-25.csv",
+     "bytes": 84224445,
+     "sha256": "2f6e88e4ab58e34930862057727f5f95f0e266b6ea917d646bc4b810e4cb339c",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S27_idp_vahan_registrations_by_vehicle_class_2026-10-25.csv"
+    },
+    {
+     "name": "S27_idp_vahan_registrations_by_vehicle_class_2026-10-25.csv.manifest.json",
+     "bytes": 1153,
+     "sha256": "941b57c21584b4dca7e14124fd51b9d5dd6303a11e6e394a4af4cc380b1ec95a",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S27_idp_vahan_registrations_by_vehicle_class_2026-10-25.csv.manifest.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S28",
+   "name": "Karnataka EV registration trends: statewide monthly series and RTO-by-year table",
+   "publisher": "Derived in this project from S26 and S27",
+   "licence": "Derived from S24/S27: ODC-BY; attribute India Data Portal and VAHAN/MoRTH",
+   "source_url": "derived: src/evinfra/analysis/analyse_ka_ev_registrations.py",
+   "files": [
+    {
+     "name": "S28_ka_ev_monthly_state.csv",
+     "bytes": 2592,
+     "sha256": "ec653dc8d75529e48a0b3f03643e490099f93491eb2d1b5f593457b03d70d372",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S28_ka_ev_monthly_state.csv"
+    },
+    {
+     "name": "S28_ka_ev_annual_rto.csv",
+     "bytes": 20845,
+     "sha256": "c314d1c20562fed62a92774a9f0b135a2cc48939bf091245dfef1c7c6bccd75f",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S28_ka_ev_annual_rto.csv"
+    },
+    {
+     "name": "S28_summary.json",
+     "bytes": 1568,
+     "sha256": "6095700bc51300e94bdf6c3d47278bc3a6a6ff57bb05f0ccc6ab6768a8fdf8f1",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S28_summary.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S29",
+   "name": "VAHAN dashboard report exports, Karnataka: battery-EV (ELECTRIC(BOV) + PURE EV) by office x vehicle class x month 2022-2026; all fuels by vehicle class x month for KA45, KA46, KA57; statewide fuel x month 2022-2026 and vehicle class x month 2025-2026",
+   "publisher": "VAHAN dashboard, Ministry of Road Transport and Highways (MoRTH); NIC",
+   "licence": "NOT CHECKED: no reuse terms shown on the report view; Government of India (MoRTH/NIC) website",
+   "source_url": "https://vahan.parivahan.gov.in/vahan4dashboard/vahan/view/reportview.xhtml",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S30",
+   "name": "Annual Report 2021-22 (English part, file pages 202-397 of the bilingual report)",
+   "publisher": "Transport Department, Government of Karnataka",
+   "licence": "Government of Karnataka publication; reuse terms not stated",
+   "source_url": "https://transport.karnataka.gov.in/storage/pdf-files/annual%20report%202022-202-397.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S31",
+   "name": "RTO-to-district grouping check against Transport Department district totals",
+   "publisher": "Derived in this project",
+   "licence": "Inherits input terms",
+   "source_url": "derived: src/evinfra/analysis/verify_rto_district_grouping.py",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S32",
+   "name": "Karnataka registration totals reconciled: Transport Department statements (S25) vs VAHAN now (S29) vs S24; register of RTO-months absent from S24",
+   "publisher": "Derived in this project",
+   "licence": "Inherits input terms",
+   "source_url": "derived: src/evinfra/analysis/reconcile_ka_registration_totals.py",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S33",
+   "name": "Guidelines for Installation and Operation of Electric Vehicle Charging Infrastructure-2024",
+   "publisher": "Ministry of Power, Government of India (letter No. 12/2/2018-EV, Comp No. 241852); hosted by BEE",
+   "licence": "Government of India publication; BEE website Copyright Policy applies to BEE-hosted material (see S15)",
+   "source_url": "https://beeindia.gov.in/WriteReadData/L45218/2841453721548450.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S34",
+   "name": "Operational Guidelines for Deployment of EV Public Charging Stations (EV PCS) under the PM E-DRIVE Scheme, with MHI FAQs",
+   "publisher": "Ministry of Heavy Industries (MHI), Government of India",
+   "licence": "Government of India publication; reuse terms not stated",
+   "source_url": "https://pmedrive.heavyindustries.gov.in/docs/policy_document/EV%20PCS%20operational%20guidelines_F.pdf; https://pmedrive.heavyindustries.gov.in/docs/policy_document/FAQs-Operational%20Guidelines%20for%20EV%20PCS%20under%20PM%20E-DRIVE.pdf (listed on https://pmedrive.heavyindustries.gov.in/policy_procedure)",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S35",
+   "name": "Karnataka battery-EV registrations by RTO, vehicle class and month (from VAHAN dashboard exports)",
+   "publisher": "Derived in this project",
+   "licence": "Inherits input terms",
+   "source_url": "derived: src/evinfra/analysis/build_ka_ev_class_rto_month.py",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S37",
+   "name": "WorldPop Global2 R2025A v1: India population counts 2025, constrained, 100 m (engine input; 1 km UN-adjusted file also held)",
+   "publisher": "WorldPop, University of Southampton",
+   "licence": "CC BY 4.0 (WorldPop open data; attribution required)",
+   "source_url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/IND/v1/100m/constrained/ind_pop_2025_CN_100m_R2025A_v1.tif",
+   "files": [
+    {
+     "name": "S37_worldpop_ind_pop_2025_CN_100m_R2025A_v1.tif",
+     "bytes": 778106191,
+     "sha256": "f5717c622d79052d4aacf0f67365165575855ba8059375b5d87ea655ed26fa53",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S37_worldpop_ind_pop_2025_CN_100m_R2025A_v1.tif"
+    },
+    {
+     "name": "S37_worldpop_ind_pop_2025_CN_100m_R2025A_v1.tif.manifest.json",
+     "bytes": 1469,
+     "sha256": "2448917a8b5429d6590908765999eada45622589ccb6958cb123479de277dc08",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S37_worldpop_ind_pop_2025_CN_100m_R2025A_v1.tif.manifest.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S38",
+   "name": "CSTEP (2024). Bengaluru 2030: EV charging demand and infrastructure. CSTEP-RR-2024-07, November 2024.",
+   "publisher": "Center for Study of Science, Technology and Policy (CSTEP)",
+   "licence": "(c) 2024 CSTEP; reproduction must cite title/citation (report disclaimer page). Held locally for research use; not redistributed.",
+   "source_url": "https://cstep.in/wp-content/uploads/2025/06/Bengaluru-2030_EV-charging-demand-and-infrastructure.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S39",
+   "name": "PM E-DRIVE approved xEV models list with brief technical specifications (range, energy consumption kWh/100 km, battery capacity) per model/variant.",
+   "publisher": "Ministry of Heavy Industries, Government of India (PM E-DRIVE portal)",
+   "licence": "Government of India public web page; terms of use not stated on the page (GODL-India applies to government data only where published under it).",
+   "source_url": "https://pmedrive.heavyindustries.gov.in/models",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S40",
+   "name": "ICCT Global Automaker Rating 2025, data download (sheet 'Energy consumption': sales-weighted average certified WLTP energy consumption of BEVs per manufacturer, Wh/km, 2025 original and weight-adjusted).",
+   "publisher": "International Council on Clean Transportation (ICCT)",
+   "licence": "ICCT publications are generally released under CC BY-SA 4.0 (licence not restated in the workbook; verify before redistribution).",
+   "source_url": "https://theicct.org/wp-content/uploads/2026/06/GAR-2025_data-download_website.xlsx",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S41",
+   "name": "WRI India, Enabling the shift to electric auto-rickshaws (e-auto guidebook).",
+   "publisher": "WRI India",
+   "licence": "WRI India publication; licence not restated (WRI publications are commonly CC BY 4.0; verify).",
+   "source_url": "https://india.wri.org/sites/default/files/E-auto-guidebook_WRI-India.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S42",
+   "name": "ICCT Working Paper 2019-21: electrifying ride-hailing vehicles in India.",
+   "publisher": "International Council on Clean Transportation (ICCT)",
+   "licence": "ICCT working paper (generally CC BY-SA 4.0; verify).",
+   "source_url": "https://theicct.org/wp-content/uploads/2021/06/India-Ridehailing-Working-Paper-21.FINAL__1.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S43",
+   "name": "CEEW, electrification of the 3-wheeler auto-rickshaw market through local policy in Kochi.",
+   "publisher": "Council on Energy, Environment and Water (CEEW)",
+   "licence": "CEEW publication; licence not restated (verify).",
+   "source_url": "https://www.ceew.in/sites/default/files/ceew-research-on-electrification-of-3-wheeler-auto-rickshaw-market-through-local-policy-in-kochi.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S44",
+   "name": "CSTEP (2024). EV perceptions and usage patterns: Lessons from four Indian cities. CSTEP-TN-2024-1.",
+   "publisher": "CSTEP",
+   "licence": "(c) CSTEP; cite title. Held locally for research use.",
+   "source_url": "https://cstep.in/wp-content/uploads/2025/06/EV-perceptions-and-usage-patterns_Lessons-from-four-Indian-cities.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S45",
+   "name": "CSTEP (2023). Bengaluru 2030: Impact of EVs on vehicular emissions.",
+   "publisher": "CSTEP",
+   "licence": "(c) CSTEP; cite title. Held locally for research use.",
+   "source_url": "https://cstep.in/wp-content/uploads/2025/06/Bengaluru-2030_Impact-of-EVs-on-Vehicular-Emissions_1.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S46",
+   "name": "Karnataka demand evidence for the prediction engine (parameters, pre-2022 BEV stock, maker mix, PM E-DRIVE models, class-segment map)",
+   "publisher": "Derived in this project",
+   "licence": "Inherits input terms (S29, S38-S40)",
+   "source_url": "derived: src/evinfra/analysis/build_demand_evidence.py",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S47",
+   "name": "KERC order on MESCOM Annual Performance Review FY2024-25 (April 2026)",
+   "publisher": "KERC",
+   "licence": "public regulatory order",
+   "source_url": "https://kerc.karnataka.gov.in/uploads/19911776426955.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S49",
+   "name": "Lok Sabha Starred Q.227 answered 04.08.2026: FAME and PM E-DRIVE in Karnataka",
+   "publisher": "Ministry of Heavy Industries",
+   "licence": "Parliamentary answer (public)",
+   "source_url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AS227_yiHHnC.pdf",
+   "files": [
+    {
+     "name": "S49_mhi_lok_sabha_sq227_2026-08-04.pdf",
+     "bytes": 364629,
+     "sha256": "138911e20b22a562c7e3ca5dac993f0cb56b199621276531c002057e4a6255a8",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S49_mhi_lok_sabha_sq227_2026-08-04.pdf"
+    },
+    {
+     "name": "S49_mhi_lok_sabha_sq227_2026-08-04.pdf.manifest.json",
+     "bytes": 894,
+     "sha256": "0267b654454cb0fb00931ea0db39cf3649f73f24aabed94a89cf791f39c295c0",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S49_mhi_lok_sabha_sq227_2026-08-04.pdf.manifest.json"
+    },
+    {
+     "name": "S49_mhi_rajya_sabha_uq1523_2025-12-12.pdf",
+     "bytes": 8669,
+     "sha256": "b4bd4d924591f2890f2ba5291a3a2105b4a6d0c753526062fc6b0aefd6ffdfee",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S49_mhi_rajya_sabha_uq1523_2025-12-12.pdf"
+    },
+    {
+     "name": "S49_mhi_rajya_sabha_uq1523_2025-12-12.pdf.manifest.json",
+     "bytes": 761,
+     "sha256": "2ee2687bd25065088b3813a2aef65140ac46e21d304f4006fbc47088f9714258",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S49_mhi_rajya_sabha_uq1523_2025-12-12.pdf.manifest.json"
+    },
+    {
+     "name": "S49_mhi_rajya_sabha_uq3283_2026-03-20.pdf",
+     "bytes": 141299,
+     "sha256": "2a25c0383023b07588522ff261fb3765586fb0a4cb510f65ebe375f5a3fec272",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S49_mhi_rajya_sabha_uq3283_2026-03-20.pdf"
+    },
+    {
+     "name": "S49_mhi_rajya_sabha_uq3283_2026-03-20.pdf.manifest.json",
+     "bytes": 767,
+     "sha256": "933afb70aaa62c0063d9981283eba9f2a15c80a42ed4d9d6dbc81f562495c335",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S49_mhi_rajya_sabha_uq3283_2026-03-20.pdf.manifest.json"
+    },
+    {
+     "name": "S49_mhi_rajya_sabha_uq3910_2026-03-27.pdf",
+     "bytes": 64831,
+     "sha256": "8fb4b297de27d7b30ab47ac17da8a62de51a854cf2c5c42ff9e18c170dafd962",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S49_mhi_rajya_sabha_uq3910_2026-03-27.pdf"
+    },
+    {
+     "name": "S49_mhi_rajya_sabha_uq3910_2026-03-27.pdf.manifest.json",
+     "bytes": 942,
+     "sha256": "cbd011f6f344d745a4af34bebf92a0fc5dd1164d3e05944a7a52b51472b2bf7c",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S49_mhi_rajya_sabha_uq3910_2026-03-27.pdf.manifest.json"
+    },
+    {
+     "name": "S49_mhi_rajya_sabha_uq3911_2026-03-27.pdf",
+     "bytes": 34900,
+     "sha256": "9e3c17f907d70759120b2b8d98e445930a10cad51179c0acd9ab6bb6e173df9b",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S49_mhi_rajya_sabha_uq3911_2026-03-27.pdf"
+    },
+    {
+     "name": "S49_mhi_rajya_sabha_uq3911_2026-03-27.pdf.manifest.json",
+     "bytes": 788,
+     "sha256": "11ae368980249b5c088f90bfeb5948b1c53655f682cde16bfe8c69cde0c7859a",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S49_mhi_rajya_sabha_uq3911_2026-03-27.pdf.manifest.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S50",
+   "name": "As Bengaluru eyes EV revolution, can public charging stations keep up? (BESCOM EV Mithra app check 14.01.2025)",
+   "publisher": "Citizen Matters (Bengaluru civic news)",
+   "licence": "news article; copyright publisher; held for citation",
+   "source_url": "https://citizenmatters.in/bengaluru-ev-public-charging-stations-concerns-suggestions/",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S51",
+   "name": "IEEFA (2026), Improving the EV charging experience in India: Beyond charger deployment",
+   "publisher": "Institute for Energy Economics and Financial Analysis (IEEFA)",
+   "licence": "IEEFA publication",
+   "source_url": "https://ieefa.org/sites/default/files/2026-09/EV%20charging%20experience%20in%20India.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S52",
+   "name": "BESCOM Expression of Interest BESCOM/BC-53/GM(DSM)/DGM(EV)/2026-27/ENQ03 dated 21.08.2026: EV PCS (Category C) and battery swapping (Category D) under PM E-DRIVE",
+   "publisher": "BESCOM (State Nodal Agency, Karnataka)",
+   "licence": "public procurement notice",
+   "source_url": "https://evcsmhi.bhel.in/uploads/prev_tenders/1788608905_EOI_for_deploying_EVPCS_under_Catagory_C_D_of_PM_E_drive_.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S53",
+   "name": "Inside Tata Power's FY26 integrated report: EV charging beyond access (company blog)",
+   "publisher": "Tata Power",
+   "licence": "company web page; copyright Tata Power",
+   "source_url": "https://www.tatapower.com/blogs/inside-tata-power-s-fy26-integrated-report-ev-charging-beyond-access",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S48",
+   "name": "Karnataka supply evidence (rating validation, matching validation, site and state lifecycle, utilisation and availability measurements)",
+   "publisher": "Derived in this project",
+   "licence": "Inherits input terms",
+   "source_url": "derived: src/evinfra/analysis/build_supply_evidence.py",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S54",
+   "name": "Regional and Assistant Regional Transport Officers: office code, officer, address (web page)",
+   "publisher": "Transport Department, Government of Karnataka",
+   "licence": "government web page; terms not stated",
+   "source_url": "https://transport.karnataka.gov.in/12/regional-and-assistant-regional-transport-officers/en",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S55",
+   "name": "Government of Karnataka unveils Clean Mobility Policy 2025-2030 (press release)",
+   "publisher": "Invest Karnataka (Government of Karnataka)",
+   "licence": "government press release; terms not stated",
+   "source_url": "https://investkarnataka.co.in/wp-content/uploads/2025/03/Government-of-Karnataka-Unveils-Clean-Mobility-Policy.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S56",
+   "name": "Road-network evidence: routed vs straight-line distance, OSM road attributes, one-way pairing",
+   "publisher": "Derived in this project",
+   "licence": "Inherits input terms (S21 ODbL; official documents)",
+   "source_url": "derived: src/evinfra/analysis/build_road_network_evidence.py",
+   "files": [
+    {
+     "name": "S56_detour_sample.csv",
+     "bytes": 88673,
+     "sha256": "6eb575daa3635f8dfdb79bd24c3ccbc880bbb6aa72655b351af9fd17a68e89c0",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S56_detour_sample.csv"
+    },
+    {
+     "name": "S56_road_class_attributes.csv",
+     "bytes": 882,
+     "sha256": "ed4ef6dff6ef480d06f3206c60b6648f662604ab845b27d5e96f447959e5a866",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S56_road_class_attributes.csv"
+    },
+    {
+     "name": "S56_summary.json",
+     "bytes": 6593,
+     "sha256": "68de162c44da18e9904ca104c2340aba8b78a9fdfab65b205eb320fc7686a8db",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S56_summary.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S57",
+   "name": "Planning, siting, grid and geography evidence from official documents (BESCOM configurations, SR 2025-26 items and upstream estimates, RTO directory check, KPTCL vs OSM, policy and budget checks)",
+   "publisher": "Derived in this project",
+   "licence": "Inherits input terms (S21 ODbL; official documents)",
+   "source_url": "derived: src/evinfra/analysis/build_planning_grid_evidence.py",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S58",
+   "name": "Budget Speech 2026-27 (English)",
+   "publisher": "Finance Department, Government of Karnataka",
+   "licence": "government publication; terms not stated",
+   "source_url": "https://finance.karnataka.gov.in/uploads/Eng%20Final%20BS%202026-27_1772786310.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S59",
+   "name": "KPTCL Annual Report 2024-25",
+   "publisher": "Karnataka Power Transmission Corporation Ltd (KPTCL)",
+   "licence": "company annual report; terms not stated",
+   "source_url": "https://kptcl.karnataka.gov.in/uploads/media_to_upload1768298445.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S60",
+   "name": "Common Schedule of Rates for KPTCL, ESCOMs & PWD Electrical 2025-26, Volume 6 (w.e.f. 01.03.2026)",
+   "publisher": "Energy Department / ESCOMs (published by CESC Mysore)",
+   "licence": "government rate schedule; terms not stated",
+   "source_url": "https://cescmysore.karnataka.gov.in/uploads/ESCOM%20SR-2025-26%20wef%20%2001_1776750249.pdf",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S61",
+   "name": "Depots: depot number, location, contact (web page)",
+   "publisher": "Bangalore Metropolitan Transport Corporation (BMTC)",
+   "licence": "government undertaking web page; terms not stated",
+   "source_url": "https://mybmtc.karnataka.gov.in/40/depots/en",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S62",
+   "name": "Electricity (Rights of Consumers) Amendment Rules 2024, G.S.R. 125(E), 22-02-2024",
+   "publisher": "Ministry of Power (Gazette of India)",
+   "licence": "Gazette of India (public)",
+   "source_url": "https://egazette.gov.in/WriteReadData/2024/252303.pdf",
+   "files": [
+    {
+     "name": "S62_mop_electricity_rights_of_consumers_amendment_rules_2024_gsr125e.pdf",
+     "bytes": 1078814,
+     "sha256": "98b7ad109a12b59815ad974f290bd9b106f5faf3fb98b9eafe0068bc99a20314",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S62_mop_electricity_rights_of_consumers_amendment_rules_2024_gsr125e.pdf"
+    },
+    {
+     "name": "S62_mop_electricity_rights_of_consumers_amendment_rules_2024_gsr125e.pdf.manifest.json",
+     "bytes": 596,
+     "sha256": "d6f5487f211926124c67fbbabdb38e47bd45e94336872620728d78486a55bb52",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S62_mop_electricity_rights_of_consumers_amendment_rules_2024_gsr125e.pdf.manifest.json"
+    },
+    {
+     "name": "S62_kerc_rights_of_consumers_sop_regulations_2022.pdf",
+     "bytes": 1525196,
+     "sha256": "d3b6ec171c1ee54dea89b25b8c91dc8a92bdc582cc385535394a652d2ffa71e1",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S62_kerc_rights_of_consumers_sop_regulations_2022.pdf"
+    },
+    {
+     "name": "S62_kerc_rights_of_consumers_sop_regulations_2022.pdf.manifest.json",
+     "bytes": 594,
+     "sha256": "7b54343ffd9520baa9a44afde7671634c869d110d047a84e2d22936bb2dcdd12",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S62_kerc_rights_of_consumers_sop_regulations_2022.pdf.manifest.json"
+    },
+    {
+     "name": "S62_kerc_draft_electricity_supply_regulations_2026.pdf",
+     "bytes": 2750864,
+     "sha256": "7256550f9c6e4e1d97f8822f16e15f27251dbbda985c32894448bab2dc0ce844",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S62_kerc_draft_electricity_supply_regulations_2026.pdf"
+    },
+    {
+     "name": "S62_kerc_draft_electricity_supply_regulations_2026.pdf.manifest.json",
+     "bytes": 594,
+     "sha256": "67d4bef0a858712e36fd614f985f72a03268af491c68996419dd530a889d1637",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S62_kerc_draft_electricity_supply_regulations_2026.pdf.manifest.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S63",
+   "name": "S.O. 2526(E): FAME India Phase II extended to 31-03-2024",
+   "publisher": "Ministry of Heavy Industries (Gazette of India)",
+   "licence": "Gazette of India (public)",
+   "source_url": "https://egazette.gov.in/WriteReadData/2021/227870.pdf",
+   "files": [
+    {
+     "name": "S63_mhi_fame2_extension_so2526e_2021-06-25.pdf",
+     "bytes": 970599,
+     "sha256": "ad7876dc600fab0137bb3676fd4cd14c4c0102395b5a1d9bba557da8ce1ef91d",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S63_mhi_fame2_extension_so2526e_2021-06-25.pdf"
+    },
+    {
+     "name": "S63_mhi_fame2_extension_so2526e_2021-06-25.pdf.manifest.json",
+     "bytes": 561,
+     "sha256": "4dcc8c900f716067910ed36a702b2a17d59051cd839370dfb9890b4f8e27c1e2",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S63_mhi_fame2_extension_so2526e_2021-06-25.pdf.manifest.json"
+    },
+    {
+     "name": "S63_mhi_fame2_e2w_incentive_so2235e_2023-05-19.pdf",
+     "bytes": 806399,
+     "sha256": "5365d9d7edb7d97ef434b6c6a867c6aaa3969ae501ee8aaba365d9e3220412b6",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S63_mhi_fame2_e2w_incentive_so2235e_2023-05-19.pdf"
+    },
+    {
+     "name": "S63_mhi_fame2_e2w_incentive_so2235e_2023-05-19.pdf.manifest.json",
+     "bytes": 573,
+     "sha256": "f7514d3f01ad8516e2eac29e7292b9456f1458741bbd388449bf17680e186d9b",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S63_mhi_fame2_e2w_incentive_so2235e_2023-05-19.pdf.manifest.json"
+    },
+    {
+     "name": "S63_mhi_emps_2024_so1334e_2024-03-13.pdf",
+     "bytes": 1789481,
+     "sha256": "3136006d33ba0ba4ed5eb06cd94560a2b3f2b14d2df9616b48af6857a9e88e26",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S63_mhi_emps_2024_so1334e_2024-03-13.pdf"
+    },
+    {
+     "name": "S63_mhi_emps_2024_so1334e_2024-03-13.pdf.manifest.json",
+     "bytes": 545,
+     "sha256": "47860b110ad6a438a7e4d20708c37e438bfcf677d622bb12da033ea38481b381",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S63_mhi_emps_2024_so1334e_2024-03-13.pdf.manifest.json"
+    },
+    {
+     "name": "S63_mhi_emps_2024_extension_so3009e_2024-07-26.pdf",
+     "bytes": 1788822,
+     "sha256": "4524ee5a709565b0f1e4513a858d6e40825bbd045150b6f91573f620484a8025",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S63_mhi_emps_2024_extension_so3009e_2024-07-26.pdf"
+    },
+    {
+     "name": "S63_mhi_emps_2024_extension_so3009e_2024-07-26.pdf.manifest.json",
+     "bytes": 565,
+     "sha256": "3f585907c555435c462aecf55059702cc64b2ef1a2f7b85aee3fd22d5e579d8b",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S63_mhi_emps_2024_extension_so3009e_2024-07-26.pdf.manifest.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S64",
+   "name": "Rs 800 crore sanctioned to OMCs for 7,432 public charging stations; completion expected March 2024",
+   "publisher": "Press Information Bureau (MHI)",
+   "licence": "PIB (public)",
+   "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1911394",
+   "files": [
+    {
+     "name": "S64_pib_mhi_fame2_omc_7432_evpcs_sanction_2023-03-28.html",
+     "bytes": 176868,
+     "sha256": "3cacb5c1b4e667160571300c34068728c008ff9644ed118f8e611d200bbcf9b7",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S64_pib_mhi_fame2_omc_7432_evpcs_sanction_2023-03-28.html"
+    },
+    {
+     "name": "S64_pib_mhi_fame2_omc_7432_evpcs_sanction_2023-03-28.html.manifest.json",
+     "bytes": 583,
+     "sha256": "8a5814f59cfad587688edcfaaa0f56f4e53f6b2c24efe897f8bb8c3097166eae",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S64_pib_mhi_fame2_omc_7432_evpcs_sanction_2023-03-28.html.manifest.json"
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "S65",
+   "name": "Timing evidence: connection deadlines, policy-break dates, programme milestones (14 stages), lead-time observations",
+   "publisher": "Derived in this project",
+   "licence": "Inherits input terms",
+   "source_url": "derived: src/evinfra/analysis/build_timing_evidence.py",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S66",
+   "name": "Timing and region-classification study (threshold sensitivity, spike rules, policy-break tests, lead-time scenarios)",
+   "publisher": "Derived in this project",
+   "licence": "Inherits input terms",
+   "source_url": "derived: src/evinfra/prediction/timing_region_study.py",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "H5",
+   "name": "Prediction archive and drift monitor (git snapshots of engine outputs)",
+   "publisher": "Derived in this project",
+   "licence": "project outputs",
+   "source_url": "derived: src/evinfra/prediction/prediction_archive.py",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S67",
+   "name": "kgis_bescom_escom_boundary",
+   "publisher": "Karnataka State Remote Sensing Applications Centre (K-GIS)",
+   "licence": "terms not stated on the service",
+   "source_url": "https://kgis.ksrsac.in/kgismaps2/rest/services/Bescom/Bescom/MapServer/11/query?where=1%3D1&outFields=OBJECTID,KGISEscomID,EscomName,EscomCode&outSR=4326&f=geojson",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S70",
+   "name": "Assembly Constituency boundaries (224 ACs, shapefile)",
+   "publisher": "Karnataka State Remote Sensing Applications Centre (K-GIS)",
+   "licence": "Free of charge; NON-COMMERCIAL use only (\"Under no circumstances data will be used for any commercial purposes by anyone\"); not for legal use; no warranty; redistribution not addressed",
+   "source_url": "https://kgis.ksrsac.in/kgisdocuments/PDF_KML_SHP/ACBoundary/AC_Boundary_SHP.zip",
+   "files": [],
+   "note": "Not redistributed here: the licence does not clearly allow it. Get it from the publisher."
+  },
+  {
+   "id": "S72",
+   "name": "Commercial and private charging-host premises in Karnataka (malls, large retail, office/IT parks, large hotels, markets, highway services and dhabas)",
+   "publisher": "OpenStreetMap contributors (via OSM France Karnataka extract S21)",
+   "licence": "ODbL 1.0 (redistributable with attribution and share-alike)",
+   "source_url": "derived from data/raw/S21_osmfr_karnataka_2026-10-23.osm.pbf",
+   "files": [
+    {
+     "name": "S72_osm_commercial_premises.geojson",
+     "bytes": 501729,
+     "sha256": "1eaf8b2774fee42931d95dad0f8f937d6b98912fc8aed461941fb000158e5596",
+     "url": "https://github.com/psdspace0073/planevo/releases/download/data-2026-12-19/S72_osm_commercial_premises.geojson"
+    }
+   ],
+   "note": null
+  }
+ ]
+}

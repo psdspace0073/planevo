@@ -30,7 +30,7 @@ Karnataka is the pilot state. The pipeline is built state by state, so other sta
 | **Corridor planning and upgrade or build** | Close fast-charging gaps along a named highway in one or both directions, and choose between upgrading listed sites and building new ones. |
 | **Premise eligibility and site locks** | Sites must be on eligible premises. By default these are fuel stations, public parking, bus stations and government premises. You can also allow K-GIS bus terminals, railway and metro stations and depots, plus optional commercial hosts such as malls, markets and highway dhabas. An officer can lock or exclude a site with a recorded reason. |
 | **Decision file** | Re-runs the plan under every assumption range and reports the sites chosen under every assumption, the cost of each rule, and the data most worth requesting from ESCOMs. |
-| **Evidence and data** | A catalogue of every source with its licence, coverage, retrieval date and limits. |
+| **Evidence and data** | A catalogue of every source with its licence, coverage, retrieval date and limits, and a **Download the data** panel: open-licence files with size and SHA-256 come straight from the project's GitHub release, and every other source links to its publisher. |
 
 ## Headline results (Karnataka, current engine run)
 
@@ -104,6 +104,13 @@ PYTHONPATH=src python -m evinfra.prediction.dynamic_bundle       # browser engin
 ```
 
 Every builder refuses to overwrite a different existing output unless it is given `--force`.
+
+**Download or publish the data.** The open-licence files (OpenStreetMap, India Data Portal, WorldPop, gazettes and parliamentary answers, about 1.2 GB) are on the [`data-2026-12-19` release](https://github.com/psdspace0073/planevo/releases/tag/data-2026-12-19). Sources whose licence does not clearly allow redistribution are not copied there; the site links to their publishers instead. To publish more data:
+
+1. Put the file in `data/` and add its row to `configs/source_register.csv`.
+2. Add its source ID to `configs/data_release.json`, but only if its licence allows redistribution.
+3. Run `python scripts/publish_data.py`, which uploads the new files (needs the GitHub CLI) and updates `outputs/web/data_downloads.json`.
+4. Rebuild the site.
 
 ## Tests
 

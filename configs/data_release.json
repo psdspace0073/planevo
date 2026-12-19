@@ -1,0 +1,33 @@
+{
+  "_about": "Which held files are published for download (scripts/publish_data.py). true = every file the source register lists for that source; a list = only those files. Add a source only when its licence clearly allows redistribution.",
+  "repo": "psdspace0073/planevo",
+  "tag": "data-2026-12-19",
+  "sources": {
+    "S02": true,
+    "S05": true,
+    "S06": true,
+    "S08": true,
+    "S10": true,
+    "S11": true,
+    "S12": true,
+    "S21": true,
+    "S22": true,
+    "S23": true,
+    "S24": true,
+    "S26": true,
+    "S27": true,
+    "S28": true,
+    "S37": true,
+    "S49": true,
+    "S56": true,
+    "S62": [
+      "data/raw/S62_mop_electricity_rights_of_consumers_amendment_rules_2024_gsr125e.pdf",
+      "data/raw/S62_kerc_rights_of_consumers_sop_regulations_2022.pdf",
+      "data/raw/S62_kerc_draft_electricity_supply_regulations_2026.pdf"
+    ],
+    "S63": true,
+    "S64": true,
+    "S72": true
+  },
+  "release_notes": "Planevo open-licence data snapshot. Only sources whose licence allows redistribution are included; every other source is linked to its publisher on the Evidence & Data page. Attribution: OpenStreetMap data (S02, S05, S10, S11, S21-S23, S56, S72) (c) OpenStreetMap contributors, ODbL 1.0, and copies stay under ODbL. India Data Portal extracts (S06, S08, S24, S26-S28) under ODC-BY, (c) India Data Portal (ISB Bharti Institute) and VAHAN. WorldPop R2025A (S37) under CC BY 4.0, (c) WorldPop, University of Southampton. Gazette notifications, parliamentary answers, KERC regulations and PIB releases (S49, S62-S64) are public government documents. The file list, sizes and SHA-256 are in outputs/web/data_downloads.json."
+}

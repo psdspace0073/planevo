@@ -26,6 +26,48 @@ async function renderPhase1Register(content) {
   } catch (e) { /* register is optional; the catalogue stands alone */ }
 }
 
+// Download the data: open-licence files on the project's GitHub release (scripts/publish_data.py writes the index);
+// every other source links to its publisher, because its licence does not clearly allow redistribution.
+const DOWNLOADS_URL = "/outputs/web/data_downloads.json";
+const mb = (b) => (b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`);
+function link(href, text) { const a = element("a", "", text); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; }
+async function renderDownloads(content) {
+  try {
+    const r = await dbFetch(DOWNLOADS_URL);
+    if (!r.ok) return;
+    const idx = await r.json(), open = idx.sources.filter((s) => s.files.length), other = idx.sources.filter((s) => !s.files.length);
+    const box = element("details", "evidence-source data-downloads");
+    box.open = true;
+    const sum = element("summary", "evidence-summary"), id = element("span", "evidence-identity");
+    id.append(element("b", "", "Download the data"), element("small", "", `Open-licence files, free on GitHub · release ${idx.release.tag}`));
+    sum.append(id, element("span", "evidence-count", `${idx.files} files · ${mb(idx.bytes)}`), element("span", "evidence-status status-available", "download"));
+    box.append(sum);
+    const table = (rows, cols, cell) => {
+      const wrap = element("div", "gap-table-wrap"), t = element("table", "gap-table"), head = element("tr"), body = element("tbody"), thead = element("thead");
+      cols.forEach((h) => { const th = element("th", "", h); th.scope = "col"; head.append(th); });
+      thead.append(head);
+      rows.forEach((s) => { const tr = element("tr"); cell(s).forEach((v) => { const td = element("td"); td.append(v); tr.append(td); }); body.append(tr); });
+      t.append(thead, body); wrap.append(t); return wrap;
+    };
+    const name = (s) => { const f = document.createDocumentFragment(); f.append(element("b", "", s.id), ` ${s.name}`); return f; };
+    box.append(table(open, ["Source", "Licence", "Files"], (s) => {
+      const ul = element("ul", "data-files");
+      s.files.forEach((f) => { const li = element("li"), a = link(f.url, f.name); a.title = `SHA-256 ${f.sha256}`; li.append(a, ` ${mb(f.bytes)}`); ul.append(li); });
+      return [name(s), s.licence, ul];
+    }));
+    const rest = element("details", "data-other");
+    rest.append(element("summary", "", `${other.length} other sources: get them from the publisher`));
+    rest.append(table(other, ["Source", "Licence or terms", "Where to get it"], (s) => [name(s), s.licence || "Not recorded",
+      /^https?:\/\//.test(s.source_url) ? link(s.source_url, "Publisher's page") : element("span", "", s.source_url || "Not recorded")]));
+    box.append(rest);
+    const note = element("p", "gap-source-note");
+    note.append("Hover a file for its SHA-256. Keep the attribution each licence asks for: OpenStreetMap under ODbL (copies stay ODbL), India Data Portal under ODC-BY, WorldPop under CC BY 4.0. ",
+      link(idx.release.url, "All files on GitHub"), ".");
+    box.append(note);
+    content.prepend(box);
+  } catch (e) { /* the download index is optional; the catalogue stands alone */ }
+}
+
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -97,7 +139,7 @@ export async function initEvidenceModule(root) {
       resultCount.textContent = `${filtered.length} of ${sources.length} sources`;
     };
 
-    renderPhase1Register(content);
+    renderPhase1Register(content).then(() => renderDownloads(content)); // downloads end up first
     search.addEventListener("input", render);
     statusFilter.addEventListener("change", render);
     render();
